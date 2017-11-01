@@ -26,4 +26,4 @@ NativeUI, WebView, SFAuthenticationSession or SFSafariViewController
 
 ### Code documentation
 
-http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html
+[Authentication Manager](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html)
