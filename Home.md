@@ -1,1 +1,14 @@
-The Predix SDK for iOS make is easy to develop IIoT applications using Predix and Swift. The SDK is a native SDK meant to be used to build IIoT applications targeted for iOS (iPhone and iPad), tvOS, watchOS and MacOS.
+The Predix SDK for iOS is a powerful SDK designed to make developing IIoT applications for Predix using iOS, macOS, tvOS and watchOS fast and simple using a robust set of APIs that feel natural for a Swift developer.
+
+**Features:**
+* Authentication API (UAA)
+* Online API
+* Offline API
+* TimeSeries API
+* Asset API
+* NoSQL local database
+
+
+If your application is going to have a rich UI that displays data for these features be sure to checkout the [PredixUIKit](https://github.com/predixdev/predixmobileuikit)
+
+
