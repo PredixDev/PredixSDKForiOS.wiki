@@ -1,0 +1,13 @@
+**Getting Started**
+* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/GettingStarted)
+
+**Features**
+* [Authentication API (UAA)](https://github.com/PredixDev/PredixSDKForiOS/wiki/Authentication-(UAA))
+* Online API
+* Offline API
+* TimeSeries API
+* Asset API
+* NoSQL local database
+
+**How-To Guides:**
+* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/GettingStarted)
