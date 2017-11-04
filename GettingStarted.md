@@ -46,7 +46,7 @@ The Predix SDK for iOS is the easiest way to integrate with Predix services. As 
 
   ​
 
-  ![Add SDK to Project Image](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/bed57a2e-bd76-11e7-9a69-07bc1b51b258.png)
+  ![Add SDK to Project Image](files/GuildImages/bed57a2e-bd76-11e7-9a69-07bc1b51b258.png)
 
 
 ### **Module Map**
