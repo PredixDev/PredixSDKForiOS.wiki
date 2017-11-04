@@ -75,7 +75,7 @@ It should look something like this image below:
 
 5. Select the project and then select the non-test target under *targets*
 6. Next select the *Build Settings* tab and search for `import paths`
-7. Find section for `Swift Compiler - Search Paths` and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)`. ![module map build settings](files/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
+7. Find section for `Swift Compiler - Search Paths` and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)` ![module map build settings](files/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
 8. Build the project again `CMD+B`, compiler should be able to find the missing CouchbaseLite module by now.
 9. And below is how project structure looks like as of now.
 
