@@ -46,7 +46,7 @@ The Predix SDK for iOS is the easiest way to integrate with Predix services. As 
 
   ​
 
-  ![Add SDK to Project Image](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/bed57a2e-bd76-11e7-9a69-07bc1b51b258.png)
+  ![Add SDK to Project Image](files/GuildImages/bed57a2e-bd76-11e7-9a69-07bc1b51b258.png)
 
 
 ### **Module Map**
@@ -57,7 +57,7 @@ PredixSDKForiOS internally utilizes CouchbaseLite for syncing with backend and i
 2. As soon as you try to build the project `CMD + B` you will see following error -> `Missing required module 'CouchbaseLite`
 
 
-![Module Map Missing Error Image](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/36290388-bd78-11e7-9327-50d7f05898ab.png)
+![Module Map Missing Error Image](files/GuildImages/36290388-bd78-11e7-9327-50d7f05898ab.png)
 
 3. To fix the above error, create a folder group called CouchbaseLite
 4. Next create an "Empty" file in the CouchbaseLite group and call it module.modulemap (CouchbaseLite/module.modulemap) with following content: 
@@ -71,23 +71,26 @@ module CouchbaseLite {
 
 It should look something like this image below:
 
-![Module Map Project](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/mm340234234324324-234324324.png)
+![Module Map Project](files/GuildImages/mm340234234324324-234324324.png)
 
 5. Select the project and then select the non-test target under *targets*
 6. Next select the *Build Settings* tab and search for `import paths`
-7. Find section for `Swift Compiler - Search Paths` and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)`. ![module map build settings](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
+7. Find section for `Swift Compiler - Search Paths` and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)` ![module map build settings](files/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
+
+**NOTE:** If you have `Show Setting Names` enabled in the editor menu the Setting name of the key will be `SWIFT_INCLUDE_PATH` instead of `Import Paths`
+
 8. Build the project again `CMD+B`, compiler should be able to find the missing CouchbaseLite module by now.
 9. And below is how project structure looks like as of now.
 
 
-![screen shot 2017-10-24 at 11 00 57 am](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/da230c9a-bd78-11e7-9e72-91e27fb8de87.png)
+![screen shot 2017-10-24 at 11 00 57 am](files/GuildImages/da230c9a-bd78-11e7-9e72-91e27fb8de87.png)
 
 
 ## **Authentication UI**
 
 Lets create the UI in Main.storyboard/ViewController which will initiate the authentication call, take credentials input and and display the ongoing activity/results.
 
-![Authentication UI Image](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
+![Authentication UI Image](files/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
 
 **IBOutlets for the controls which we have just created above are named as:**
 
@@ -110,7 +113,7 @@ Lets create the UI in Main.storyboard/ViewController which will initiate the aut
 
 Hit the run button in XCode. We should see the login button in simulator/device.
 
-![FirstRun](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/firstRun.png)
+![FirstRun](files/GuildImages/firstRun.png)
 
 ## **Authenticate with UAA**
 
@@ -220,17 +223,19 @@ ow we have all the authentication logic wired up, lets call it from the login bu
 
 Hit the run button in XCode and press that login button you should see a login screen like following:
 
-![UAA Auth login Image](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/43823420394729.png)
+![UAA Auth login Image](files/GuildImages/43823420394729.png)
 
 Now when you enter valid credentials and hit login you should see the following result on your screen:
 
 > **Note:** if you are using our example UAA instance the credentials for the username and password is: demo
 
-![UAA loggedin image](https://github.build.ge.com/predix-mobile/PredixMobileSDK_iOS_Demo/blob/features/HowTo_NativeAuthentication/GuildImages/564546456445656456456.png)
+![UAA loggedin image](files/GuildImages/564546456445656456456.png)
 
 ## Next Steps
 
 That's it!  Now you have successfully started working with the PredixSDKForiOS!
+
+You can download the complete project [here](files/examples/GettingStarted.zip)
 
 For more information about authentication please checkout our other guides and examples (Coming Soon!)
 
