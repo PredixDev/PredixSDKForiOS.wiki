@@ -235,7 +235,7 @@ Now when you enter valid credentials and hit login you should see the following 
 
 That's it!  Now you have successfully started working with the PredixSDKForiOS!
 
-You can download the complete project [here](files/examples/GettingStarted.zip)
+You can download the complete project [here](files/Examples/GettingStarted.zip)
 
 For more information about authentication please checkout our other guides and examples (Coming Soon!)
 
