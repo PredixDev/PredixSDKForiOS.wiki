@@ -10,7 +10,7 @@ The Predix SDK for iOS is the easiest way to integrate with Predix services. As 
 - UI Component
 - A Local NoSQL Database
 - Online API
-- Data sync
+- Offline/Data sync
 
 ## **New Project**
 
