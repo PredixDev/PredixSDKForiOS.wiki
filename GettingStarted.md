@@ -1,31 +1,34 @@
 # PredixSDKForiOS Getting Started
 
-What is the Predix SDK for iOS and how does it help?
-
 The Predix SDK for iOS is the easiest way to integrate with Predix services. As of now it provides
 
-- Timeseries
-- UAA
-- Asset
+- Timeseries API
+- Authentication (UAA) API
+- Asset API
 - UI Component
 - A Local NoSQL Database
 - Online API
 - Offline/Data sync
 
-## **New Project**
+## **Create a New Project**
 
-- Open XCode and create a *Single View App* Xcode File > New > Project > iOS > Single View App
+  Open XCode and create a *Single View App* Xcode 
+ 
+  **File** > **New** > **Project** > **iOS** > **Single View App**
 
-## **Getting PredixSDKForiOS**
+## **Install and Configure the PredixSDKForiOS**
 
-### Building with Carthage
+You can choose to install the SDK using Carthage and or by downloading the binary from our GitHub repository.  
 
-    1. Create a file named `cartfile`
-    2. Enter PredixMobileSDK framework location —> `binary "https://raw.githubusercontent.com/PredixDev/PredixMobileSDK/master/Carthage/ios.json" ~> 3.8`
-    3. Run `carthage update`
-    4. `PredixMobileSDK.framework` can be found at ./Carthage/Build/iOS.
+### Using Carthage 
 
-### Or Download binary
+    1. If you haven’t already, install the latest version of Carthage
+    2. Create a file named `cartfile`
+    3. Enter PredixMobileSDK framework location —> `binary "https://raw.githubusercontent.com/PredixDev/PredixMobileSDK/master/Carthage/ios.json" ~> 3.8`
+    4. Run `carthage update`
+    5. `PredixMobileSDK.framework` is available at ./Carthage/Build/iOS.
+
+### Downloading Binary
 
 ​	Download the latest PredixSDKForiOS framework from <https://github.com/PredixDev/PredixSDKForiOS/releases>
 
@@ -34,7 +37,7 @@ The Predix SDK for iOS is the easiest way to integrate with Predix services. As 
 
 1. Open your application's Xcode project.
 
-2. If you don't have a **Frameworks** group in your project, create one.
+2. Create a **Frameworks** group in your project.
 
 3. Open downloaded framework using finder ( typically in ~/Downloads/PredixMobileSDK_iOS_vX.X.zip) or grab one from the Carthage build.
 
@@ -42,7 +45,7 @@ The Predix SDK for iOS is the easiest way to integrate with Predix services. As 
 
 5. In Xcode select project/TARGETS/<target>/General tab in your project.
 
-6. In `Embeded Binaries` section add Add `PredixMobileSDK.framework` from Frameworks group.
+6. In `Embeded Binaries` section add the  Add `PredixMobileSDK.framework` from Frameworks group.
 
   ​
 
@@ -54,13 +57,15 @@ The Predix SDK for iOS is the easiest way to integrate with Predix services. As 
 PredixSDKForiOS internally utilizes CouchbaseLite for syncing with backend and it is written in Objective-C. Xcode requires a module map file so that PredixSDKForiOS can use CouchbaseLite module.
 
 1. Goto ViewController.swift file and add an import for `PredixMobileSDK`.
-2. As soon as you try to build the project `CMD + B` you will see following error -> `Missing required module 'CouchbaseLite`
+2. As soon as you try to build the project `CMD + B` you will see the following error -> `Missing required module 'CouchbaseLite`
 
 
 ![Module Map Missing Error Image](files/GuildImages/36290388-bd78-11e7-9327-50d7f05898ab.png)
 
 3. To fix the above error, create a folder group called CouchbaseLite
-4. Next create an "Empty" file in the CouchbaseLite group and call it module.modulemap (CouchbaseLite/module.modulemap) with following content: 
+4. Next, create an "Empty" file in the CouchbaseLite group and call it module.modulemap (CouchbaseLite/module.modulemap) 
+
+5. Add the following content to the module.modulemap file : 
 
 
 ```swift
@@ -69,12 +74,12 @@ module CouchbaseLite {
 }
 ```
 
-It should look something like this image below:
+The module.modulemap file should look like this image below:
 
 ![Module Map Project](files/GuildImages/mm340234234324324-234324324.png)
 
 5. Select the project and then select the non-test target under *targets*
-6. Next select the *Build Settings* tab and search for `import paths`
+6. Select the *Build Settings* tab and search for `import paths`
 7. Find section for `Swift Compiler - Search Paths` and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)` ![module map build settings](files/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
 
 **NOTE:** If you have `Show Setting Names` enabled in the editor menu the Setting name of the key will be `SWIFT_INCLUDE_PATH` instead of `Import Paths`
