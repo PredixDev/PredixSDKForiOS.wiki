@@ -14,3 +14,6 @@
 * Authentication (Coming soon!)
 * PredixUIKit (Coming soon!)
 * Authentication with PredixUIKit (Coming soon!)
+
+**API Documentation:**
+* [API Docs](http://predixdev.github.io/PredixMobileSDK/iOS/)
