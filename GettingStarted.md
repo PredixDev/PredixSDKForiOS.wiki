@@ -97,7 +97,7 @@ The following screenshot shows how the project structure looks like after you bu
 
 ## **Authentication UI**
 
-Lets create the UI in Main.storyboard/ViewController which will initiate the authentication call, take credentials input and and display the ongoing activity/results.
+Lets create the UI in Main.storyboard/ViewController which will initiate the authentication call, take credentials input, and display the ongoing activity/results.
 
 ![Authentication UI Image](files/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
 
@@ -154,7 +154,7 @@ class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegat
 }
 ```
 
-For convenience, we have defined a function in the ViewController to handle updating the lable text on the main thread so that we don't have to deal with it in the code that matters:
+For your convenience, we have defined a function in the ViewController to handle updating the lable text on the main thread so that we don't have to deal with it in the code that matters:
 
 ```swift
 class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegate {
