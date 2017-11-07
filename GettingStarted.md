@@ -18,7 +18,7 @@ The Predix SDK for iOS is the easiest way to integrate with Predix services. As 
 
 ## **Install and Configure the PredixSDKForiOS**
 
-You can choose to install the SDK using Carthage and or by downloading the binary from our GitHub repository.  
+You can choose to install the SDK using Carthage or by downloading the binary from our GitHub repository.  
 
 ### Using Carthage
     
