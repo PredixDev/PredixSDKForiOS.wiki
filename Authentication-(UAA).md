@@ -16,7 +16,7 @@ Code grant, User Password, Client Credentials and more
 
 NativeUI, WebView, SFAuthenticationSession or SFSafariViewController
 
-### Visit our how to guild
+### Visit our how to guide
 
 [link]()
 
