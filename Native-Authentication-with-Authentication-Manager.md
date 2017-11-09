@@ -1,0 +1,149 @@
+## **Authentication UI**
+
+Lets create the UI in Main.storyboard/ViewController which will initiate the authentication call, take credentials input, and display the ongoing activity/results.
+
+![Authentication UI Image](files/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
+
+**IBOutlets for the controls which we have just created above are named as:**
+
+```swift
+@IBOutlet weak var usernameTextField: UITextField!
+@IBOutlet weak var passwordTextField: UITextField!
+@IBOutlet weak var signInButton: UIButton!
+@IBOutlet weak var statusLabel: UILabel!
+```
+
+
+
+**IBAction functions:**
+
+```swift
+@IBAction func signInPressed(_ sender: Any) {
+
+}
+```
+
+Hit the run button in XCode. We should see the login button in simulator/device.
+
+![FirstRun](files/GuildImages/firstRun.png)
+
+## **Authenticate with UAA**
+
+> **Note:** This guide does not cover the instructions to set up a UAA service, for more information on UAA Service, see  <https://www.predix.io/services/service.html?id=1172>
+
+> **Note:**	Authentication documentation: <http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html>  
+> and other examples are available at: <https://github.build.ge.com/predix-mobile/iOSAuthenticationExampleApps>
+
+First we need to make our ViewController a ServiceBasedAuthenticationHandlerDelegate
+
+```swift
+
+import UIKit
+import PredixMobileSDK
+
+class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegate {
+   ...
+}
+```
+
+Now we need to create a couple of class properties to hold our credential provider and authentication manager
+
+```swift
+
+class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegate {
+    ...
+    private var credentialProvider: AuthenticationCredentialsProvider?
+    private var authenticationManager: AuthenticationManager?
+}
+```
+
+For your convenience, we have defined a function in the ViewController to handle updating the lable text on the main thread so that we don't have to deal with it in the code that matters:
+
+```swift
+class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegate {
+...
+
+private func updateStatusText(message: String) {
+    DispatchQueue.main.async {
+        self.statusLabel.text = message
+    }
+}
+```
+
+Next, create an authentication configuration and an authentication manager.  
+In the ViewControllers 'ViewDidLoad' method, add the following code:
+
+```swift
+override func viewDidLoad() {
+    super.viewDidLoad()
+        
+    //Creates an authentication manager configuration configured for your UAA instance.  The baseURL, clientId and clientSecret can also be defined in your info.plist if you wish but for simplicity we have added these to the config below.
+    var configuration = AuthenticationManagerConfiguration()
+    configuration.baseURL = URL(string: "https://predixsdkforiosdemo.predix-uaa.run.aws-usw02-pr.ice.predix.io")
+    configuration.clientId = "NativeClient"
+    configuration.clientSecret = "test123"
+
+    //Create an online handler so that we can tell the authentication manager we want to authenticate online
+    let onlineHandler = UAAServiceAuthenticationHandler()
+    onlineHandler.authenticationServiceDelegate = self
+
+    //Create an authentication manager with our UAA configuration, set UAA as our authorization source, set the online handler so that the manager knows we want to authenticate online
+    authenticationManager = AuthenticationManager(configuration: configuration)
+    authenticationManager?.authorizationHandler = UAAAuthorizationHandler()
+    authenticationManager?.onlineAuthenticationHandler = onlineHandler
+        
+    //Tell authentication manager we are ready to authenticate, once we call authenticate it will call our delegate with the credential provider
+    authenticationManager?.authenticate { status in
+        self.updateStatusText(message: "Authentication \(status)")
+    }
+        
+    self.updateStatusText(message: "Authentication Started")
+}
+```
+
+
+## Apply the Authentication Logic
+
+We need to implement a few delegate methods so that our controller can react to events that happen during the authentication process.
+
+
+1. Implement the credential provider method as shown below:
+
+```swift
+func authenticationHandler(_ authenticationHandler: AuthenticationHandler, provideCredentialsWithCompletionHandler completionHandler: @escaping AuthenticationCredentialsProvider) {
+    //Set our credential provider so that when we sign in we can pass the username and password from the text fields to the authentication manager
+    credentialProvider = completionHandler
+}
+```
+
+2. Implement two additional methods that will be called in the event of an error or if the user is unable to authenticate because of entering bad credentials
+
+```swift
+public func authenticationHandler(_ authenticationHandler: PredixMobileSDK.AuthenticationHandler, didFailWithError error: Error) {
+    updateStatusText(message: "Authentication failed: \(error)")
+}
+    
+public func authenticationHandlerProvidedCredentialsWereInvalid(_ authenticationHandler: AuthenticationHandler) {
+    updateStatusText(message: "Invalid username and/or password")
+}
+```
+
+After applying all the authentication logics, lets call it from the login button IBAction. Replace the `@IBAction func signInPressed(_ sender: Any)`  logic with following code:
+
+```swift
+@IBAction func signInPressed(_ sender: Any) {
+    updateStatusText(message: "Authentication credentials received, sending request to UAA")
+    //Give the username and password to the credential provider
+    credentialProvider?(self.usernameTextField.text ?? "", self.passwordTextField.text ?? "")
+}
+```
+
+Click on the run button in XCode and then click the login button, you should see a login screen similar to the following:
+
+![UAA Auth login Image](files/GuildImages/43823420394729.png)
+
+Now, when you enter valid credentials and hit login you should see the following on your screen:
+
+> **Note:** if you are using our example UAA instance the credentials for the username and password is: demo
+
+![UAA loggedin image](files/GuildImages/564546456445656456456.png)
