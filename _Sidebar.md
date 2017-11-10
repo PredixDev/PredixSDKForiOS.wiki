@@ -1,5 +1,5 @@
 **Getting Started**
-* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting_Started)
+* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
 
 **Features**
 * [Authentication API (UAA)](https://github.com/PredixDev/PredixSDKForiOS/wiki/Authentication-(UAA))
