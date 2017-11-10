@@ -10,7 +10,7 @@
 * NoSQL local database
 
 **How-To Guides:**
-* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/GettingStarted)
+* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
 * [Authentication](https://github.com/PredixDev/PredixSDKForiOS/wiki/Native-Authentication-with-Authentication-Manager)
 * PredixUIKit (Coming soon!)
 * Authentication with PredixUIKit (Coming soon!)
