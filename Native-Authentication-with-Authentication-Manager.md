@@ -36,7 +36,7 @@ Hit the run button in XCode. We should see the login button in simulator/device.
 > **Note:**	Authentication documentation: <http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html>  
 > and other examples are available at: <https://github.build.ge.com/predix-mobile/iOSAuthenticationExampleApps>
 
-First we need to make our ViewController a ServiceBasedAuthenticationHandlerDelegate
+1. Make your ViewController a ServiceBasedAuthenticationHandlerDelegate .
 
 ```swift
 
@@ -48,7 +48,7 @@ class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegat
 }
 ```
 
-Now we need to create a couple of class properties to hold our credential provider and authentication manager
+2. Create a couple of class properties to hold your credential provider and authentication manager.
 
 ```swift
 
@@ -59,7 +59,7 @@ class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegat
 }
 ```
 
-For your convenience, we have defined a function in the ViewController to handle updating the lable text on the main thread so that we don't have to deal with it in the code that matters:
+For your convenience, we have defined a function in the ViewController to handle updating the lable text on the main thread so that you don't have to define this task multiple times in the code.
 
 ```swift
 class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegate {
@@ -72,7 +72,7 @@ private func updateStatusText(message: String) {
 }
 ```
 
-Next, create an authentication configuration and an authentication manager.  
+3. Create an authentication configuration and an authentication manager.  
 In the ViewControllers 'ViewDidLoad' method, add the following code:
 
 ```swift
@@ -106,7 +106,7 @@ override func viewDidLoad() {
 
 ## Apply the Authentication Logic
 
-We need to implement a few delegate methods so that our controller can react to events that happen during the authentication process.
+You need to implement a few delegate methods so that your controller can react to events that happen during the authentication process.
 
 
 1. Implement the credential provider method as shown below:
@@ -130,7 +130,7 @@ public func authenticationHandlerProvidedCredentialsWereInvalid(_ authentication
 }
 ```
 
-After applying all the authentication logics, lets call it from the login button IBAction. Replace the `@IBAction func signInPressed(_ sender: Any)`  logic with following code:
+3. After applying all the authentication logics, lets call it from the login button IBAction. Replace the `@IBAction func signInPressed(_ sender: Any)`  logic with following code:
 
 ```swift
 @IBAction func signInPressed(_ sender: Any) {
@@ -140,11 +140,12 @@ After applying all the authentication logics, lets call it from the login button
 }
 ```
 
-Click on the run button in XCode and then click the login button, you should see a login screen similar to the following:
+4. Click on the run button in XCode and then click the login button, you should see a login screen similar to the following:
 
 ![UAA Auth login Image](files/GuildImages/43823420394729.png)
 
-Now, when you enter valid credentials and hit login you should see the following on your screen:
+5. Enter valid credentials and click on the login button. 
+You will see the following on your screen:
 
 > **Note:** if you are using our example UAA instance the credentials for the username and password is: demo
 
