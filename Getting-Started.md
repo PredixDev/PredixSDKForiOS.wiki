@@ -94,10 +94,10 @@ The following screenshot shows how the project structure looks like after you bu
 
 ![screen shot 2017-10-24 at 11 00 57 am](files/GuildImages/da230c9a-bd78-11e7-9e72-91e27fb8de87.png)
 
+
+**Congratulations!**  You have successfully completed the Getting Started with the PredixSDKForiOS
+
 ## Next Steps
-
-Congratulations!  You have successfully completed the Getting Started with the PredixSDKForiOS!
-
 If you want to continue learning more about developing iOS applications on Predix visit our [How to use PredixUIKit guide](Coming Soon!)
 
 You can download the complete project [here](files/Examples/GettingStarted.zip)
