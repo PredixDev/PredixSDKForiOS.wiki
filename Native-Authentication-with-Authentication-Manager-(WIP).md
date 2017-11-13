@@ -1,4 +1,4 @@
-# Work in progress
+_This is a draft version of the document. An updated version of this document will be uploaded soon._
 
 ## **Authentication UI**
 
@@ -33,8 +33,7 @@ Hit the run button in XCode. We should see the login button in simulator/device.
 
 > **Note:** This guide does not cover the instructions to set up a UAA service, for more information on UAA Service, see  <https://www.predix.io/services/service.html?id=1172>
 
-> **Note:**	Authentication documentation: <http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html>  
-> and other examples are available at: <https://github.build.ge.com/predix-mobile/iOSAuthenticationExampleApps>
+> **Note:** [Authentication](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html)	 documentation and other examples are available at: <https://github.build.ge.com/predix-mobile/iOSAuthenticationExampleApps>
 
 1. Make your ViewController a ServiceBasedAuthenticationHandlerDelegate .
 
