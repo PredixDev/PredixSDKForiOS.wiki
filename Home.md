@@ -15,8 +15,7 @@ The Predix SDK for iOS is a powerful SDK designed to make developing IIoT applic
 * Authentication with PredixUIKit (Coming soon!)
 
 **API documentation**
-- For native API documentation specific to iOS/macOS please visit the [code documentation site](http://predixdev.github.io/PredixMobileSDK/iOS/)
+- For native API documentation specific to iOS/macOS please visit the [code documentation site](https://predixdev.github.io/PredixSDKForiOS/index.html)
 
 If your application is going to have a rich UI that displays data for these features be sure to checkout the [PredixUIKit](https://github.com/predixdev/predixmobileuikit)
-
 
