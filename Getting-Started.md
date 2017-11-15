@@ -1,14 +1,24 @@
-# PredixSDKForiOS Getting Started
+# PredixSDKforiOS
 
-The Predix SDK for iOS is the easiest way to integrate with Predix services. As of now it provides
+The Predix SDK for iOS is the easiest way to integrate with Predix services. Currently, the SDK supports the following: 
 
-- Timeseries API
-- Authentication (UAA) API
 - Asset API
-- UI Component
+- Authentication (UAA) API 
 - A Local NoSQL Database
-- Online API
 - Offline/Data sync
+- Online API
+- Timeseries API
+- UI Component
+
+**Note**: You must be familiar with XCode and Swift programming.
+
+### Before You Begin
+
+* Read the [README](https://github.com/PredixDev/PredixSDKForiOS/blob/master/README.md) file.
+* Download the required software.
+
+
+
 
 ## **Create a New Project**
 
@@ -18,10 +28,11 @@ The Predix SDK for iOS is the easiest way to integrate with Predix services. As 
 
 ## **Install and Configure the PredixSDKForiOS**
 
-You can choose to install the SDK using Carthage or by downloading the binary from our GitHub repository.  
+You can choose to install the SDK using Carthage **or** by downloading the binary from our GitHub repository.  
 
 ### Using Carthage
-    
+
+
 
          1. If you haven’t already, install the latest version of Carthage
          2. Create a file named `cartfile`
@@ -29,7 +40,6 @@ You can choose to install the SDK using Carthage or by downloading the binary fr
          4. Run `carthage update`
          5. `PredixMobileSDK.framework` is available at ./Carthage/Build/iOS.
 
-    
 
 ### Downloading Binary
 
@@ -46,9 +56,9 @@ You can choose to install the SDK using Carthage or by downloading the binary fr
 
 4. Drag the **PredixMobileSDK.framework** into the **Frameworks** group of Xcode's **Project Navigator**. 
 
-5. In Xcode select project/TARGETS/<target>/General tab in your project.
+5. In Xcode, select project/TARGETS/<target>/General tab in your project.
 
-6. In `Embeded Binaries` section add the  Add `PredixMobileSDK.framework` from Frameworks group.
+6. In `Embeded Binaries` section, add the `Add PredixMobileSDK.framework` from Frameworks group.
 
   ​
 
@@ -77,7 +87,7 @@ module CouchbaseLite {
 }
 ```
 
-The module.modulemap file should look like the following image:
+The **module.modulemap** file should look like the following image:
 
 ![Module Map Project](files/GuildImages/mm340234234324324-234324324.png)
 
