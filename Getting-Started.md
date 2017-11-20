@@ -8,7 +8,7 @@ For a list of all features please checkout our [features list](https://github.co
 
 ## Prerequisites
 
-This guide assumes you are familiar with XCode, the Swift programming language and the Swift coding concepts.  If you are not already familiar with these technologies and concepts you may want to consider reading Apple's [Getting Started documentation](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/) before continuing with this guide.
+This guide assumes you are familiar with Xcode, the Swift programming language and the Swift coding concepts.  If you are not already familiar with these technologies and concepts you may want to consider reading Apple's [Getting Started documentation](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/) before continuing with this guide.
 
 **Also make sure you have:**
 
