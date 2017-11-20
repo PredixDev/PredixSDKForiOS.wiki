@@ -1,24 +1,19 @@
 # PredixSDKforiOS
 
-The Predix SDK for iOS is the easiest way to integrate with Predix services. Currently, the SDK supports the following: 
+The Predix SDK for iOS is the easiest way to integrate with Predix services.
 
-- Asset API
-- Authentication (UAA) API 
-- A Local NoSQL Database
-- Offline/Data sync
-- Online API
-- Timeseries API
-- UI Component
+### features
 
-**Note**: You must be familiar with XCode and Swift programming.
+For a list of all features please checkout our [features list](https://github.com/PredixDev/PredixSDKForiOS/wiki) from the main documentation page 
 
-### Before You Begin
+## Prerequisites
+
+This guide assumes you are familiar with XCode, the Swift programming language and the Swift coding concepts.  If you are not already familiar with these technologies and concepts you may want to consider reading Apple's [Getting Started documentation](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/) before continuing with this guide.
+
+**Also make sure you have:**
 
 * Read the [README](https://github.com/PredixDev/PredixSDKForiOS/blob/master/README.md) file.
 * Download the required software.
-
-
-
 
 ## **Create a New Project**
 
