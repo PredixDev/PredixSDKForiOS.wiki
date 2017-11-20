@@ -28,13 +28,13 @@ You can choose to install the SDK using Carthage **or** by downloading the binar
 ### Using Carthage
 
 
-
-         1. If you haven’t already, install the latest version of Carthage
-         2. Create a file named `cartfile`
-         3. Enter PredixMobileSDK framework location —> `binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carthage/ios.json" >= 0.7`
-         4. Run `carthage update`
-         5. `PredixMobileSDK.framework` is available at ./Carthage/Build/iOS.
-
+```
+1. If you haven’t already, install the latest version of Carthage
+2. Create a file named `cartfile`
+3. Enter PredixMobileSDK framework location —> `binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carthage/ios.json" >= 0.7`
+4. Run `carthage update`
+5. `PredixMobileSDK.framework` is available at ./Carthage/Build/iOS.
+```
 
 ### Downloading Binary
 
