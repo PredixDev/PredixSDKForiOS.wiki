@@ -1,19 +1,19 @@
 **Getting Started**
-* [Getting Started](https://github.com/PredixDev/PredixMobileUIKit/wiki/Getting-Started)
+* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
 
 **Features**
-
-* Data Visualization (Coming soon!)
-* UAA Authentication View (Coming soon!)
-* Time Series View (Coming soon!)
+* [Authentication API (UAA)](https://github.com/PredixDev/PredixSDKForiOS/wiki/Authentication-(UAA))
+* Online API
+* Offline API
+* TimeSeries API
+* Asset API
+* NoSQL local database
 
 **How-To Guides:**
-
-* [Getting Started](https://github.com/PredixDev/PredixMobileUIKit/wiki/Getting-Started)
-* Authentication View (Coming soon!)
-* Time Series View (Coming soon!)
-* Data Visualization (Coming soon!)
+* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
+* [Authentication](https://github.com/PredixDev/PredixSDKForiOS/wiki/Native-Authentication-with-Authentication-Manager-(WIP))
+* PredixUIKit (Coming soon!)
+* Authentication with PredixUIKit (Coming soon!)
 
 **API Documentation:**
-
-* [API Docs](https://predixdev.github.io/PredixMobileUIKit/)
+* [API Docs](http://predixdev.github.io/PredixMobileSDK/iOS/)
