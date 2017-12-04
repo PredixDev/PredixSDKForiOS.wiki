@@ -8,20 +8,20 @@ For a list of all features please checkout our [features list](https://github.co
 
 ## Prerequisites
 
-This guide assumes you are familiar with Xcode, the Swift programming language and the Swift coding concepts.  If you are not already familiar with these technologies and concepts you may want to consider reading Apple's [Getting Started documentation](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/) before continuing with this guide.
+This guide assumes you are familiar with Xcode, the Swift programming language, and the Swift coding concepts.  If you are not already familiar with these technologies and concepts you may want to consider reading Apple's [Getting Started documentation](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/) before continuing with this guide.
 
-**Also make sure you have:**
+**Also make sure that you have:**
 
 * Read the [README](https://github.com/PredixDev/PredixSDKForiOS/blob/master/README.md) file.
-* Download the required software.
+* Downloaded the required software.
 
-## **Create a New Project**
+## **Creating a New Project**
 
   Open XCode and create a *Single View App* Xcode 
  
   **File** > **New** > **Project** > **iOS** > **Single View App**
 
-## **Install and Configure the PredixSDKForiOS**
+## **Installing and Configuring the PredixSDKForiOS**
 
 You can choose to install the SDK using Carthage **or** by downloading the binary from our GitHub repository.  
 
@@ -41,7 +41,7 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 ​	  Download the latest PredixSDKForiOS framework from <https://github.com/PredixDev/PredixSDKForiOS/releases>
 
 
-## **Add SDK to Project**
+## **Adding the SDK to Project**
 
 1. Open your application's Xcode project.
 
@@ -60,7 +60,7 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
   ![Add SDK to Project Image](files/GuildImages/bed57a2e-bd76-11e7-9a69-07bc1b51b258.png)
 
 
-### **Add the Module Map**
+### **Adding the Module Map**
 
 PredixSDKForiOS internally utilizes CouchbaseLite for syncing with the backend and it is written in Objective-C. Xcode requires a module map file so that PredixSDKForiOS can use CouchbaseLite module.
 
