@@ -23,7 +23,7 @@ This guide assumes you are familiar with Xcode, the Swift programming language, 
 
 ## **Installing and Configuring the PredixSDKForiOS**
 
-You can choose to install the SDK using Carthage **or** by downloading the binary from our GitHub repository.  
+You can choose to install the SDK using Carthage (as shown below) **or** by downloading the binary from our GitHub repository.  
 
 ### Using Carthage
 
@@ -53,7 +53,7 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 
 5. In Xcode, select project/TARGETS/<target>/General tab in your project.
 
-6. In `Embeded Binaries` section, add the `Add PredixMobileSDK.framework` from Frameworks group.
+6. Scroll down to the `Embeded Binaries` section and add the `PredixMobileSDK.framework` from Frameworks group.
 
   ​
 
