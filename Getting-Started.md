@@ -23,7 +23,7 @@ This guide assumes you are familiar with Xcode, the Swift programming language, 
 
 ## **Installing and Configuring the PredixSDKForiOS**
 
-You can choose to install the SDK using Carthage (as shown below) **or** by downloading the binary from our GitHub repository.  
+You can choose to install the SDK using [Carthage](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started#using-carthage) **or** by downloading the binary from our GitHub repository.  
 
 ### Using Carthage
 
@@ -47,7 +47,7 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 
 2. Create a **Frameworks** group in your project.
 
-3. Open downloaded framework using finder ( typically in ~/Downloads/PredixMobileSDK_iOS_vX.X.zip) or grab one from the Carthage build.
+3. Open downloaded framework using finder (typically in ~/Downloads/PredixMobileSDK_iOS_vX.X.zip) or grab one from the Carthage build.
 
 4. Drag the **PredixMobileSDK.framework** into the **Frameworks** group of Xcode's **Project Navigator**. 
 
@@ -71,9 +71,9 @@ PredixSDKForiOS internally utilizes CouchbaseLite for syncing with the backend a
 ![Module Map Missing Error Image](files/GuildImages/36290388-bd78-11e7-9327-50d7f05898ab.png)
 
 3. To fix the above error, create a folder group called CouchbaseLite
-4. Next, create an "Empty" file in the CouchbaseLite group and name it module.modulemap (CouchbaseLite/module.modulemap) 
+4. Create an "Empty" file in the CouchbaseLite group and name it `module.modulemap` (CouchbaseLite/module.modulemap) 
 
-5. Add the following content to the module.modulemap file : 
+5. Add the following content to the `module.modulemap` file : 
 
 
 ```swift
@@ -82,17 +82,17 @@ module CouchbaseLite {
 }
 ```
 
-The **module.modulemap** file should look like the following image:
+The **module.modulemap** file should look like the following:
 
 ![Module Map Project](files/GuildImages/mm340234234324324-234324324.png)
 
-5. Select the project and then select the non-test target under *targets*
+5. Select your project and then select the non-test target under *targets*
 6. Select the *Build Settings* tab and search for `import paths`
-7. Find section for `Swift Compiler - Search Paths` and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)` ![module map build settings](files/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
+7. Locate the `Swift Compiler - Search Paths` section and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)` ![module map build settings](files/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
 
 **NOTE:** If you have `Show Setting Names` enabled in the editor menu the Setting name of the key will be `SWIFT_INCLUDE_PATH` instead of `Import Paths`
 
-8. Build the project again `CMD+B`, compiler should be able to find the missing CouchbaseLite module by now.
+8. Enter `CMD+B` to build the project again, compiler should be able to find the missing CouchbaseLite module by now.
 
 The following screenshot shows how the project structure looks like after you build the project:
 
