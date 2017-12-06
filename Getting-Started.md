@@ -27,14 +27,14 @@ You can choose to install the SDK using [Carthage](https://github.com/PredixDev/
 
 ### Using Carthage
 
-1. If you haven’t already, install the latest version of Carthage
-2. Create a file named `cartfile`
+1. If you haven’t already, install the latest version of Carthage.
+2. Create a file named `cartfile`.
 3. Enter the following dependencies into the `cartfile`:
 ```
 binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carthage/ios.json" >= 0.7
 ```
-4. Run `carthage update`
-5. `PredixMobileSDK.framework` is available at ./Carthage/Build/iOS
+4. Run `carthage update`.
+5. `PredixMobileSDK.framework` is available at ./Carthage/Build/iOS .
 
 ### Downloading Binary
 
@@ -47,13 +47,13 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 
 2. Create a **Frameworks** group in your project.
 
-3. Open downloaded framework using finder (typically in ~/Downloads/PredixMobileSDK_iOS_vX.X.zip) or grab one from the Carthage build.
+3. Open downloaded framework using finder (typically in `~/Downloads/PredixMobileSDK_iOS_vX.X.zip`) or grab from the Carthage build.
 
 4. Drag the **PredixMobileSDK.framework** into the **Frameworks** group of Xcode's **Project Navigator**. 
 
-5. In Xcode, select project/TARGETS/<target>/General tab in your project.
+5. Navigate to project/TARGETS/<target>/ and select the **General** tab in your project.
 
-6. Scroll down to the `Embeded Binaries` section and add the `PredixMobileSDK.framework` from Frameworks group.
+6. Scroll down to the `Embeded Binaries` section and add the `PredixMobileSDK.framework` from **Frameworks** group.
 
   ​
 
@@ -65,13 +65,13 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 PredixSDKForiOS internally utilizes CouchbaseLite for syncing with the backend and it is written in Objective-C. Xcode requires a module map file so that PredixSDKForiOS can use CouchbaseLite module.
 
 1. Navigate to the **ViewController.swift** file and add an import for `PredixMobileSDK`.
-2. As soon as you try to build the project `CMD + B` you will see the following error -> `Missing required module 'CouchbaseLite`
+2. As soon as you try to build the project `CMD + B` you will see the following error -> `Missing required module 'CouchbaseLite`.
 
 
 ![Module Map Missing Error Image](files/GuildImages/36290388-bd78-11e7-9327-50d7f05898ab.png)
 
-3. To fix the above error, create a folder group called CouchbaseLite
-4. Create an "Empty" file in the CouchbaseLite group and name it `module.modulemap` (CouchbaseLite/module.modulemap) 
+3. To fix the above error, create a folder group called CouchbaseLite .
+4. Create an "Empty" file in the CouchbaseLite group and name it `module.modulemap` (CouchbaseLite/module.modulemap). 
 
 5. Add the following content to the `module.modulemap` file : 
 
@@ -86,8 +86,8 @@ The **module.modulemap** file should look like the following:
 
 ![Module Map Project](files/GuildImages/mm340234234324324-234324324.png)
 
-5. Select your project and then select the non-test target under *targets*
-6. Select the *Build Settings* tab and search for `import paths`
+5. Select your project and then select the non-test target under *targets*.
+6. Select the *Build Settings* tab and search for `import paths`.
 7. Locate the `Swift Compiler - Search Paths` section and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)` ![module map build settings](files/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
 
 **NOTE:** If you have `Show Setting Names` enabled in the editor menu the Setting name of the key will be `SWIFT_INCLUDE_PATH` instead of `Import Paths`
