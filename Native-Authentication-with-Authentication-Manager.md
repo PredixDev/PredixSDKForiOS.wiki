@@ -1,5 +1,3 @@
-_This is a draft version of the document. An updated version of this document will be uploaded soon._
-
 ## **Authentication UI**
 
 Lets create the UI in Main.storyboard/ViewController which will initiate the authentication call, take credentials input, and display the ongoing activity/results.
