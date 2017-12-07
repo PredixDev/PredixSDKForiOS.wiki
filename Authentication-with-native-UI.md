@@ -6,7 +6,11 @@ The goal of this guide is to show you how to use the Predix SDK For iOS Authenti
 
 ## **Authentication UI**
 
-First create the UI in Main.storyboard/ViewController which will initiate the authentication call, take credentials input, and display the ongoing activity/results.
+First we need to modify our story board to create a screen we can use to take the users credentials.
+
+1. Open Xcode and re-open the Getting Started project from the previous guide or create a new single view application.
+2. Now select the applications Main.storyboard
+3. Then select the first ViewController in the storyboard
 
 ![Authentication UI Image](/files/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
 
