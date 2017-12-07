@@ -162,3 +162,7 @@ You will see the following on your screen:
 > **Note:** if you are using our example UAA instance the credentials for the username and password is: demo
 
 ![UAA loggedin image](files/GuildImages/564546456445656456456.png)
+
+## Next Steps
+
+Check out the sample project (coming soon!)
