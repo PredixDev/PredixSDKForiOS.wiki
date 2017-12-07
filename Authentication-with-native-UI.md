@@ -13,7 +13,7 @@ First we need to modify our story board to create a screen we can use to take th
 3. Then select the first ViewController in the storyboard
 4. Now drag in some UILabels, UITextFields and a UIButton for the login screen.  Below is an example of a simple screen we put together for this guide.
 
-![Authentication UI Image](/files/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
+![Authentication UI Image](files/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
 
 **IBOutlets for the controls which we have just created above are named as:**
 
