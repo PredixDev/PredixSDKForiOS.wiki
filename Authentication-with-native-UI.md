@@ -3,7 +3,7 @@ The goal of this guide is to show you how to use the Predix SDK For iOS Authenti
 ## Prerequisites
 
 * Completed the Getting Started Guide
-* Knowledge of how Xcode Interface Builder works
+* Knowledge of how Xcode's [Interface Builder](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
 * How to connect Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
 
 ## **Authentication UI**
