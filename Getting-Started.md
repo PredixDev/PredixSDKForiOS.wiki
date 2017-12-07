@@ -15,7 +15,7 @@ This guide assumes you are comfortable using Xcode, the Swift programming langua
    
  ## **Installing and Configuring the PredixSDKForiOS**
 
-You can choose to install the SDK using [Carthage](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started#using-carthage) **or** by downloading the binary from our GitHub repository.  
+You can install the SDK using [Carthage](https://github.com/Carthage/Carthage/releases) 
 
 ### Using Carthage
 
