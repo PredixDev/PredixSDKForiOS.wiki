@@ -15,6 +15,8 @@ First we need to modify our story board to create a screen we can use to take th
 
 ![Authentication UI Image](files/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
 
+5. Next we need to assign the outlets to the ViewController.swift
+
 **IBOutlets for the controls which we have just created above are named as:**
 
 ```swift
