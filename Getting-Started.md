@@ -1,7 +1,7 @@
 # PredixSDKforiOS
 
 The Predix SDK for iOS is the easiest way to integrate with Predix services.
-For a list of all features please checkout the [features list](https://github.com/PredixDev/PredixSDKForiOS/wiki).
+For a complete list of features, see the [features list](https://github.com/PredixDev/PredixSDKForiOS/wiki).
 
 ## Prerequisites
 
@@ -13,7 +13,7 @@ This guide assumes you are comfortable using Xcode, the Swift programming langua
 * Downloaded the required software.
 
    
-  ## **Installing and Configuring the PredixSDKForiOS**
+ ## **Installing and Configuring the PredixSDKForiOS**
 
 You can choose to install the SDK using [Carthage](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started#using-carthage) **or** by downloading the binary from our GitHub repository.  
 
@@ -60,16 +60,17 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 
 PredixSDKForiOS internally utilizes CouchbaseLite for syncing with the backend and it is written in Objective-C. Xcode requires a module map file so that PredixSDKForiOS can use CouchbaseLite module.
 
-1. Navigate to the **ViewController.swift** file and add an import for `PredixMobileSDK`.
-2. As soon as you try to build the project `CMD + B` you will see the following error -> `Missing required module 'CouchbaseLite`.
+**Note**: You must create a `module.modulemap` file and add it to your project. 
+          If you attempt to navigate to the **ViewController.swift** file and add an import for `PredixMobileSDK` without  adding a `module.modulemap` file, you will encounter the following error as soon as you build your project using the `CMD + B` command.
 
+  `Missing required module 'CouchbaseLite' `
 
 ![Module Map Missing Error Image](files/GuildImages/36290388-bd78-11e7-9327-50d7f05898ab.png)
 
-3. Create a folder group called CouchbaseLite .
-4. Create an "Empty" file in the CouchbaseLite group and name it `module.modulemap` (CouchbaseLite/module.modulemap). 
+1. Create a folder group called CouchbaseLite .
+2. Create an "Empty" file in the CouchbaseLite group and name it `module.modulemap` (CouchbaseLite/module.modulemap). 
 
-5. Add the following content to the `module.modulemap` file : 
+3. Add the following content to the `module.modulemap` file : 
 
 
 ```swift
@@ -82,13 +83,13 @@ The **module.modulemap** file should look like the following:
 
 ![Module Map Project](files/GuildImages/mm340234234324324-234324324.png)
 
-5. Select your project and then select the non-test target under *targets*.
-6. Select the *Build Settings* tab and search for `import paths`.
-7. Locate the `Swift Compiler - Search Paths` section and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)` ![module map build settings](files/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
+4. Select your project and then select the non-test target under *targets*.
+5. Select the *Build Settings* tab and search for `import paths`.
+6. Locate the `Swift Compiler - Search Paths` section and update the `Import Paths` value with `$(SRCROOT)/$(PRODUCT_NAME)` ![module map build settings](files/GuildImages/97d0dc1e-bd78-11e7-9a1a-644b6e3334db.png)
 
 **NOTE:** If you have `Show Setting Names` enabled in the editor menu the Setting name of the key will be `SWIFT_INCLUDE_PATH` instead of `Import Paths`
 
-8. Enter `CMD+B` to build the project again, compiler should be able to find the missing CouchbaseLite module by now.
+7. Enter `CMD+B` to build the project again, compiler should be able to find the missing CouchbaseLite module by now.
 
 The following screenshot shows how the project structure looks like after you build the project:
 
