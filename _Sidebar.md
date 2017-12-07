@@ -11,7 +11,7 @@
 
 **How-To Guides:**
 * [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
-* [Authentication](https://github.com/PredixDev/PredixSDKForiOS/wiki/Authentication-Guides)
+* [Authentication with native UI](https://github.com/PredixDev/PredixSDKForiOS/wiki/Authentication-with-native-UI)
 * PredixUIKit (Coming soon!)
 * Authentication with PredixUIKit (Coming soon!)
 
