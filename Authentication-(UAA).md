@@ -22,14 +22,8 @@ The SDK will work with TouchID and FaceID out of the box, simply tell the Authen
 
 Usernames and Passwords are never stored by the SDK and tokens are secured in Apple's device Keychain and can only be accessed by the user who stored them.
 
-### Visit our how to guide
+### Next Steps
 
-[link]()
-
-### See our example application
-
-[link]()
-
-### Code documentation
-
-[Authentication Manager](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html)
+* Visit our [How-to guides](https://github.com/PredixDev/PredixSDKForiOS/wiki)
+* Check out the [AuthenticationManager code documentation](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html)
+* See our [example applications]()
