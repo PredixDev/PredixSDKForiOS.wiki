@@ -24,6 +24,6 @@ Usernames and Passwords are never stored by the SDK and tokens are secured in Ap
 
 ### Next Steps
 
-* Visit our [How-to guides](https://github.com/PredixDev/PredixSDKForiOS/wiki)
+* Visit the [How-to guides](https://github.com/PredixDev/PredixSDKForiOS/wiki)
 * Check out the [AuthenticationManager code documentation](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html)
-* See our [example applications]()
+* See the [example applications]()
