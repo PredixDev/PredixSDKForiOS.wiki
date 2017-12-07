@@ -1,20 +1,26 @@
-Authentication APIs allow you to authenticate users and your application with [Predix UAA](https://docs.predix.io/en-US/content/service/security/user_account_and_authentication/).
+The Predix SDK for iOS has support for interfacing with [Predix UAA](https://docs.predix.io/en-US/content/service/security/user_account_and_authentication/) and supports several forms of UAA authentication.
+
+### UAA integration for Predix SDK for iOS features
+* Native authentication using User Credentials
+* WebView authentication using Authorization Code Grant
+* RefreshToken authentication using Biometrics (TouchID and FaceID)
+* Client Credential authentication for applications that do not use a Username and Password to protect their applications.
+
+### iOS features that can be used with UAA for Predix SDK for iOS
+
+* Native UI login
+* UIWebView login
+* WKWebView login
+* SafariViewController login
+* SFAuthenticationSession
 
 ### Use biometric authentication
 
 The SDK will work with TouchID and FaceID out of the box, simply tell the Authentication API that you want to use biometric authentication and the SDK will do the work for you.
 
-### Built with security in mind
+### Usernames and passwords are never stored
 
 Usernames and Passwords are never stored by the SDK and tokens are secured in Apple's device Keychain and can only be accessed by the user who stored them.
-
-### Works with several UAA authentication modes
-
-Code grant, User Password, Client Credentials and more
-
-### Implement authentication your way
-
-NativeUI, WebView, SFAuthenticationSession or SFSafariViewController
 
 ### Visit our how to guide
 
