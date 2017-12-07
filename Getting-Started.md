@@ -1,27 +1,19 @@
 # PredixSDKforiOS
 
 The Predix SDK for iOS is the easiest way to integrate with Predix services.
-
-### features
-
-For a list of all features please checkout our [features list](https://github.com/PredixDev/PredixSDKForiOS/wiki) from the main documentation page 
+For a list of all features please checkout the [features list](https://github.com/PredixDev/PredixSDKForiOS/wiki).
 
 ## Prerequisites
 
-This guide assumes you are familiar with Xcode, the Swift programming language, and the Swift coding concepts.  If you are not already familiar with these technologies and concepts you may want to consider reading Apple's [Getting Started documentation](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/) before continuing with this guide.
+This guide assumes you are comfortable using Xcode, the Swift programming language, and the Swift coding concepts.  If you are not already familiar with these technologies and concepts you may want to consider reading Apple's [Getting Started documentation](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/) before continuing with this guide.
 
 **Also make sure that you have:**
 
 * Read the [README](https://github.com/PredixDev/PredixSDKForiOS/blob/master/README.md) file.
 * Downloaded the required software.
 
-## **Creating a New Project**
-
-  Open XCode and create a *Single View App* Xcode 
- 
-  **File** > **New** > **Project** > **iOS** > **Single View App**
-
-## **Installing and Configuring the PredixSDKForiOS**
+   
+  ## **Installing and Configuring the PredixSDKForiOS**
 
 You can choose to install the SDK using [Carthage](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started#using-carthage) **or** by downloading the binary from our GitHub repository.  
 
@@ -41,19 +33,23 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 ​	  Download the latest PredixSDKForiOS framework from <https://github.com/PredixDev/PredixSDKForiOS/releases>
 
 
-## **Adding the SDK to Project**
+## **Adding the SDK to your Project**
 
-1. Open your application's Xcode project.
+1. Open XCode and create a new project, *Single View App* . 
+   
+   **File** > **New** > **Project** > **iOS** > **Single View App**
 
-2. Create a **Frameworks** group in your project.
+2. Open your application's Xcode project.
 
-3. Open downloaded framework using finder (typically in `~/Downloads/PredixMobileSDK_iOS_vX.X.zip`) or grab from the Carthage build.
+3. Create a **Frameworks** group in your project.
 
-4. Drag the **PredixMobileSDK.framework** into the **Frameworks** group of Xcode's **Project Navigator**. 
+4. Open downloaded framework using finder (typically in `~/Downloads/PredixMobileSDK_iOS_vX.X.zip`) or grab from the Carthage build.
 
-5. Navigate to project/TARGETS/<target>/ and select the **General** tab in your project.
+5. Drag the **PredixMobileSDK.framework** into the **Frameworks** group of Xcode's **Project Navigator**. 
 
-6. Scroll down to the `Embeded Binaries` section and add the `PredixMobileSDK.framework` from **Frameworks** group.
+6. Navigate to project/TARGETS/_target_/ and select the **General** tab in your project.
+
+7. Scroll down to the `Embeded Binaries` section and add the `PredixMobileSDK.framework` from **Frameworks** group.
 
   ​
 
@@ -70,7 +66,7 @@ PredixSDKForiOS internally utilizes CouchbaseLite for syncing with the backend a
 
 ![Module Map Missing Error Image](files/GuildImages/36290388-bd78-11e7-9327-50d7f05898ab.png)
 
-3. To fix the above error, create a folder group called CouchbaseLite .
+3. Create a folder group called CouchbaseLite .
 4. Create an "Empty" file in the CouchbaseLite group and name it `module.modulemap` (CouchbaseLite/module.modulemap). 
 
 5. Add the following content to the `module.modulemap` file : 
