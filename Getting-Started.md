@@ -19,14 +19,18 @@ You can install the SDK using [Carthage](https://github.com/Carthage/Carthage/re
 
 ### Using Carthage
 
-1. If you haven’t already, install the latest version of Carthage.
-2. Create a file named `cartfile`.
-3. Enter the following dependencies into the `cartfile`:
+1. Open Xcode and create a new project, *Single View App* . 
+   
+   **File** > **New** > **Project** > **iOS** > **Single View App**
+
+2. If you haven’t already, install the latest version of [Carthage](https://github.com/Carthage/Carthage).
+3. Create a file named `cartfile` in your project.
+4. Enter the following dependencies into the `cartfile`:
 ```
 binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carthage/ios.json" >= 0.7
 ```
-4. Run `carthage update`.
-5. `PredixMobileSDK.framework` is available at ./Carthage/Build/iOS .
+5. Run `carthage update` in terminal.
+6. `PredixSDK.framework` is available at ./Carthage/Build/iOS .
 
 ### Downloading Binary
 
@@ -35,21 +39,18 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 
 ## **Adding the SDK to your Project**
 
-1. Open XCode and create a new project, *Single View App* . 
-   
-   **File** > **New** > **Project** > **iOS** > **Single View App**
 
-2. Open your application's Xcode project.
+1. Open your application's Xcode project.
 
 3. Create a **Frameworks** group in your project.
 
 4. Open downloaded framework using finder (typically in `~/Downloads/PredixMobileSDK_iOS_vX.X.zip`) or grab from the Carthage build.
 
-5. Drag the **PredixMobileSDK.framework** into the **Frameworks** group of Xcode's **Project Navigator**. 
+5. Drag the **PredixSDK.framework** into the **Frameworks** group of Xcode's **Project Navigator**. 
 
 6. Navigate to project/TARGETS/_target_/ and select the **General** tab in your project.
 
-7. Scroll down to the `Embeded Binaries` section and add the `PredixMobileSDK.framework` from **Frameworks** group.
+7. Scroll down to the `Embeded Binaries` section and add the `PredixSDK.framework` from **Frameworks** group.
 
   ​
 
@@ -61,7 +62,7 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 PredixSDKForiOS internally utilizes CouchbaseLite for syncing with the backend and it is written in Objective-C. Xcode requires a module map file so that PredixSDKForiOS can use CouchbaseLite module.
 
 **Note**: You must create a `module.modulemap` file and add it to your project. 
-          If you attempt to navigate to the **ViewController.swift** file and add an import for `PredixMobileSDK` without  adding a `module.modulemap` file, you will encounter the following error as soon as you build your project using the `CMD + B` command.
+          If you attempt to navigate to the **ViewController.swift** file and add an import for `PredixSDK` without  adding a `module.modulemap` file, you will encounter the following error as soon as you build your project using the `CMD + B` command.
 
   `Missing required module 'CouchbaseLite' `
 
