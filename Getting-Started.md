@@ -7,15 +7,17 @@ For a complete list of features, see the [features list](https://github.com/Pred
 
 This guide assumes you are comfortable using Xcode, the Swift programming language, and the Swift coding concepts.  If you are not already familiar with these technologies and concepts you may want to consider reading Apple's [Getting Started documentation](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/) before continuing with this guide.
 
-**Also make sure that you have:**
+**Before you begin:**
 
-* Read the [README](https://github.com/PredixDev/PredixSDKForiOS/blob/master/README.md) file.
-* Downloaded the required software.
+* Read the [README](https://github.com/PredixDev/PredixSDKForiOS/blob/master/README.md) file
+* Download Xcode 9.2 or later
+* Download and install the latest version of Carthage
+* If you are behind a firewall/proxy, access GitHub from the Mac Terminal
 
    
  ## **Installing and Configuring the PredixSDKForiOS**
 
-You can install the SDK using [Carthage](https://github.com/Carthage/Carthage/releases) 
+You can install the SDK using [Carthage](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started#using-carthage)  **or** [Downloading Binaries](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started#downloading-binary)
 
 ### Using Carthage
 
@@ -30,11 +32,12 @@ You can install the SDK using [Carthage](https://github.com/Carthage/Carthage/re
 binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carthage/ios.json" >= 0.7
 ```
 5. Run `carthage update` in terminal.
-6. `PredixSDK.framework` is available at ./Carthage/Build/iOS .
+6. `PredixSDK.framework` is available at ./Carthage/Build/iOS.
+
 
 ### Downloading Binary
 
-​	  Download the latest PredixSDKForiOS framework from <https://github.com/PredixDev/PredixSDKForiOS/releases>
+​	  Download the latest PredixSDKForiOS framework from:  <https://github.com/PredixDev/PredixSDKForiOS/releases>
 
 
 ## **Adding the SDK to your Project**
@@ -50,7 +53,7 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 
 6. Navigate to project/TARGETS/_target_/ and select the **General** tab in your project.
 
-7. Scroll down to the `Embeded Binaries` section and add the `PredixSDK.framework` from **Frameworks** group.
+7. Scroll down to the `Embedded Binaries` section and add the `PredixSDK.framework` from **Frameworks** group.
 
   ​
 
