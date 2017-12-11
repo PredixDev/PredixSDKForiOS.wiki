@@ -3,7 +3,7 @@
 
 **Features**
 * [Authentication API (UAA)](https://github.com/PredixDev/PredixSDKForiOS/wiki/Authentication-(UAA))
-* Online API
+* [Online API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Online-API)
 * Offline API
 * TimeSeries API
 * Asset API
