@@ -12,14 +12,15 @@ You must have:
 
 Modify your story board to create a screen that you can use to allow your users to input their user credentials.
 
-1. Open Xcode and re-open the Getting Started project from the previous guide or create a new single view application.
-2. Now select the applications Main.storyboard
-3. Then select the first ViewController in the storyboard
-4. Now drag in some UILabels, UITextFields and a UIButton for the login screen.  Below is an example of a simple screen we put together for this guide.
+1. Open Xcode and re-open the **Getting Started** project from the previous guide or create a new _single view application_.
+2. Select the applications `Main.storyboard`.
+3. Then, select the first `ViewController` in the storyboard.
+4. Drag in some `UILabels`, `UITextFields`, and a `UIButton` for your login screen.  
+Following is an example of a simple login screen that we have put together for this guide.
 
 ![Authentication UI Image](files/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
 
-5. Next we need to assign the IBOutlets and an IBAction in the ViewController.swift
+5. Assign the `IBOutlets` and an `IBAction` in the `ViewController.swift`.
 
 **IBOutlets for the controls which we have just created above are named as:**
 
@@ -40,7 +41,7 @@ Modify your story board to create a screen that you can use to allow your users 
 }
 ```
 
-6.Hit the run button in XCode. We should see the login button in simulator/device.
+6.Hit the **run** button in Xcode. You should see the login button in simulator/device.
 
 ![FirstRun](files/GuildImages/firstRun.png)
 
@@ -87,7 +88,7 @@ private func updateStatusText(message: String) {
 ```
 
 3. Create an authentication configuration and an authentication manager.  
-In the `ViewControllers` 'ViewDidLoad' method, add the following code:
+In the `ViewControllers` `ViewDidLoad` method, add the following code:
 
 ```swift
 override func viewDidLoad() {
@@ -154,7 +155,7 @@ public func authenticationHandlerProvidedCredentialsWereInvalid(_ authentication
 }
 ```
 
-4. Click on the run button in XCode and then click the login *Button*, you should see a login screen similar to the following:
+4. Click on the **run** button in Xcode and then click the login *Button*, you should see a login screen similar to the following:
 
 ![UAA Auth login Image](files/GuildImages/43823420394729.png)
 
