@@ -29,7 +29,7 @@ You can install the SDK using [Carthage](https://github.com/PredixDev/PredixSDKF
 3. Create a file named `cartfile` in your project.
 4. Enter the following dependencies into the `cartfile`:
 ```
-binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carthage/ios.json" >= 0.7
+binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carthage/ios.json" >= 0.8
 ```
 5. Run `carthage update` in terminal.
 6. `PredixSDK.framework` is available at ./Carthage/Build/iOS.
