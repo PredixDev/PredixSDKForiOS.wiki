@@ -2,13 +2,15 @@ The goal of this guide is to show you how to use the Predix SDK For iOS Authenti
 
 ## Prerequisites
 
+You must have:
+
 * Completed the Getting Started Guide
 * Knowledge of Xcode's [Interface Builder](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
-* How to connect Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
+* Experience in connecting the Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
 
-## **Authentication UI**
+## **Create the Authentication UI Login Screen**
 
-First we need to modify our story board to create a screen we can use to take the users credentials.
+Modify your story board to create a screen that you can use to allow your users to input their user credentials.
 
 1. Open Xcode and re-open the Getting Started project from the previous guide or create a new single view application.
 2. Now select the applications Main.storyboard
