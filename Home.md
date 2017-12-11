@@ -2,7 +2,7 @@ The Predix SDK for iOS is a powerful SDK designed to make developing IIoT applic
 
 **Predix SDK for iOS Features:**
 * [Authentication API (UAA)](https://github.com/PredixDev/PredixSDKForiOS/wiki/Authentication-(UAA))
-* Online API
+* [Online API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Online-API)
 * Offline API
 * TimeSeries API
 * Asset API
