@@ -74,7 +74,7 @@ text = "Hello from A Predix Service Protected by UAA";
 
 ## Next Steps
 
-* Check out the [AuthenticationManager API documentation](https://predixdev.github.io/PredixSDKForiOS/Extensions/URLSession.html)
-* See the [example applications](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/OnlineAPI)
+* Check out the [Online API documentation](https://predixdev.github.io/PredixSDKForiOS/Extensions/URLSession.html)
+* See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/OnlineAPI)
 
 
