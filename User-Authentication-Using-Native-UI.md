@@ -168,4 +168,5 @@ You will see the following on your screen:
 
 ## Next Steps
 
-Check out the sample project (coming soon!)
+Check out the [AuthenticationManager API documentation](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html)
+Check out the [sample project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/Authentication/NativeAuthenticationDemo)
