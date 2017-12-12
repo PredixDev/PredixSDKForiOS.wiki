@@ -4,6 +4,8 @@ The goal of this guide is to show you how to use the Online API provided by Pred
 
 * Completed the Getting Started Guide
 * Completed the Authentication with native UI Guide
+* Knowledge of Xcode's [Interface Builder](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
+* Experience in connecting the Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
 
 ## **Getting a Bearer token from UAA**
 
