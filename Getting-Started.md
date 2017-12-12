@@ -105,4 +105,4 @@ The following screenshot shows how the project structure looks like after you bu
 
 ## Next Steps
 
-See the [example applications](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/GettingStarted)
+See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/GettingStarted)
