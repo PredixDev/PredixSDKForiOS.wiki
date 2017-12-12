@@ -11,5 +11,4 @@ Next Steps
 
 * Visit the [How-to guides](https://github.com/PredixDev/PredixSDKForiOS/wiki)
 * Check out the [Online API documentation](https://predixdev.github.io/PredixSDKForiOS/Extensions/URLSession.html)
-* See the [example applications]()
 
