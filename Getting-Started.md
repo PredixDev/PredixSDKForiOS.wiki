@@ -104,11 +104,5 @@ The following screenshot shows how the project structure looks like after you bu
 **Congratulations!**  You have successfully completed the Getting Started with the PredixSDKForiOS
 
 ## Next Steps
-If you want to continue learning more about developing iOS applications on Predix visit our [How to use PredixUIKit guide](Coming Soon!)
 
-You can download the complete project [here](files/Examples/GettingStarted.zip)
-
-## Related Documentation
-For more information about authentication, see authentication guides and examples (Coming Soon!)
-
-For any other features, see our main guide here (Coming Soon!)
+See the [example applications](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/GettingStarted)
