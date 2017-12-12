@@ -2,32 +2,35 @@ The goal of this guide is to show you how to use the Online API provided by Pred
 
 ## Prerequisites
 
-* Completed the Getting Started Guide
-* Completed the Authentication with native UI Guide
+You must have:
+
+* Completed all tasks from our Getting Started Guide
+* Completed all tasks from our User Authentication with native UI Guide
 * Knowledge of Xcode's [Interface Builder](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
 * Experience in connecting the Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
 
-## **Getting a Bearer token from UAA**
+## **Retrieving a Bearer Token from UAA**
 
-Using the Authentication with native UI Guide as a base we are going to bring in the Authentication Manager and views from that project and wire up and authentication screen that takes us to a screen where we can simply press a button and send a request to a service in Predix without having to do anything with the UAA bearer token.
+Using the Authentication with native UI Guide as a base we are going to bring in the Authentication Manager and views from that project and bring up and authentication screen. The authentication screen allows us to simply press a button and send a request to a Predix Service without requesting for a UAA bearer token.
 
-Given we are going to reference that example for authentication I you haven't visited the Authentication with native UI Guide I would suggest completing that guide first and then coming back.
+**Note** - Since we are referencing the [User Authentication Using Native UI Guide] (https://github.com/PredixDev/PredixSDKForiOS/wiki/User-Authentication-Using-Native-UI) example for authentication, we strongly suggest that you read this guide and complete the tasks outlined in this guide before continuing with the tasks below.
 
-### Adding a new View Controller
+### Adding a New View Controller
 
-1. Open the project and create a new UIViewController (File->New->File...) **Image here**
-2. When prompted select `Cocoa Touch Class` **Image here**
-3. Give the class a name like `OnlineAPIViewController` and make sure it is a Subclass of: `UIViewController` **Image here**
-4. Once you have created the new UIViewController Go to the main StoryBoard and drag in a new View Controller **Image here**
-5. Modify the View Controller so that it has a `Custom Class` that matches the name of the UIViewController you created on step 3 **Image here**
-6. Add a button and two labels **Image here**
-7. Select the login view from the StoryBoard and add a manual segues that connects to the view View Controller **Image here**
-8. Select the StoryBoard Segue and provide a name in the Identifier field.  In our example I used `onlineAPI` **Image here**
-9. Now you need to add your new View Controllers IBOutlets and IBAction to your UIViewController **Image here**
+1.	Open your project and create a new `UIViewController`.
+        **File > New > Cocoa Touch Class**
+2.	Enter  **Class:** name,  `OnlineAPIViewController` and select the **Subclass of:** `UIViewController` from the drop down.
+3.	Navigate to your main **StoryBoard** and drag in a new **View Controller**  **Add Image here** 
+4.	Modify your **View Controller** to include a **Custom Class** that matches the name of the `UIViewController` that you created in Step 2. **image here** 
+5.	Add a **button** and two **labels** as shown below. **Image here** 
+6.	Select the **login view** from the **StoryBoard** and add manual segues that connects to the **View Controller**  **Image here** 
+7.	Select the **StoryBoard Segue** and enter a name in the **Identifier** field. For this example, we are using the name, **onlineAPI**.  **Image here** 
+8.	Add your new **View Controllers**, `IBOutlets` and `IBAction` to your `UIViewController`.  **Image here** 
 
-### Making an online API Call
 
-1. In your newly created IBAction add the following code
+### Making an Online API Call
+
+1. In your newly created `IBAction` add the following code:
 
 ```swift
 @IBAction func sendOnlineRequest(_ sender: Any) {
@@ -57,7 +60,7 @@ Given we are going to reference that example for authentication I you haven't vi
     task.resume()
 }
 ```
-If everything worked you should see a status of 200 and a response body.
+If the call is successful, you will see a statusCode:200 in the Status Label and a response body.
 
 Status Label:
 
@@ -68,7 +71,7 @@ got a response from https://predixsdkhelloapi.run.aws-usw02-pr.ice.predix.io/hel
 Response Label:
 ```
 {
-text = "Hello from A Predix Service Protected by UAA";
+text = "Hello from a Predix Service Protected by UAA";
 }
 ```
 
