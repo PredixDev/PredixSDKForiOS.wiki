@@ -21,13 +21,29 @@ Using the [Authentication API Guide](https://github.com/PredixDev/PredixSDKForiO
 1.	Open your project and create a new `UIViewController`.
         **File > New > Cocoa Touch Class**
 2.	Enter  **Class:** name,  `OnlineAPIViewController` and select the **Subclass of:** `UIViewController` from the drop down.
-3.	Navigate to your main **StoryBoard** and drag in a new **View Controller**.  **[Add Image here]** 
-4.	Modify your **View Controller** to include a **Custom Class** that matches the name of the `UIViewController` that you created in Step 2. **[Add image here]** 
-5.	Add a **button** and two **labels** as shown below. **[Add Image here]** 
-6.	Select the **login view** from the **StoryBoard** and add manual segues that connects to the **View Controller**.  **[Add Image here]** 
-7.	Select the **StoryBoard Segue** and enter a name in the **Identifier** field. For this example, we are using the name, **onlineAPI**.  **[Add Image here]** 
-8.	Add your new **View Controllers**, `IBOutlets` and `IBAction` to your `UIViewController`.  **[Add Image here]** 
+3.	Navigate to your main **StoryBoard** and drag in a new **View Controller**.
 
+![Add View Controller](files/GuildImages/GettingStarted/AddViewController.png)
+
+4.	Modify your **View Controller** to include a **Custom Class** that matches the name of the `UIViewController` that you created in Step 2. 
+
+![Update View Controller class](files/GuildImages/GettingStarted/UpodateViewControllerName.png)
+ 
+5.	Add a **button** and two **labels** as shown below.
+
+![Add content](files/GuildImages/GettingStarted/OnlineViewControllerStoryBoard.png)
+ 
+6.	Select the **login view** from the **StoryBoard** and add manual segues that connects to the **View Controller**.  
+
+![manual segue](files/GuildImages/GettingStarted/AddManualSegue.png)
+
+7.	Select the **StoryBoard Segue** and enter a name in the **Identifier** field. For this example, we are using the name, **onlineAPI**.
+
+![add segue identifier](files/GuildImages/GettingStarted/AddingSegue.png)
+
+8.	Add your new **View Controllers**, `IBOutlets` and `IBAction` to your `UIViewController`.
+
+![Wire up controller](files/GuildImages/GettingStarted/WireUpOutlets.png) 
 
 ### Making an Online API Call
 
