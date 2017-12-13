@@ -23,27 +23,27 @@ Using the [Authentication API Guide](https://github.com/PredixDev/PredixSDKForiO
 2.	Enter  **Class:** name,  `OnlineAPIViewController` and select the **Subclass of:** `UIViewController` from the drop down.
 3.	Navigate to your main **StoryBoard** and drag in a new **View Controller**.
 
-![Add View Controller](files/GuildImages/GettingStarted/AddViewController.png)
+![Add View Controller](files/GuildImages/AddViewController.png)
 
 4.	Modify your **View Controller** to include a **Custom Class** that matches the name of the `UIViewController` that you created in Step 2. 
 
-![Update View Controller class](files/GuildImages/GettingStarted/UpodateViewControllerName.png)
+![Update View Controller class](files/GuildImages/UpodateViewControllerName.png)
  
 5.	Add a **button** and two **labels** as shown below.
 
-![Add content](files/GuildImages/GettingStarted/OnlineViewControllerStoryBoard.png)
+![Add content](files/GuildImages/OnlineViewControllerStoryBoard.png)
  
 6.	Select the **login view** from the **StoryBoard** and add manual segues that connects to the **View Controller**.  
 
-![manual segue](files/GuildImages/GettingStarted/AddManualSegue.png)
+![manual segue](files/GuildImages/AddManualSegue.png)
 
 7.	Select the **StoryBoard Segue** and enter a name in the **Identifier** field. For this example, we are using the name, **onlineAPI**.
 
-![add segue identifier](files/GuildImages/GettingStarted/AddingSegue.png)
+![add segue identifier](files/GuildImages/AddingSegue.png)
 
 8.	Add your new **View Controllers**, `IBOutlets` and `IBAction` to your `UIViewController`.
 
-![Wire up controller](files/GuildImages/GettingStarted/WireUpOutlets.png) 
+![Wire up controller](files/GuildImages/WireUpOutlets.png) 
 
 ### Making an Online API Call
 
