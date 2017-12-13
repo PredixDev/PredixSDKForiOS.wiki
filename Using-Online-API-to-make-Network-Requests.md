@@ -76,11 +76,14 @@ Using the [Authentication API Guide](https://github.com/PredixDev/PredixSDKForiO
         
     task.resume()
 }
+
 ```
-If the call is successful, you will see a statusCode:200 in the Status Label and a response body.
+2. Run the application and when prompted login with the user name demo and the password demo
+3. Press the send request button.  If the call is successful, you will see a statusCode:200 in the Status Label and a response body.
 
-Status Label:
+**Example of a successful request:**
 
+Status label:
 ```
 got a response from https://predixsdkhelloapi.run.aws-usw02-pr.ice.predix.io/hello: statusCode: 200
 ```
