@@ -14,7 +14,7 @@ You must have:
 Using the [Authentication API Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User) as a base, we are going to bring in the Authentication Manager and Views from the Authentication project to bring up an authentication screen. The authentication screen allows us to simply press a button and send a request to a Predix Service without requesting for a UAA bearer token.
 
 **Note** - Since we are referencing the 
-[User Authentication Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User) example for authentication, we strongly recommend that you read this guide and complete the tasks outlined in this guide before you start working on the following tasks:
+[Authentication API Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User) example for authentication, we strongly recommend that you read this guide and complete the tasks outlined in this guide before you start working on the following tasks:
 
 ### Adding a New View Controller
 
