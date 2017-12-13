@@ -5,27 +5,28 @@ The goal of this guide is to show you how to use the Online API provided by Pred
 You must have:
 
 * Completed all tasks from our Getting Started Guide
-* Completed all tasks from our User Authentication with native UI Guide
+* Completed all tasks from our User Authentication Using Native UI Guide
 * Knowledge of Xcode's [Interface Builder](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
 * Experience in connecting the Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
 
 ## **Retrieving a Bearer Token from UAA**
 
-Using the Authentication with native UI Guide as a base we are going to bring in the Authentication Manager and views from that project and bring up and authentication screen. The authentication screen allows us to simply press a button and send a request to a Predix Service without requesting for a UAA bearer token.
+Using the [User Authentication Using Native UI Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/User-Authentication-Using-Native-UI) as a base, we are going to bring in the Authentication Manager and views from the Authentication project and bring up and authentication screen. The authentication screen allows us to simply press a button and send a request to a Predix Service without requesting for a UAA bearer token.
 
-**Note** - Since we are referencing the [User Authentication Using Native UI Guide] (https://github.com/PredixDev/PredixSDKForiOS/wiki/User-Authentication-Using-Native-UI) example for authentication, we strongly suggest that you read this guide and complete the tasks outlined in this guide before continuing with the tasks below.
+**Note** - Since we are referencing the 
+[User Authentication Using Native UI Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/User-Authentication-Using-Native-UI) example for authentication, we strongly recommend that you read this guide and complete the tasks outlined in this guide before continuing with the tasks below.
 
 ### Adding a New View Controller
 
 1.	Open your project and create a new `UIViewController`.
         **File > New > Cocoa Touch Class**
 2.	Enter  **Class:** name,  `OnlineAPIViewController` and select the **Subclass of:** `UIViewController` from the drop down.
-3.	Navigate to your main **StoryBoard** and drag in a new **View Controller**  **Add Image here** 
-4.	Modify your **View Controller** to include a **Custom Class** that matches the name of the `UIViewController` that you created in Step 2. **image here** 
-5.	Add a **button** and two **labels** as shown below. **Image here** 
-6.	Select the **login view** from the **StoryBoard** and add manual segues that connects to the **View Controller**  **Image here** 
-7.	Select the **StoryBoard Segue** and enter a name in the **Identifier** field. For this example, we are using the name, **onlineAPI**.  **Image here** 
-8.	Add your new **View Controllers**, `IBOutlets` and `IBAction` to your `UIViewController`.  **Image here** 
+3.	Navigate to your main **StoryBoard** and drag in a new **View Controller**.  **[Add Image here]** 
+4.	Modify your **View Controller** to include a **Custom Class** that matches the name of the `UIViewController` that you created in Step 2. **[Add image here]** 
+5.	Add a **button** and two **labels** as shown below. **[Add Image here]** 
+6.	Select the **login view** from the **StoryBoard** and add manual segues that connects to the **View Controller**.  **[Add Image here]** 
+7.	Select the **StoryBoard Segue** and enter a name in the **Identifier** field. For this example, we are using the name, **onlineAPI**.  **[Add Image here]** 
+8.	Add your new **View Controllers**, `IBOutlets` and `IBAction` to your `UIViewController`.  **[Add Image here]** 
 
 
 ### Making an Online API Call
