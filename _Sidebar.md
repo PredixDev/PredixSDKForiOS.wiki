@@ -3,7 +3,7 @@
 
 **Features**
 * [Authentication API (UAA)](https://github.com/PredixDev/PredixSDKForiOS/wiki/Authentication-(UAA))
-* Online API
+* [Online API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Online-API)
 * Offline API
 * TimeSeries API
 * Asset API
@@ -11,9 +11,9 @@
 
 **How-To Guides:**
 * [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
-* [Authentication](https://github.com/PredixDev/PredixSDKForiOS/wiki/Native-Authentication-with-Authentication-Manager)
-* PredixUIKit (Coming soon!)
-* Authentication with PredixUIKit (Coming soon!)
+* [PredixUIKit Getting Started](https://github.com/PredixDev/PredixMobileUIKit/wiki/Getting-Started))
+* [Using Authentication API to Authenticate a User](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User)
+* [Using Online API to make Network Requests](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Online-API-to-make-Network-Requests)
 
 **API Documentation:**
 * [API Docs](http://predixdev.github.io/PredixMobileSDK/iOS/)

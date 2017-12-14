@@ -1,22 +1,22 @@
 The Predix SDK for iOS is a powerful SDK designed to make developing IIoT applications for Predix using iOS, macOS, tvOS and watchOS fast and simple using a robust set of APIs that feel natural for a Swift developer.
 
-**Features:**
+**Predix SDK for iOS Features:**
 * [Authentication API (UAA)](https://github.com/PredixDev/PredixSDKForiOS/wiki/Authentication-(UAA))
-* Online API
+* [Online API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Online-API)
 * Offline API
-* TimeSeries API
+* [TimeSeries API](https://github.com/PredixDev/PredixSDKForiOS/wiki/TimeSeries-API)
 * Asset API
 * NoSQL local database
 
 **How-To Guides:**
 * [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
-* Authentication (Coming soon!)
-* PredixUIKit (Coming soon!)
-* Authentication with PredixUIKit (Coming soon!)
+* [PredixUIKit Getting Started](https://github.com/PredixDev/PredixMobileUIKit/wiki/Getting-Started)
+* [User Authentication Using Native UI](https://github.com/PredixDev/PredixSDKForiOS/wiki/User-Authentication-Using-Native-UI)
+* [Using Online API to make Network Requests](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Online-API-to-make-Network-Requests)
+* [Fetching Time Series data using the Time Series API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Fetching-Time-Series-data-using-the-Time-Series-API)
 
 **API documentation**
-- For native API documentation specific to iOS/macOS please visit the [code documentation site](http://predixdev.github.io/PredixMobileSDK/iOS/)
+- For native API documentation specific to iOS/macOS please visit the [API documentation site](https://predixdev.github.io/PredixSDKForiOS/index.html)
 
-If your application is going to have a rich UI that displays data for these features be sure to checkout the [PredixUIKit](https://github.com/predixdev/predixmobileuikit)
-
+If your application is going to have a rich native UI that displays data for these features be sure to checkout the [PredixUIKit](https://github.com/predixdev/predixmobileuikit)
 

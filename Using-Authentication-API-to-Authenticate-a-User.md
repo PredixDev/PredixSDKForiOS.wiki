@@ -1,10 +1,26 @@
-# Work in progress
+The goal of this guide is to show you how to use the Predix SDK For iOS AuthenticationManager to authenticate a user for your application using a native UI for the authentication screen.
 
-## **Authentication UI**
+## Prerequisites
 
-Lets create the UI in Main.storyboard/ViewController which will initiate the authentication call, take credentials input, and display the ongoing activity/results.
+You must have:
+
+* Completed the Getting Started Guide
+* Knowledge of Xcode's [Interface Builder](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
+* Experience in connecting the Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
+
+## **Create the Authentication UI Login Screen**
+
+Modify your story board to create a screen that you can use to allow your users to input their user credentials.
+
+1. Open Xcode and re-open the **Getting Started** project from the previous guide or create a new _single view application_.
+2. Select the applications `Main.storyboard`.
+3. Then, select the first `ViewController` in the storyboard.
+4. Drag in some `UILabels`, `UITextFields`, and a `UIButton` for your login screen.  
+Following is an example of a simple login screen that we have put together for this guide.
 
 ![Authentication UI Image](files/GuildImages/5053af00-bd79-11e7-84df-bd54625a78b2.png)
+
+5. Assign the `IBOutlets` and an `IBAction` in the `ViewController.swift`.
 
 **IBOutlets for the controls which we have just created above are named as:**
 
@@ -25,7 +41,7 @@ Lets create the UI in Main.storyboard/ViewController which will initiate the aut
 }
 ```
 
-Hit the run button in XCode. We should see the login button in simulator/device.
+6.Hit the **run** button in Xcode. You should see the login button in simulator/device.
 
 ![FirstRun](files/GuildImages/firstRun.png)
 
@@ -33,10 +49,9 @@ Hit the run button in XCode. We should see the login button in simulator/device.
 
 > **Note:** This guide does not cover the instructions to set up a UAA service, for more information on UAA Service, see  <https://www.predix.io/services/service.html?id=1172>
 
-> **Note:**	Authentication documentation: <http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html>  
-> and other examples are available at: <https://github.build.ge.com/predix-mobile/iOSAuthenticationExampleApps>
+> **Note:** [Authentication](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html)	 documentation and other examples are available at: <https://github.build.ge.com/predix-mobile/iOSAuthenticationExampleApps>
 
-First we need to make our ViewController a ServiceBasedAuthenticationHandlerDelegate
+1. Make your `ViewController` a `ServiceBasedAuthenticationHandlerDelegate` .
 
 ```swift
 
@@ -48,7 +63,7 @@ class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegat
 }
 ```
 
-Now we need to create a couple of class properties to hold our credential provider and authentication manager
+2. Create a couple of class properties to hold your credential provider and authentication manager.
 
 ```swift
 
@@ -59,7 +74,7 @@ class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegat
 }
 ```
 
-For your convenience, we have defined a function in the ViewController to handle updating the lable text on the main thread so that we don't have to deal with it in the code that matters:
+For your convenience, we have defined a function in the `ViewController` to handle updating the lable text on the main thread so that you don't have to define this task multiple times in the code.
 
 ```swift
 class ViewController: UIViewController, ServiceBasedAuthenticationHandlerDelegate {
@@ -72,14 +87,14 @@ private func updateStatusText(message: String) {
 }
 ```
 
-Next, create an authentication configuration and an authentication manager.  
-In the ViewControllers 'ViewDidLoad' method, add the following code:
+3. Create an authentication configuration and an authentication manager.  
+In the `ViewControllers` `ViewDidLoad` method, add the following code:
 
 ```swift
 override func viewDidLoad() {
     super.viewDidLoad()
         
-    //Creates an authentication manager configuration configured for your UAA instance.  The baseURL, clientId and clientSecret can also be defined in your info.plist if you wish but for simplicity we have added these to the config below.
+    //Creates an authentication manager configuration configured for your UAA instance.  You can also define the baseURL, clientId, and clientSecret in your info.plist file. To simplify the usage, we have defined these in configuration below:
     var configuration = AuthenticationManagerConfiguration()
     configuration.baseURL = URL(string: "https://predixsdkforiosdemo.predix-uaa.run.aws-usw02-pr.ice.predix.io")
     configuration.clientId = "NativeClient"
@@ -89,7 +104,7 @@ override func viewDidLoad() {
     let onlineHandler = UAAServiceAuthenticationHandler()
     onlineHandler.authenticationServiceDelegate = self
 
-    //Create an authentication manager with our UAA configuration, set UAA as our authorization source, set the online handler so that the manager knows we want to authenticate online
+    //Create an authentication manager with our UAA configuration, set UAA as our authorization source, set the online handler so that the manager knows that you want to perform an online authentication
     authenticationManager = AuthenticationManager(configuration: configuration)
     authenticationManager?.authorizationHandler = UAAAuthorizationHandler()
     authenticationManager?.onlineAuthenticationHandler = onlineHandler
@@ -106,14 +121,14 @@ override func viewDidLoad() {
 
 ## Apply the Authentication Logic
 
-We need to implement a few delegate methods so that our controller can react to events that happen during the authentication process.
+You need to implement a few delegate methods so that your controller can react to events that happen during the authentication process.
 
 
 1. Implement the credential provider method as shown below:
 
 ```swift
 func authenticationHandler(_ authenticationHandler: AuthenticationHandler, provideCredentialsWithCompletionHandler completionHandler: @escaping AuthenticationCredentialsProvider) {
-    //Set our credential provider so that when we sign in we can pass the username and password from the text fields to the authentication manager
+    //Set your credential provider so that when you sign-in you can pass the username and password from the text fields to the authentication manager
     credentialProvider = completionHandler
 }
 ```
@@ -130,7 +145,7 @@ public func authenticationHandlerProvidedCredentialsWereInvalid(_ authentication
 }
 ```
 
-After applying all the authentication logics, lets call it from the login button IBAction. Replace the `@IBAction func signInPressed(_ sender: Any)`  logic with following code:
+3. After applying all the authentication logics, lets call it from the login button IBAction. Replace the `@IBAction func signInPressed(_ sender: Any)`  logic with following code:
 
 ```swift
 @IBAction func signInPressed(_ sender: Any) {
@@ -140,12 +155,18 @@ After applying all the authentication logics, lets call it from the login button
 }
 ```
 
-Click on the run button in XCode and then click the login button, you should see a login screen similar to the following:
+4. Click on the **run** button in Xcode and then click the login *Button*, you should see a login screen similar to the following:
 
 ![UAA Auth login Image](files/GuildImages/43823420394729.png)
 
-Now, when you enter valid credentials and hit login you should see the following on your screen:
+5. Enter valid credentials and click on the login button. 
+You will see the following on your screen:
 
-> **Note:** if you are using our example UAA instance the credentials for the username and password is: demo
+> **Note:** If you are using our example UAA instance, use “demo” as the username and password credentials. 
 
 ![UAA loggedin image](files/GuildImages/564546456445656456456.png)
+
+## Next Steps
+
+* Check out the [AuthenticationManager API documentation](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html)
+* Check out the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/Authentication/NativeAuthenticationDemo)
