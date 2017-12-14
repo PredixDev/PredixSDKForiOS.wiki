@@ -1,12 +1,12 @@
 ## Overview
 
-The Predix SDK for iOS Time Series API allows you an application to access Time Series data from the Time Series Service available on Predix.io. The SDK provides a simple native Swift API that converts Time Series JSON requests and responses into Swift models that make it easier to use, display and manipulate Time Series data from Swift.
+The Predix SDK for iOS **Time Series API** allows your application to access Time Series data from the Time Series Service available on Predix.io. The SDK provides a simple native Swift API that converts Time Series JSON requests and responses into Swift models that make it easier to use, display, and manipulate Time Series data from Swift.
 
 ## Features
 
-* Authenticating with Time Series is handled by the SDK, you simply provide the UAA endpoint and ZoneID and the SDK does the rest.
+* Predix SDK for iOS handles authentication with Time Series, you simply need to provide the UAA endpoint and Zone ID.
 * Request data using native Swift objects.
-* Response data is represented with native Swift objects making it easy to filter, display and find data that is most important to the application.
+* Response data is represented with native Swift objects making it easier to filter, display, and find data that is most critical to your application.
 
 Next Steps
 
