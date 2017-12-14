@@ -5,7 +5,7 @@ The goal of this guide is to show you how to use the Online API provided by Pred
 You must have:
 
 * Completed all tasks from our Getting Started Guide
-* Completed all tasks from our User Authentication Using Native UI Guide
+* Completed all tasks from our [Authentication API Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User)
 * Knowledge of Xcode's [Interface Builder](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
 * Experience in connecting the Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
 
@@ -19,8 +19,9 @@ Using the [Authentication API Guide](https://github.com/PredixDev/PredixSDKForiO
 ### Adding a New View Controller
 
 1.	Open your project and create a new `UIViewController`.
-        **File > New > Cocoa Touch Class**
-2.	Enter  **Class:** name,  `OnlineAPIViewController` and select the **Subclass of:** `UIViewController` from the drop down.
+       
+       **File > New > Cocoa Touch Class**
+2.	Enter  **Class:** name as `OnlineAPIViewController` and select the `UIViewController` from the **Subclass of:**  drop down.
 3.	Navigate to your main **StoryBoard** and drag in a new **View Controller**.
 
 ![Add View Controller](files/GuildImages/AddViewController.png)
