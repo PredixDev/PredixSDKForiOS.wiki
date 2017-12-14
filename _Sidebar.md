@@ -1,3 +1,5 @@
+* [Wiki Home](https://github.com/PredixDev/PredixSDKForiOS/wiki)
+
 **Getting Started**
 * [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
 
