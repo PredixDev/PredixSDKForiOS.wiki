@@ -1,4 +1,4 @@
-The goal of this guide is to show you how to use the Online API provided by Predix SDK For iOS to make network requests to a Predix Cloud application or service.
+The goal of this guide is to show you how to use the Predix SDK For iOS **Online API** to make network requests to a Predix Cloud application or service.
 
 ## Prerequisites
 
