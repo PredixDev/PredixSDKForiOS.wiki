@@ -1,4 +1,4 @@
-### Using the NoSQL Local Database API
+
 
 The goal of this guide is to show you how to use the Predix SDK For iOS **NoSQL Local Database API** to make network requests to a Predix Cloud application or service.
 
@@ -7,13 +7,12 @@ The goal of this guide is to show you how to use the Predix SDK For iOS **NoSQL 
 You must have:
 
 * Completed all tasks from our Getting Started Guide
-* Completed all tasks from our [Authentication API Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User)
-* Knowledge of Xcode's [Interface Builder](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
-* Experience in connecting the Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
+* Knowledge of Xcode
+* Any Other ? PredixSync ?
 
 
-#### Opening a database
-Before any database interactions can take place, the database must be opened. This involves accessing or creating the physical on-device files of the database. To open a database, a configuration is provided to the API which defines the database. This configuration includes the local file system URL of the database, as well as the database name, and may include a list of indexes to create within the database.
+#### Opening a Database
+Before any database interactions can take place, the database must be opened. This requires accessing or creating the physical on-device files of the database. To open a database, a configuration is provided to the API which defines the database. The configuration includes the local file system URL of the database, as well as the database name, and may include a list of indexes to create within the database.
 
 **Example:**
 
@@ -30,23 +29,23 @@ Before any database interactions can take place, the database must be opened. Th
 	}
 ```
 
-As you can see in the example above, the _open_ database API takes an OpenDatabaseConfiguration structure as a parameter, and can throw in the event of errors. An example of when _open_ would throw is if the configuration is invalid, for example an illegal database name is provided, or the file location could not be written to.
+As you can see in the example above, the _open_ database API takes an `OpenDatabaseConfiguration` structure as a parameter, and can throw in the event of errors. An example of when _open_ would throw is if the configuration is invalid, for example an illegal database name is provided, or the file location could not be written to.
 
-Since a database refers to a physical set of files on the device, multiple calls to open the same database result in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database has already been opened, a reference to it can be retrieved using the _openedWith_ function.
+Since a database refers to a physical set of files on the device, multiple calls to open the same database result in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database is already open, use the _openedWith_ function to retrieve a reference to it.
 
 ##### Default Configuration
 Note in the example above, the configuration is retrieved via a _default_ property. This pre-configured property of the OpenDatabaseConfiguration returns a fully configured structure, using the default file location, and the default name, with no indexes defined.
 
-#### Closing a database
-When database operations have completed, it is important to close the database. This ensures the physical database files are properly closed, ceases any ongoing replication tasks, and frees up device resources. Once closed, no database API methods should be called on the database object. It is advised to set the database object to nil or ensure it goes out of scope after calling _close_.
+#### Closing a Database
+Close the database when the database operations are completed. This ensures the physical database files are properly closed, ceases any ongoing replication tasks, and frees up device resources. Once closed, no database API methods should be called on the database object. It is advised to set the database object to nil or ensure it goes out of scope after calling _close_.
 
 Remember too, that since a database refers to a physical set of files on the device, multiple calls to open the same database configuration result in multiple references to the same Database object. Once that database is then closed, care should be taken to ensure no calls are made to any other references to that database.
 
-#### Prepare for shutdown
+#### Prepare for Shutdown
 When an application is about to shut down, it may be helpful to call _Database.prepareForShutdown()_. This method will release all database resources, and close all open databases in a single command.
 
-#### Deleting a database
-Deleting a database will first close the database, then remove the physical database files from the device. Once deleted, the local database no longer exists, can cannot be recovered.
+#### Deleting a Database
+Deleting a database will first close the database, then remove the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
 
 ### Documents
 Documents are the central data structure of the PredixSDK database. The Document object is a type of dictionary where the dictionary keys must be strings. Accessing values from a dictionary is just like accessing values from any other Dictionary class in Swift.
@@ -55,58 +54,82 @@ Documents are the central data structure of the PredixSDK database. The Document
 let myValue = myDocument[myKey]
 ```
 
-#### Creating documents
-There are several initializers for Documents:
+#### Creating Documents
+Following are some initializers for Documents:
 
-Creates a Document object with the provided name/value pairs:
+
+<dl>
+ <dt>Create a Document object with the provided name/value pairs:</dt>
+<dd>
 
 ```
 let document: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
 ```
+</dd>
+</dl>
 
-Creates a Document object with no data:
+<dl>
+ <dt>Create a Document object with no data:</dt>
+<dd>
 
 ```
 let document = Document() 
 ```
-
-Creates a Document object with no data whose document id will be "my_document":
+</dd>
+</dl>
+<dl>
+ <dt>Create a Document object with no data whose document id will be "my_document":</dt>
+<dd>
 
 ```
 let document = Document(id: "my_document")
 ```
-
-Creates a Document object from the provided [String: Any] type dictionary:
+</dd>
+</dl>
+<dl>
+<dt>Create a Document object from the provided [String: Any] type dictionary:</dt>
+<dd>
 
 ```
 let dictionary: [String: Any] = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
 let document = Document(dictionary)
 ```
-
-Creates an optional Document object from the provided [AnyHashable: Any] type dictionary, as long as all the dictionary keys are strings:
+</dd>
+</dl>
+<dl>
+<dt>Create an optional Document object from the provided [AnyHashable: Any] type dictionary, as long as all the dictionary keys are strings:</dt>
+<dd>
 
 ```
 let dictionary: [AnyHashable: Any] = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
 let document = Document(dictionary)
 ```
-
-Creates an optional Document object from the provided JSON data:
+</dd>
+</dl>
+<dl>
+<dt>Create an optional Document object from the provided JSON data:</dt>
+<dd>
 
 ```
 let jsonData = retrieveJSONData()
 let document = Document(json: jsonData)
 ```
-
-Creates an optional Document object from the provided JSON string:
+</dd>
+</dl>
+<dl>
+<dt>
+Create an optional Document object from the provided JSON string:</dt>
+<dd>
 
 ```
 let document = Document(json: "{/"aString/": /"string data/", /"anInt/": 123, /"aDouble/": 3.14}")
 ```
-
+</dd>
+</dl>
 When document is created without providing an Id, one will be automatically generated for the document.
 
-#### Interacting with document data
-Interacting with the document's data is just like interacting with any Dictionary:
+#### Interacting with Document Data
+You can interact with the document's data just as  you interact with any Dictionary:
 
 ```
 let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
@@ -115,7 +138,7 @@ let stringValue = document1["aString"]
 // The value of "stringValue" will be "string data"
 ```
 
-Document data can be changed just as simply:
+You can change the Document data as shown below:
 
 ```
 let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
@@ -144,9 +167,9 @@ for (key, value) in document1 {
 ```
 
 #### Metadata
-All Documents have associated metdata, this data is separated from the main document dictionary access, but can be accessed via the _metaData_ property of the document. Some, but not all of the metadata is readonly after document creation.
+All Documents have associated metadata, this data is separated from the main document dictionary access, but it is accessible via the _metaData_ property of the document. Some, but not all of the metadata is readonly after document creation.
 
-Useful metadata:
+Useful Metadata:
 
 * _id_ : Unique identifier of the Document
 * _createDate_ : Date the Document was created, if available
@@ -154,7 +177,7 @@ Useful metadata:
 * _type_ : User-specified string, useful for organizing documents
 * _channels_ : String array of channels, used in replication to control document access
 
-Metadata can be added to a document at Document initialization, by including it in the document data:
+You can add the Metadata to a document at Document initialization by including it in the document data:
 
 ```
 let document1: Document = ["id": "my_document_id"]
@@ -168,9 +191,9 @@ print(document1.metaData.id)
 The metadata properties _type_ and _channels_ are read/write properties, and can be updated. All other metadata is read-only.
 
 #### Attachments
-Documents can have associated blobs of data called attachments. This data is saved and replicated with the document. It is useful for images, sound clips, videos, etc. They can be created from either a Data object, or a URL. Attachments are accessed via the _attachments_ array property of the document.
+Documents can have associated blobs of data called attachments. The data in attachments is saved and replicated with the document. It is useful for images, sound clips, videos, etc. They can be created from either a Data object, or a URL. Attachments are accessed via the _attachments_ array property of the document.
 
-Care should be taken to ensure attachments are not too large, as having a lot of very large attachments will take up device space, as well as take longer to syncronize for databases replicating with PredixSync. Additionally PredixSync has limitations on the size of individual documents, this includes the attachments. So a document containing two 10MB attachments would be considered over a 20MB document on PredixSync.
+**Note:** -  Ensure that attachments are not too large, as having several very large attachments will take up device space, as well as take longer to synchronize for databases replicating with PredixSync. Additionally PredixSync has limitations on the size of individual documents, this includes the attachments. So a document containing two 10MB attachments would be considered over a 20MB document on PredixSync.
 
 #### Subclassing
 While data access from Documents is simple using name/value pairs, Documents are designed to be subclassed for more specific data models. A subclassed document can expose properties that make sense for that data model, and ensure at initialization time the required properties are included. Developers are encouraged to subclass Documents as needed.
@@ -322,7 +345,7 @@ database.runQuery(on: "ColorIndex", with: query) { queryEnumerator in
 
 In the above example, we're assuming the database has an index called "ColorIndex" defined, where the key is the name of a color. This query will only return rows where the key is one of the four listed colors.
 
-##### Query by range
+##### Query by Range
 A range query specifies a starting key, and an ending key. It will return all keys falling within this range, as sorted by the index. Sorting rules vary by the data type of the key, so strings would be sorted alphabetically, numbers sorted numerically, etc. Additionally, leaving a start key nil would indicate the query should start at the very first row of the index; a nil end key indicates the results should end at the last row of the index, thus providing a "less than" and "greater than" type query:
 
 ```
@@ -358,18 +381,18 @@ database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in
 
 In the above example, building on previous examples, the system will print is invoice number (from the value of the index) and the total cost (from the key of the index) for all documents who's cost is 1000 or greater.
 
-### Replication
-Data replication with a Predix Sync backend service can be a powerful tool for accessing Predix data while offline, and sharing data with other system users.
+### Data Replication
+Data replication with a Predix Sync backend service is a powerful tool for accessing Predix data while offline, and sharing data with other system users.
 
-#### Configuration
-Configuring replication is very straigtforward, supply the the URL of Predix Sync service to use, then there are two key options: repeating and bidirectional.
+#### Configuration Replication
+Configuring replication is very straightforward type of replication, you supply the Predix Sync service URL to use and choose these two key options: repeating and bidirectional.
 
-Repeating replication automatically detects changes, and replicates them as needed, until explicitly stopped or the application shuts down. This type of replication is good when you want to ensure all changes from one system are sent to another system as soon as possible. This is the behavoir if the ReplicationConfiguation object's _repeating_ property is set to `true`. If the property is `false`, the replication will be non-repeating. In other words, a single exhange of data will occur, then the replication will be complete. For another exchange to occur, replication would have to be started again.
+**Repeating replication** -  automatically detects changes, and replicates them as needed, until explicitly stopped or the application shuts down. This type of replication is good when you want to ensure all changes from one system are sent to another system as soon as possible. This is the behavoir if the ReplicationConfiguation object's _repeating_ property is set to `true`. If the property is `false`, the replication will be non-repeating. In other words, a single exhange of data will occur, then the replication will be complete. For another exchange to occur, replication would have to be started again.
 
-Bidirectional replication refers to the changes being sent from the Predix Sync server to the client, and from the client back to the Predix Sync server. This is the behavior if the ReplicationConfiguation object's _bidirectional_ property is set to `true`. If the property is `false` data will only be replicated from the Predix Sync service to the client. No client changes will be sent to the server. This type of replication is good for read-only systems, or systems that want to receive changes immediately, but delay sending changes to the server.
+**Bidirectional replication** -  refers to the changes being sent from the Predix Sync server to the client, and from the client back to the Predix Sync server. This is the behavior if the ReplicationConfiguation object's _bidirectional_ property is set to `true`. If the property is `false` data will only be replicated from the Predix Sync service to the client. No client changes is sent to the server. This type of replication is good for read-only systems, or systems that want to receive changes immediately, but delay sending changes to the server.
 
 ##### Pre-configured options
-These ReplicationConfiguration options are very easy to manage, as the ReplicationConfiguration object has static initializers to create common types of replication:
+The following ReplicationConfiguration options are very easy to manage, as the ReplicationConfiguration object has static initializers to create common types of replication:
 
 Creates a repeating, bidirectional replication configuration:
 
@@ -389,8 +412,7 @@ Creates a non-repeating, non-bidirectional replication:
 let replicationConfig = ReplicationConfiguration.oneTimeServerToClientReplication(with: myPredixSyncURL)
 ```
 
-#### Starting/Stopping
-Starting and stopping replication is simple:
+#### Starting and Stopping Replication: 
 
 To start the replication exchange:
 
@@ -403,23 +425,24 @@ To stop the replication exhange:
 database.stopReplication()
 ```
 
-Stopping a non-repeating replication is not necessary, as the replication will automatically stop when the data exchange has completed. However, _stopReplication()_ can still be called on a non-repeating replication to cancel a long-running in-process replication.
+Stopping a non-repeating replication is not necessary, the replication will automatically stop when the data exchange is completed. However, you can use _stopReplication()_ on a non-repeating replication to cancel a long-running in-process replication.
 
 All replication work happens in a background queue, so there may be a slight delay between calling these methods and the data exchange starting or ending.
 
 
 #### ReplicationStatusDelegate
-Replication uses a standard delegate pattern to provide information as to the current status of replication. The object associated with the _replicationStatusDelegate_ property of the database will be called for these replication events:
+Replication uses a standard delegate pattern to provide information on the current replication status. The object associated with the _replicationStatusDelegate_ property of the database is called for these replication events:
 
 - replicationDidComplete
 - replicationIsSending
 - replicationIsReceiving
 - replicationFailed
 
-Information in each of those events allows the developer to handle errors, update status UI, or know when a data exchange has completed.
+Information in each of these events allows you to handle errors, update status UI, or know when a data exchange is completed.
 
 ## Next Steps
 
-* Check out the [NoSQL Local Database API documentation](https://github.com/PredixDev/PredixSDKForiOS/wiki/_new)
+* See Advance Topics 
+* Check out the [NoSQL Local Database API Reference documentation](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/DatabaseManager.html)
 * See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/OnlineAPI)
 
