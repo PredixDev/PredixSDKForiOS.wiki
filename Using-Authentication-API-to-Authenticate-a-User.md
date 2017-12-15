@@ -1,4 +1,4 @@
-The goal of this guide is to show you how to use the Predix SDK For iOS AuthenticationManager to authenticate a user for your application using a native UI for the authentication screen.
+The goal of this guide is to show you how to use the Predix SDK For iOS **Authentication API** to authenticate a user for your application using a native UI for the authentication screen.
 
 ## Prerequisites
 
