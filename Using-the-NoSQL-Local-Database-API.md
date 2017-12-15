@@ -442,7 +442,7 @@ Information in each of these events allows you to handle errors, update status U
 
 ## Next Steps
 
-* See Advance Topics 
+* See [NoSQL Database Advance Topics](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics) 
 * Check out the [NoSQL Local Database API Reference documentation](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/DatabaseManager.html)
 * See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/OnlineAPI)
 
