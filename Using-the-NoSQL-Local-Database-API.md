@@ -126,7 +126,8 @@ let document = Document(json: "{/"aString/": /"string data/", /"anInt/": 123, /"
 ```
 </dd>
 </dl>
-When document is created without providing an Id, one will be automatically generated for the document.
+
+An ID is automatically generated for a document if it is created without providing an ID.
 
 #### Interacting with Document Data
 You can interact with the document's data just as  you interact with any Dictionary:
@@ -167,7 +168,7 @@ for (key, value) in document1 {
 ```
 
 #### Metadata
-All Documents have associated metadata, this data is separated from the main document dictionary access, but it is accessible via the _metaData_ property of the document. Some, but not all of the metadata is readonly after document creation.
+All Documents have associated metadata, this data is separated from the main document dictionary access, but it is accessible via the _metaData_ property of the document. Some, but not all of the metadata is 'readonly' after document creation.
 
 Useful Metadata:
 
@@ -191,20 +192,20 @@ print(document1.metaData.id)
 The metadata properties _type_ and _channels_ are read/write properties, and can be updated. All other metadata is read-only.
 
 #### Attachments
-Documents can have associated blobs of data called attachments. The data in attachments is saved and replicated with the document. It is useful for images, sound clips, videos, etc. They can be created from either a Data object, or a URL. Attachments are accessed via the _attachments_ array property of the document.
+Documents can have associated blobs of data called attachments. The data in attachments is saved and replicated with the document. It is useful for images, sound clips, videos, etc. You can create an attachment from either a Data object, or a URL. Attachments are accessed via the _attachments_ array property of the document.
 
-**Note:** -  Ensure that attachments are not too large, as having several very large attachments will take up device space, as well as take longer to synchronize for databases replicating with PredixSync. Additionally PredixSync has limitations on the size of individual documents, this includes the attachments. So a document containing two 10MB attachments would be considered over a 20MB document on PredixSync.
+**Note** -  Ensure that attachments are not too large, as having several very large attachments will take up device space, as well as take longer to synchronize for databases replicating with **PredixSync**. Additionally, **PredixSync** has individual document size limitations and this includes the attachments. So a document containing two 10MB attachments is considered over a 20MB document on **PredixSync**.
 
 #### Subclassing
 While data access from Documents is simple using name/value pairs, Documents are designed to be subclassed for more specific data models. A subclassed document can expose properties that make sense for that data model, and ensure at initialization time the required properties are included. Developers are encouraged to subclass Documents as needed.
 
 ### Document Database interaction
-All manipulation of a Document object is in memory, documents must be saved in order to persist that Document to the Database, or fetched to retreive a document from the Database.
+All manipulation of a Document object is in memory, documents must be saved in order to persist that Document to the Database, or fetched to retrieve a document from the Database.
 
-Database methods that write generally return an enumeration UpdateResult enumeration, which on success includes an updated Document object. On failure, the enumeration contains an Error with error details.
+Database methods that write generally return an UpdateResult enumeration, which on success includes an updated Document object. On failure, the enumeration contains an Error with error details.
 
 #### Saving documents
-The Database _save_ method will save a document to the database and the completion handler will be passed an UpdateResult enumeration containing the saved document:
+The Database _save_ method saves a document to the database and the completion handler is passed an `UpdateResult` enumeration containing the saved document:
 
 ```
 let database = Database.openedWith(Database.Configuration())
@@ -224,7 +225,7 @@ database.save(document1) { result in
 ##### Adding and Updating vs Saving
 For cases where a developer does not care if a Document is created or updated, the _save_ method will automatically determine if the document already exists, and if so update it, otherwise add it. However, in some cases this is not desired, so the Database object also includes _add_ and _update_ methods, that will return errors if the operation is not appropriate for the provided Document object.
 
-#### Fetching documents
+#### Fetching Documents
 Retrieving a document from the Database is done via the _fetchDocument_ method. This method returns an optional Document object:
 
 ```
@@ -259,7 +260,7 @@ database.fetchDocuments(ids) { fetchedDocuments in
 ```
 
 #### Deleting documents
-Documents may be deleted from the database by calling the _delete_ method. This method takes the id of the Document to be deleted, and the completion handler for this method will be passed an UpdateResult enumeration containing the id of the deleted document.
+Documents may be deleted from the database by calling the _delete_ method. This method takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
 
 ```
 let database = Database.openedWith(Database.Configuration())
@@ -276,21 +277,18 @@ database.delete("my_document_id") { result in
 ```
 
 ### Indexes and Queries
-Other than requesting a document by it's Id, the other way to retrieve data from the database is by creating an Index, and then running a query against that index. Using Index/Queries is an very fast and powerful way to interact with data from the database.
+In addition to requesting a document by it's ID, you can also create an Index, and then run a query against that index to request a document. Using Index/Queries is a fast and powerful way to interact with data from the database.
 
-An array of indexes are configured as part of the OpenDatabaseConfiguration structure used to open the database. An index consists of at least three components: a String name, a String version, and mapping closure. Once created, a database index is stored as part of the data in database, therefore it's important when using indexes that the index array be included every time the database is opened.
+An array of indexes are configured as part of the `OpenDatabaseConfiguration` structure used to open the database. An index consists of at least three components: a String name, a String version, and mapping closure. Once created, a database index is stored as part of the data in database, therefore, when using indexes it's important that the index array is included every time the database is opened.
 
-Indexes adhere to the Indexer protocol. A basic implelmentation of this protocol is used in the Database.Index 
-class. This class can be subclassed, or a developer can provide their own implementation of Indexer.
+Indexes adhere to the Indexer protocol. A basic implementation of this protocol is used in the `Database.Index` 
+class. You can subclass this class or provide your own implementation of an Indexer.
 
-#### Name 
-The index name is a string that uniquely identifies the index and is used when running queries. It is a best practice to ensure this name is descriptive.
+**Name** — The index name is a string that uniquely identifies the index and is used when running queries. It is a best practice to ensure this name is descriptive.
 
-#### Version
-The index version is a string that uniquely identifies the code used to map the index. Changes to an index require special handling. If any changes are made to the index closures, the _version_ string should be changed to ensure the index is properly updated. Failure to change this value when updating the code will lead to unpredicable results.
+**Version** — The index version is a string that uniquely identifies the code used to map the index. Changes to an index require special handling. If any changes are made to the index closures, the _version_ string must be changed to ensure the index is properly updated. Failure to change this value when updating the code will lead to unpredictable results.
 
-#### Mapping
-An index can be thought of as a kind of table or dictionary, where you have a key, and an optional value. The key is used during the query to filter the results, and the value is extra data that is easily accessed without needing to retrive the entire document from the database during the query execution. The job of the index's _Map_ closure is to add rows or key/value pairs to this dictionary.
+**Mapping** — An index is similar to a table or dictionary, where you have a key and an optional value. The key is used during the query to filter the results, and the value is extra data that is easily accessed without needing to retrieve the entire document from the database during the query execution. The job of the index's _Map_ closure is to add rows or key/value pairs to this dictionary.
 
 The map closure is defined as: 
 
@@ -304,7 +302,7 @@ and AddIndexRow is a closure and defined as:
 typealias AddIndexRow = (_ key: Any, _ value: Any?) -> Void
 ```
 
-So, in the map closure, the code receives a Document, and an AddIndexRow closure. The document is then used to determine what rows to add to the index, and those rows are added by calling addIndexRow which provides the index key and the optional value.
+So, in the map closure, the code receives a Document, and an `AddIndexRow` closure. The document is then used to determine what rows to add to the index. You can add these rows by calling `addIndexRow` which provides the index key and the optional value.
 
 **Example:**
 
@@ -319,19 +317,20 @@ let map = { document, addIndexRow in
 
 ```
 
-Breaking this down, you have this flow:
+Breaking down the above example, you have the following flow:
 
-- If the document contains an element called "TotalCost"
-- add a row to the index where the key is this total cost, 
-- Associate the index value as the value of an element called "InvoiceNumber"
+1. If the document contains an element called "TotalCost"
+2. Add a row to the index where the key is this total cost, 
+3. Associate the index value as the value of an element called "InvoiceNumber"
 
-In this example system the developer could then run a query against this index, searching for a range of total costs and getting their invoice number. This query would be sorted by the TotalCost value, and accessing the InvoiceNumber would be extremely fast since it's part of the index data.
+In this example system, you can run a query against this index to search for a range of total costs and getting the invoice numbers. This query is sorted by the `TotalCost` value, and accessing the `InvoiceNumber` is extremely fast since it's part of the index data.
 
 #### Running Queries
-Queries are how Indexes are used. A query cannot be run without an index, an index without queries against it serves no purpose. In a query, the developer identifies the index keys they are interested in, and then running the query returns results matching those index keys. There are two primary models for queries:
+Queries are how Indexes are used. A query cannot be run without an index, an index without queries against it serves no purpose. In a query, you can identify the index keys that you are interested in finding, and then run the query returns results matching the index keys of your choice. There are two primary models for queries:
 
-##### Query by key
-In the Query by Key style query, a list of explict keys are provided. The system will return the index rows that match these keys. The structure _QueryByKeyList_ is used to create these type of queries:
+**Query by Key** — Provides a list of explicit keys. The system returns the index rows that match these keys. The structure _QueryByKeyList_ is used to create these type of queries:
+
+**Example:**
 
 ```
 let query= QueryByKeyList()
@@ -345,8 +344,9 @@ database.runQuery(on: "ColorIndex", with: query) { queryEnumerator in
 
 In the above example, we're assuming the database has an index called "ColorIndex" defined, where the key is the name of a color. This query will only return rows where the key is one of the four listed colors.
 
-##### Query by Range
-A range query specifies a starting key, and an ending key. It will return all keys falling within this range, as sorted by the index. Sorting rules vary by the data type of the key, so strings would be sorted alphabetically, numbers sorted numerically, etc. Additionally, leaving a start key nil would indicate the query should start at the very first row of the index; a nil end key indicates the results should end at the last row of the index, thus providing a "less than" and "greater than" type query:
+**Query by Range** — Specifies a range with a starting key and an ending key. It returns all keys falling within this range, as sorted by the index. Sorting rules vary by the data type of the key, so strings are sorted alphabetically, numbers sorted numerically, etc. Additionally, leaving a start key nil indicates that the query should begin at the very first row of the index; a nil end key indicates the results should end at the last row of the index, thus providing a "less than" and "greater than" type query:
+
+**Example:**
 
 ```
 
@@ -379,34 +379,34 @@ database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in
 
 ```
 
-In the above example, building on previous examples, the system will print is invoice number (from the value of the index) and the total cost (from the key of the index) for all documents who's cost is 1000 or greater.
+In the above example, building on previous examples, the system will print invoice number (from the value of the index) and the total cost (from the key of the index) for all documents who's cost is 1000 or greater.
 
 ### Data Replication
-Data replication with a Predix Sync backend service is a powerful tool for accessing Predix data while offline, and sharing data with other system users.
+Data replication with a **PredixSync** backend service is a powerful tool for accessing Predix data while offline, and sharing data with other system users.
 
 #### Configuration Replication
 Configuring replication is very straightforward type of replication, you supply the Predix Sync service URL to use and choose these two key options: repeating and bidirectional.
 
-**Repeating replication** -  automatically detects changes, and replicates them as needed, until explicitly stopped or the application shuts down. This type of replication is good when you want to ensure all changes from one system are sent to another system as soon as possible. This is the behavoir if the ReplicationConfiguation object's _repeating_ property is set to `true`. If the property is `false`, the replication will be non-repeating. In other words, a single exhange of data will occur, then the replication will be complete. For another exchange to occur, replication would have to be started again.
+**Repeating replication** — automatically detects changes, and replicates them as needed, until explicitly stopped or the application shuts down. This type of replication is good when you want to ensure all changes from one system are sent to another system as soon as possible. This is the behavior if the `ReplicationConfiguation` object's _repeating_ property is set to `true`. If the property is `false`, the replication will be non-repeating. In other words, a single exchange of data will occur, then the replication will be complete. For another exchange to occur, replication would have to be started again.
 
-**Bidirectional replication** -  refers to the changes being sent from the Predix Sync server to the client, and from the client back to the Predix Sync server. This is the behavior if the ReplicationConfiguation object's _bidirectional_ property is set to `true`. If the property is `false` data will only be replicated from the Predix Sync service to the client. No client changes is sent to the server. This type of replication is good for read-only systems, or systems that want to receive changes immediately, but delay sending changes to the server.
+**Bidirectional replication** — refers to the changes being sent from the **PredixSync** server to the client, and from the client back to the **PredixSync** server. This is the behavior if the `ReplicationConfiguation` object's _bidirectional_ property is set to `true`. If the property is `false`, data replicates from the **PredixSync** service to the client. No client changes are sent to the server. This type of replication is good for read-only systems, or systems that want to receive changes immediately, but delay sending changes to the server.
 
-##### Pre-configured options
-The following ReplicationConfiguration options are very easy to manage, as the ReplicationConfiguration object has static initializers to create common types of replication:
+##### Pre-configured Options
+The following `ReplicationConfiguration` options are very easy to manage because the `ReplicationConfiguration` object has static initializers to create common types of replication:
 
-Creates a repeating, bidirectional replication configuration:
+Create a repeating, bidirectional replication configuration:
 
 ```
 let replicationConfig = ReplicationConfiguration.repeatingBidirectionalReplication(with: myPredixSyncURL)
 ```
 
-Creates a non-repeating, bidirectional replication:
+Create a non-repeating, bidirectional replication:
 
 ```
 let replicationConfig = ReplicationConfiguration.oneTimeBidirectionalReplication(with: myPredixSyncURL)
 ```
 
-Creates a non-repeating, non-bidirectional replication:
+Create a non-repeating, non-bidirectional replication:
 
 ```
 let replicationConfig = ReplicationConfiguration.oneTimeServerToClientReplication(with: myPredixSyncURL)
@@ -420,7 +420,7 @@ To start the replication exchange:
 database.startReplication(with: replicationConfig)
 ```
 
-To stop the replication exhange:
+To stop the replication exchange:
 ```
 database.stopReplication()
 ```
@@ -438,7 +438,7 @@ Replication uses a standard delegate pattern to provide information on the curre
 - replicationIsReceiving
 - replicationFailed
 
-Information in each of these events allows you to handle errors, update status UI, or know when a data exchange is completed.
+Information in each of these events allow you to handle errors, update status UI, or know when a data exchange is completed.
 
 ## Next Steps
 
