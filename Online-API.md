@@ -1,6 +1,6 @@
 ## Overview
 
-The Predix SDK for iOS Online API allows you to associate a UAA authentication session to a network request. Based on this association, the SDK manages the bearer token and the population of the authorization header for you. This allows you to focus on your application logic and relieves you from the additional stress related to managing the bearer token for your network requests to Predix.
+The Predix SDK for iOS **Online API** allows you to associate a UAA authentication session to a network request. Based on this association, the SDK manages the bearer token and the population of the authorization header for you. This allows you to focus on your application logic and relieves you from the additional stress of managing the bearer token for your network requests to Predix Services.
 
 ## Features
 
