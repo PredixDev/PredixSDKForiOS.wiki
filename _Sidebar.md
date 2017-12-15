@@ -9,7 +9,7 @@
 * Offline API
 * [TimeSeries API](https://github.com/PredixDev/PredixSDKForiOS/wiki/TimeSeries-API)
 * Asset API
-* NoSQL local database
+* [NoSQL local database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API)
 
 **How-To Guides:**
 * [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
