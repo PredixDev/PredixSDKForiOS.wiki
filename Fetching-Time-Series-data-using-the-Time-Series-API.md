@@ -75,8 +75,6 @@ class ViewController: UIViewController {
 3. Next we need to create a configuration and the TimeSeriesManager
 4. In the UIViewControllers `ViewDidLoad` method create a TimeSeriesManagerConfiguration and TimeSeriesManager
 
-**TODO:  Add more about the configuration**
-
 ```swift
 class ViewController: UIViewController {
 ...
@@ -97,3 +95,51 @@ override func viewDidLoad() {
 
 }
 ```
+
+**NOTE:**  Because Time Series does not allow User Tokens, the UAA token obtained from the AuthenticationManager can not be used with the TimeSeriesManager.  Instead the Predix SDK for iOS will fetch the UAA token using a client credential but you must provide the UAA endpoint, Client ID and Client Secret for the UAA instance that is protecting the Time Series Service.
+
+5.  Now that we have our TimeSeriesManager created and configured we can fetch the tags for our Time Series Service.  To achieve this add the following code to the `fetchTags` IBOutlet we created earlier.
+
+```swift
+@IBAction func fetchTags(_ sender: Any) {
+    self.timeSeriesManager?.fetchTagNames { (tags, error) in
+        if let tagNames = tags {
+            tagNamesTextView.text = tagNames.joined(separator: ",")
+        } else if let anError = error {
+            tagNamesTextView.text = error?.localizedDescription
+        } else {
+            tagNamesTextView.text = "unknown issue fetching tags"
+        }
+    }
+}
+```
+
+6. Now that we have the Tags that are available we can fetch the Time Series data points for a given set of tags.  Add the following code to fetch data points for the tags typed in by the user.
+
+```swift
+@IBAction func fetchDataPoints(_ sender: Any) {
+    guard let tagNames = tagNamesLabel.text?.split(separator: ",") else {
+        self.dataPointsTextView.text = "can't fetch tags unless the tag names are in the proper format.  The tag names input format should look like: tag1,tag2"
+        return
+    }
+    
+    let dataPointsRequest = DataPointRequest(tagNames: tagNames)
+    self.timeSeriesManager?.fetchLatestDataPoints(request: dataPointsRequest) { (results, error) in
+        if let anError = error {
+            dataPointsTextView.text = error?.localizedDescription
+        } else if let dataPoints = results?.dataPoints {
+            var responseString = ""
+            for dataPoint in dataPoints {
+                responseString = responseString + "------------------------------------------\n"
+                responseString = responseString + "\(dataPoint.tagName): \(dataPoint.results)\n"
+                responseString = responseString + "------------------------------------------\n"
+            }
+            dataPointsTextView.text = responseString
+        } else {
+            dataPointsTextView.text = "unknown issue fetching data points"
+        }
+    }
+}
+```
+
+The above block of code is simply putting some simple data about the tag data points into the UITextField, however, there are many more properties that can be accessed from the [TagDataPointResponse]() model.
