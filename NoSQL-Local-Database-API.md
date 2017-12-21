@@ -4,7 +4,7 @@ The Predix SDK for IOS **Local Database API** utilizes a Document Store type of 
 
 At a document's top level each name/value pair must have a name (a unique string) and a value. The value may be either a simple type like a string, integer, boolean, etc; or a complex type such as an array or another name/value pair dictionary. Documents are encoded into a JSON format so only JSON-compatible types are allowed in documents.
 
-### Async interaction
+### Async Interaction
 To maximize mobile device resources and UI responsiveness, the **PredixSDK Database API** is largely asynchronous in nature. The API calls for most document interactions and running queries takes a Swift completion handler closure as a parameter. The closure is called when the requested operation is complete. This is similar to many other APIs within the Apple ecosystem.
  
 **Note:** Developers using the PredixSDK must have a thorough understanding of asynchronous patterns, GCD, and Swift closures to enable the maximum performance and responsiveness from their PredixSDK-based applications.
