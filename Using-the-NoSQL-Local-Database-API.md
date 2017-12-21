@@ -12,7 +12,7 @@ You must have:
 
 
 #### Opening a Database
-Before any database interactions can take place, the database must be opened. This requires accessing or creating the physical on-device files of the database. To open a database, a configuration is provided to the API which defines the database. The configuration includes the local file system URL of the database, as well as the database name, and may include a list of indexes to create within the database.
+Before any database interactions can take place the database must be opened. Opening a database requires accessing or creating the physical on-device files of the database. To open a database, a configuration is provided to the API which defines the database. The configuration includes the local file system URL of the database, as well as the database name, and may include a list of indexes to create within the database.
 
 **Example:**
 
@@ -168,7 +168,7 @@ for (key, value) in document1 {
 ```
 
 #### Metadata
-All Documents have associated metadata, this data is separated from the main document dictionary access, but it is accessible via the _metaData_ property of the document. Some, but not all of the metadata is 'readonly' after document creation.
+All Documents have associated metadata. The metadata is separated from the main document dictionary access but it is accessible via the _metaData_ property of the document. Some, but not all of the metadata is 'readonly' after document creation.
 
 Useful Metadata:
 
@@ -199,12 +199,12 @@ Documents can have associated blobs of data called attachments. The data in atta
 #### Subclassing
 While data access from Documents is simple using name/value pairs, Documents are designed to be subclassed for more specific data models. A subclassed document can expose properties that make sense for that data model, and ensure at initialization time the required properties are included. Developers are encouraged to subclass Documents as needed.
 
-### Document Database interaction
+### Document Database Interaction
 All manipulation of a Document object is in memory, documents must be saved in order to persist that Document to the Database, or fetched to retrieve a document from the Database.
 
 Database methods that write generally return an UpdateResult enumeration, which on success includes an updated Document object. On failure, the enumeration contains an Error with error details.
 
-#### Saving documents
+#### Saving Documents
 The Database _save_ method saves a document to the database and the completion handler is passed an `UpdateResult` enumeration containing the saved document:
 
 ```
@@ -379,17 +379,17 @@ database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in
 
 ```
 
-In the above example, building on previous examples, the system will print invoice number (from the value of the index) and the total cost (from the key of the index) for all documents who's cost is 1000 or greater.
+In the above example, the system will print invoice number (from the value of the index) and the total cost (from the key of the index) for all documents who's cost is 1000 or greater.
 
 ### Data Replication
 Data replication with a **PredixSync** backend service is a powerful tool for accessing Predix data while offline, and sharing data with other system users.
 
-#### Configuration Replication
-Configuring replication is very straightforward type of replication, you supply the Predix Sync service URL to use and choose these two key options: repeating and bidirectional.
+#### Configuring Replication
+Configuring replication is very straightforward, you supply the **PredixSync** service URL and choose these two key options: repeating and bidirectional.
 
-**Repeating replication** — automatically detects changes, and replicates them as needed, until explicitly stopped or the application shuts down. This type of replication is good when you want to ensure all changes from one system are sent to another system as soon as possible. This is the behavior if the `ReplicationConfiguation` object's _repeating_ property is set to `true`. If the property is `false`, the replication will be non-repeating. In other words, a single exchange of data will occur, then the replication will be complete. For another exchange to occur, replication would have to be started again.
+**Repeating Replication** — automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is good when you want to ensure all changes from one system are sent to another system as soon as possible. This is the behavior if the `ReplicationConfiguation` object's _repeating_ property is set to `true`. If the property is `false`, the replication is non-repeating. In other words, a single exchange of data will occur and the replication is completed. Replication must start again for another exchange of data to take place.
 
-**Bidirectional replication** — refers to the changes being sent from the **PredixSync** server to the client, and from the client back to the **PredixSync** server. This is the behavior if the `ReplicationConfiguation` object's _bidirectional_ property is set to `true`. If the property is `false`, data replicates from the **PredixSync** service to the client. No client changes are sent to the server. This type of replication is good for read-only systems, or systems that want to receive changes immediately, but delay sending changes to the server.
+**Bidirectional Replication** — refers to the changes being sent from the **PredixSync** server to the client and from the client back to the **PredixSync** server. This is the behavior if the `ReplicationConfiguation` object's _bidirectional_ property is set to `true`. If the property is `false`, data replicates from the **PredixSync** service to the client. No client changes are sent to the server. This type of replication is good for read-only systems or systems that want to receive changes immediately but delay sending changes to the server.
 
 ##### Pre-configured Options
 The following `ReplicationConfiguration` options are very easy to manage because the `ReplicationConfiguration` object has static initializers to create common types of replication:
@@ -427,7 +427,7 @@ database.stopReplication()
 
 Stopping a non-repeating replication is not necessary, the replication will automatically stop when the data exchange is completed. However, you can use _stopReplication()_ on a non-repeating replication to cancel a long-running in-process replication.
 
-All replication work happens in a background queue, so there may be a slight delay between calling these methods and the data exchange starting or ending.
+All replication work happens in a background queue so there may be a slight delay between calling these methods and the data exchange starting or ending.
 
 
 #### ReplicationStatusDelegate
