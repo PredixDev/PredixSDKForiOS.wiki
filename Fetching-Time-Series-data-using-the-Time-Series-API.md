@@ -1,4 +1,4 @@
-# **Pre-Release documentation  This guide will not work until the RC version of the SDK is made available and this message removed :)**
+# **Pre-Release documentation**
 
 The goal of this guide is to show you how to use the Time Series API provided by Predix SDK For iOS to retrieve time series data from the Predix Time Series Service. 
 
