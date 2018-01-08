@@ -14,6 +14,7 @@ The Predix SDK for iOS is a powerful SDK designed to make developing IIoT applic
 * [User Authentication Using Native UI](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User)
 * [Using Online API to make Network Requests](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Online-API-to-make-Network-Requests)
 * [Fetching Time Series data using the Time Series API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Fetching-Time-Series-data-using-the-Time-Series-API)
+* [Fetching Asset data using Asset API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Fetching-Asset-data-using-the-Asset-API)
 * [Using the NoSQL Local Database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-the-NoSQL-Local-Database-API)
 
 **API documentation**
