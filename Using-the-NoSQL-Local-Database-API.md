@@ -10,9 +10,10 @@ You must have:
 * Knowledge of Xcode
 * Any Other ? PredixSync ?
 
+**Step 1**. Create a Database-- How
 
-#### Opening a Database
-Before any database interactions can take place the database must be opened. Opening a database requires accessing or creating the physical on-device files of the database. To open a database, a configuration is provided to the API which defines the database. The configuration includes the local file system URL of the database, as well as the database name, and may include a list of indexes to create within the database.
+**Step 2**. Open/access your Database -- Add the following configuration (the configuration contains the name of the database, local file system URL or the database, and a list of indexes to create within the database).
+
 
 **Example:**
 
@@ -29,32 +30,32 @@ Before any database interactions can take place the database must be opened. Ope
 	}
 ```
 
-As you can see in the example above, the _open_ database API takes an `OpenDatabaseConfiguration` structure as a parameter, and can throw in the event of errors. An example of when _open_ would throw is if the configuration is invalid, for example an illegal database name is provided, or the file location could not be written to.
+As you can see in the above example, the `_open_ database` API takes an `OpenDatabaseConfiguration` structure as a parameter, and can throw in the event of errors. You may encounter errors messages,  If the configuration is invalid i.e., if an illegal database name is provided or the file location could not be written.
 
-Since a database refers to a physical set of files on the device, multiple calls to open the same database result in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database is already open, use the _openedWith_ function to retrieve a reference to it.
+**Note** - A database refers to a physical set of files on the device, multiple calls to open the same database result in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database is already open, use the `_openedWith_` function to retrieve a reference to it.
+
+
+
+**Step 4**. Close your database when the database operations are completed (How ? call _Database.prepareForShutdown()_.   ). Once closed, no database API methods should be called on the database object. It is advised to set the database object to nil or ensure it goes out of scope after calling _close_.
+
+
+**Note** -  After closing the database, care must be taken to ensure no calls are made to any other references to that database.
 
 ##### Default Configuration
-Note in the example above, the configuration is retrieved via a _default_ property. This pre-configured property of the OpenDatabaseConfiguration returns a fully configured structure, using the default file location, and the default name, with no indexes defined.
+Note in the example above, the configuration is retrieved via a _default_ property. This pre-configured property of the `OpenDatabaseConfiguration` returns a fully configured structure, using the default file location, and the default name, with no indexes defined.
 
-#### Closing a Database
-Close the database when the database operations are completed. This ensures the physical database files are properly closed, ceases any ongoing replication tasks, and frees up device resources. Once closed, no database API methods should be called on the database object. It is advised to set the database object to nil or ensure it goes out of scope after calling _close_.
-
-Remember too, that since a database refers to a physical set of files on the device, multiple calls to open the same database configuration result in multiple references to the same Database object. Once that database is then closed, care should be taken to ensure no calls are made to any other references to that database.
-
-#### Prepare for Shutdown
-When an application is about to shut down, it may be helpful to call _Database.prepareForShutdown()_. This method will release all database resources, and close all open databases in a single command.
-
-#### Deleting a Database
+#### Deleting a Database ****(How ?)****
 Deleting a database will first close the database, then remove the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
 
-### Documents
+#### Creating Documents
+
 Documents are the central data structure of the PredixSDK database. The Document object is a type of dictionary where the dictionary keys must be strings. Accessing values from a dictionary is just like accessing values from any other Dictionary class in Swift.
 
 ```
 let myValue = myDocument[myKey]
 ```
 
-#### Creating Documents
+
 Following are some initializers for Documents:
 
 
@@ -127,10 +128,10 @@ let document = Document(json: "{/"aString/": /"string data/", /"anInt/": 123, /"
 </dd>
 </dl>
 
-An ID is automatically generated for a document if it is created without providing an ID.
+An ID is automatically generated for a document if it is created without providing an ID. (**Then What happens ?)**
 
 #### Interacting with Document Data
-You can interact with the document's data just as  you interact with any Dictionary:
+You can interact with the document's data just as you interact with any Dictionary:
 
 ```
 let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
@@ -189,23 +190,24 @@ print(document1.metaData.id)
 // my_document_id
 ```
 
-The metadata properties _type_ and _channels_ are read/write properties, and can be updated. All other metadata is read-only.
+You can update the metadata properties `_type_ ` and `_channels_`  as these are read/write properties. All other metadata is read-only.
 
 #### Attachments
-Documents can have associated blobs of data called attachments. The data in attachments is saved and replicated with the document. It is useful for images, sound clips, videos, etc. You can create an attachment from either a Data object, or a URL. Attachments are accessed via the _attachments_ array property of the document.
+Documents may contain associated blobs of data called attachments. The data in attachments is saved and replicated with the document. Attachments are useful for images, sound clips, videos, etc. You can create an attachment from either a Data object or a URL. You can access the attachments via the `_attachments_ array` property of the document.
 
-**Note** -  Ensure that attachments are not too large, as having several very large attachments will take up device space, as well as take longer to synchronize for databases replicating with **PredixSync**. Additionally, **PredixSync** has individual document size limitations and this includes the attachments. So a document containing two 10MB attachments is considered over a 20MB document on **PredixSync**.
+**Note** -  Ensure that attachments are not too large because multiple large size attachments take up device space as well as take longer to synchronize for databases replicating with **PredixSync**. Additionally, **PredixSync** has individual document size limitations and this includes the attachments. So a document containing two 10MB attachments is considered over a 20MB document on **PredixSync**.
 
 #### Subclassing
-While data access from Documents is simple using name/value pairs, Documents are designed to be subclassed for more specific data models. A subclassed document can expose properties that make sense for that data model, and ensure at initialization time the required properties are included. Developers are encouraged to subclass Documents as needed.
+While data access from Documents is simple using name/value pairs, Documents are designed to be subclassed for more specific data models. A subclassed document can expose properties that make sense for a data model and ensure that at initialization time the required properties are included. You are encouraged to subclass Documents as needed.
 
 ### Document Database Interaction
 All manipulation of a Document object is in memory, documents must be saved in order to persist that Document to the Database, or fetched to retrieve a document from the Database.
 
-Database methods that write generally return an UpdateResult enumeration, which on success includes an updated Document object. On failure, the enumeration contains an Error with error details.
+Database methods that write generally return an `UpdateResult` enumeration, which on success includes an updated Document object. On failure, the enumeration contains an `Error` with error details.
 
 #### Saving Documents
-The Database _save_ method saves a document to the database and the completion handler is passed an `UpdateResult` enumeration containing the saved document:
+The `Database _save_` method saves a document to the database and the completion handler is passed an `UpdateResult` enumeration containing the saved document.
+**Example**:
 
 ```
 let database = Database.openedWith(Database.Configuration())
@@ -223,10 +225,11 @@ database.save(document1) { result in
 ```
 
 ##### Adding and Updating vs Saving
-For cases where a developer does not care if a Document is created or updated, the _save_ method will automatically determine if the document already exists, and if so update it, otherwise add it. However, in some cases this is not desired, so the Database object also includes _add_ and _update_ methods, that will return errors if the operation is not appropriate for the provided Document object.
+For cases where a developer does not care if a Document is created or updated, the `_save_` method automatically determines if the document already exists. It does exist then the method updates it, otherwise add it. However, in some cases this is not desired, so the Database object also includes `_add_` and `_update_` methods that return errors if the operation is not appropriate for the provided Document object.
 
 #### Fetching Documents
-Retrieving a document from the Database is done via the _fetchDocument_ method. This method returns an optional Document object:
+Retrieving a document from the Database is done via the `_fetchDocument_` method. This method returns an optional Document object.
+**Example:**
 
 ```
 let database = Database.openedWith(Database.Configuration())
@@ -259,8 +262,10 @@ database.fetchDocuments(ids) { fetchedDocuments in
 // fetched document: my_document_id
 ```
 
-#### Deleting documents
-Documents may be deleted from the database by calling the _delete_ method. This method takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
+#### Deleting Documents
+Documents may be deleted from the database by calling the `_delete_` method. This method takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
+
+**Example:**
 
 ```
 let database = Database.openedWith(Database.Configuration())
@@ -279,16 +284,16 @@ database.delete("my_document_id") { result in
 ### Indexes and Queries
 In addition to requesting a document by it's ID, you can also create an Index, and then run a query against that index to request a document. Using Index/Queries is a fast and powerful way to interact with data from the database.
 
-An array of indexes are configured as part of the `OpenDatabaseConfiguration` structure used to open the database. An index consists of at least three components: a String name, a String version, and mapping closure. Once created, a database index is stored as part of the data in database, therefore, when using indexes it's important that the index array is included every time the database is opened.
+An array of indexes are configured as part of the `OpenDatabaseConfiguration` structure used to open the database. An index consists of three components: a String name, a String version, and mapping closure. Once created, a database index is stored as part of the data in database, therefore, when using indexes it's important that the index array is included every time the database is opened.
 
 Indexes adhere to the Indexer protocol. A basic implementation of this protocol is used in the `Database.Index` 
 class. You can subclass this class or provide your own implementation of an Indexer.
 
 **Name** — The index name is a string that uniquely identifies the index and is used when running queries. It is a best practice to ensure this name is descriptive.
 
-**Version** — The index version is a string that uniquely identifies the code used to map the index. Changes to an index require special handling. If any changes are made to the index closures, the _version_ string must be changed to ensure the index is properly updated. Failure to change this value when updating the code will lead to unpredictable results.
+**Version** — The index version is a string that uniquely identifies the code used to map the index. Changes to an index require special handling. If any changes are made to the index closures, the `_version_` string must be changed to ensure the index is properly updated. Failure to change this value when updating the code will lead to unpredictable results.
 
-**Mapping** — An index is similar to a table or dictionary, where you have a key and an optional value. The key is used during the query to filter the results, and the value is extra data that is easily accessed without needing to retrieve the entire document from the database during the query execution. The job of the index's _Map_ closure is to add rows or key/value pairs to this dictionary.
+**Mapping** — An index is similar to a table or dictionary, where you have a key and an optional value. The key is used during the query to filter the results, and the value is extra data that is easily accessed without needing to retrieve the entire document from the database during the query execution. The job of the index's `_Map_` closure is to add rows or key/value pairs to this dictionary.
 
 The map closure is defined as: 
 
@@ -379,7 +384,7 @@ database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in
 
 ```
 
-In the above example, the system will print invoice number (from the value of the index) and the total cost (from the key of the index) for all documents who's cost is 1000 or greater.
+In the above example, the system will print an invoice number (from the value of the index) and the total cost (from the key of the index) for all documents who's cost is 1000 or greater.
 
 ### Data Replication
 Data replication with a **PredixSync** backend service is a powerful tool for accessing Predix data while offline, and sharing data with other system users.
