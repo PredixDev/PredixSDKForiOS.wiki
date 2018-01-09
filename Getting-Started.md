@@ -40,6 +40,7 @@ binary "https://raw.githubusercontent.com/PredixDev/PredixSDKForiOS/master/Carth
 ​	  Download the latest PredixSDKForiOS framework from:  <https://github.com/PredixDev/PredixSDKForiOS/releases>
 
 
+
 ## **Adding the SDK to your Project**
 
 
