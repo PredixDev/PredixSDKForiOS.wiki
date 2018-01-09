@@ -1,8 +1,8 @@
 # **Pre-Release documentation**
 
-The goal of this guide is to show you how to use the Time Series API provided by Predix SDK For iOS to retrieve time series data from the Predix Time Series Service. 
+The goal of this guide is to show you how to use the Time Series API provided by the Predix SDK For iOS to retrieve time series data from the Predix Time Series service. 
 
-**Note:**  This guide does not cover setting up a Time Series service, for more information about the service please visit the [Predix Time Series service documentation](https://docs.predix.io/en-US/content/service/data_management/time_series/)
+**Note -**  This guide does not cover setting up a Time Series service, for information on Time Series service, see the [Predix Time Series service documentation](https://docs.predix.io/en-US/content/service/data_management/time_series/)
 
 ## Prerequisites
 
@@ -10,40 +10,35 @@ You must have:
 
 * Completed all tasks from our Getting Started Guide
 * Some familiarity with the [Predix Time Series service](https://docs.predix.io/en-US/content/service/data_management/time_series/)
-* Knowledge of Xcode's [Interface Builder](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
-* Experience in connecting the Xcode Interface Builder elements (IBOutlets and IBActions) to a Swift UIViewController
+* Knowledge of Xcode's [Interface Builder (IB)](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
+* Experience in connecting the Xcode  IB elements (IBOutlets and IBActions) to a Swift **UIViewController**
 
 ## **Before you begin**
 
-The Predix Time Series service currently does not support user based authentication via UAA.  Instead you must use an implicit grant or client credential (clientID and clientSecret auth).  For that reason you should configure 
+The Predix Time Series service currently does not support user based authentication via UAA.  Instead, you must use an implicit grant or client credential (_clientID_ and _clientSecret auth_) for authentication.    
 
-## **Create a New Project**
 
-  Open XCode and create a *Single View App* Xcode 
+## **Creating a View Interface**
+
+Create a simple view that allows you to send the Time Series _request_ and view the Time Series _response_.
+
+1. Open Xcode and create a *Single View App* 
  
-  **File** > **New** > **Project** > **iOS** > **Single View App**
+     **File** > **New** > **Project** > **iOS** > **Single View App**
 
-  Then configure the SDK like you did in the Getting Started Guide.
-
-**NOTE:** If you have trouble with the section please visit the Getting Started Guide.
-
-## **Creating a view interface**
-
-We are going to create a simple view that will let us send the Time Series Request and view the Time Series response.
-
-1. Open the main Storyboard and modify the view that is present to add a button and a label.
+2. Open the main **StoryBoard** and modify the existing view to add a **button** and a **label**.
 
 **[Image here]**
 
-2. Wire up the `IBOutlets` and `IBActions` 
+3. Wire up the `IBOutlets` and `IBActions` 
 
 **[Image here]**
 
-## **Fetching Time Series data**
+## **Fetching Time Series Data**
 
-Now we need to add some code to fetch the time series data.  
+You need to add some additional code snippets to fetch the Time Series data.  
 
-1. Open the ViewController class and import the `PredixSDK`
+1. Open the **ViewController** class and import `PredixSDK`
 
 ```swift
 import UIKit
@@ -57,7 +52,7 @@ class ViewController: UIViewController {
 }
 ```
 
-2. Now create a variable to hold our TimeSeriesManager
+2. Create a variable to hold the **TimeSeriesManager**.
 
 ```swift
 import UIKit
@@ -72,8 +67,7 @@ class ViewController: UIViewController {
 }
 ```
 
-3. Next we need to create a configuration and the TimeSeriesManager
-4. In the UIViewControllers `ViewDidLoad` method create a TimeSeriesManagerConfiguration and TimeSeriesManager
+3. Create  **TimeSeriesManagerConfiguration** and the **TimeSeriesManager** in the `ViewDidLoad` method as shown below:
 
 ```swift
 class ViewController: UIViewController {
@@ -96,9 +90,9 @@ override func viewDidLoad() {
 }
 ```
 
-**NOTE:**  Because Time Series does not allow User Tokens, the UAA token obtained from the AuthenticationManager can not be used with the TimeSeriesManager.  Instead the Predix SDK for iOS will fetch the UAA token using a client credential but you must provide the UAA endpoint, Client ID and Client Secret for the UAA instance that is protecting the Time Series Service.
+**NOTE -**  Because Time Series does not allow user tokens, you cannot use the UAA token obtained from the AuthenticationManager with TimeSeriesManager.  Instead, the **Predix SDK for iOS** will fetch the UAA token using a client credential. To allow  **Predix SDK for iOS** to fetch the UAA token, you must provide the UAA endpoint, Client ID, and Client Secret for the UAA instance for your Time Series service.
 
-5.  Now that we have our TimeSeriesManager created and configured we can fetch the tags for our Time Series Service.  To achieve this add the following code to the `fetchTags` IBOutlet we created earlier.
+5.  Add the following code to the `fetchTags` **IBOutlet** that you created earlier, to fetch the tags for your Time Series service. 
 
 ```swift
 @IBAction func fetchTags(_ sender: Any) {
@@ -114,9 +108,10 @@ override func viewDidLoad() {
 }
 ```
 
-6. Now that we have the Tags that are available we can fetch the Time Series data points for a given set of tags.  Add the following code to fetch data points for the tags typed in by the user.
+6. Add the following code to fetch the Time Series data points for the tags typed in by the user.
 
-```swift
+
+ ```swift
 @IBAction func fetchDataPoints(_ sender: Any) {
     guard let tagNames = tagNamesLabel.text?.split(separator: ",") else {
         self.dataPointsTextView.text = "can't fetch tags unless the tag names are in the proper format.  The tag names input format should look like: tag1,tag2"
@@ -142,4 +137,4 @@ override func viewDidLoad() {
 }
 ```
 
-The above block of code is simply putting some simple data about the tag data points into the UITextField, however, there are many more properties that can be accessed from the [TagDataPointResponse]() model.
+The above block of code is adding some simple data about the tag data points into the UITextField, however, you can access many other properties from the [TagDataPointResponse]() model.
