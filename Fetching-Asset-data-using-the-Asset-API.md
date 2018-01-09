@@ -1,6 +1,6 @@
 # **Pre-Release documentation - This guide not complete!**
 
-The goal of this guide is to show you how to use the Asset API provided by Predix SDK For iOS to retrieve time series data from the Predix Asset Service. 
+The goal of this guide is to show you how to use the Asset API provided by Predix SDK For iOS to retrieve Asset data from the Predix Asset Service. 
 
 **Note:**  This guide does not cover setting up a Asset service, for more information about the service please visit the [Predix Asset service documentation](https://docs.predix.io/en-US/content/service/data_management/asset/)
 
