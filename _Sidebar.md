@@ -15,8 +15,6 @@
 * [NoSQL local database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API)
 
 **How-To Guides:**
-* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
-* [PredixUIKit Getting Started](https://github.com/PredixDev/PredixMobileUIKit/wiki/Getting-Started)
 * [Using Authentication API to Authenticate a User](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User)
 * [Using Online API to make Network Requests](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Online-API-to-make-Network-Requests)
 * [Using Time Serires API to Fetch Time Series Data](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-the-Time-Series-API-to-Fetch-Time-Series-Data)
