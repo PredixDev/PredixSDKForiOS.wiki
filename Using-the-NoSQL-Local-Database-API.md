@@ -12,7 +12,7 @@ You must have:
 
 **Step 1**. Create a Database-- How
 
-**Step 2**. Open/access your Database -- Add the following configuration (the configuration contains the name of the database, local file system URL or the database, and a list of indexes to create within the database).
+**Step 2**. Open/access your Database -- Add the following configuration (the configuration contains the name of the database, local file system URL of the database, and a list of indexes to create within the database).
 
 
 **Example:**
