@@ -8,14 +8,18 @@ The Predix SDK for iOS is a powerful SDK designed to make developing IIoT applic
 * [Asset API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Asset-API)
 * [NoSQL local database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API)
 
+**Getting Started Guides:**
+* [Predix SDK for iOS](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
+* [PredixUIKit](https://github.com/PredixDev/PredixMobileUIKit/wiki/Getting-Started)
+* [NoSQL Database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API)
+
+
 **How-To Guides:**
-* [Getting Started](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
-* [PredixUIKit Getting Started](https://github.com/PredixDev/PredixMobileUIKit/wiki/Getting-Started)
 * [User Authentication Using Native UI](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User)
 * [Using Online API to make Network Requests](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Online-API-to-make-Network-Requests)
 * [Using Time Series API to Fetch Time Series Data](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-the-Time-Series-API-to-Fetch-Time-Series-Data)
 * [Fetching Asset data using Asset API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Fetching-Asset-data-using-the-Asset-API)
-* [Using the NoSQL Local Database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-the-NoSQL-Local-Database-API)
+
 
 **API documentation**
 - For native API documentation specific to iOS/macOS please visit the [API documentation site](https://predixdev.github.io/PredixSDKForiOS/index.html)
