@@ -35,7 +35,7 @@ We are going to create a simple view that will let us send the Asset Request and
 
 **[Image here]**
 
-## **Fetching Time Series data**
+## **Fetching Asset data**
 
 Now we need to add some code to fetch the Asset data.  
 
