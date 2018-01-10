@@ -12,7 +12,7 @@ You must have:
 
 ## Opening and Closing Databases
 
-**1**. Open or access your database. You can add the following configuration containing the name of the database, local file system URL of the database, and a list of indexes to create within the database.
+**1**. Open or access your database. You can add the following configuration containing the database name, local file system URL, and a list of indexes to create within the database.
 
 
 **Example:**
@@ -49,7 +49,7 @@ You must have:
 
 Deleting a database first closes the database, then removes the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
 
-To learn more about Databases, see the [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API)
+To learn more about Databases, see the [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
 
 ## Working with Documents
@@ -67,83 +67,31 @@ You can perform the following with the Documents:
 * Delete Documents
 
 
-To read more about Documents and different components of the Document, see Add a link to the Advance topic that talks about Metadata
+To read more about Documents and different components of the Document, see [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
 ### Creating (Write/Update/Save) Documents
 
 The `_save_` method automatically determines if the document already exists. The `_save_`  method is especially useful in scenarios where a developer does not remember if a Document is created or updated. If a document exists, then the method updates it, otherwise add it.
 However, in some cases this is not desired so the Database object also includes `_add_` and `_update_` methods that return errors if the operation is not appropriate for the provided Document object.
-_(Note: May be we can add examples of Save also)_
-Following are some examples of creating Documents:
 
-<dl>
- <dt>Create a Document object with the provided name/value pairs:</dt>
-<dd>
+Examples:
+**Save Method**
 
 ```
-let document: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
-```
-</dd>
-</dl>
+let database = Database.openedWith(Database.Configuration())
+let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
 
-<dl>
- <dt>Create a Document object with no data:</dt>
-<dd>
+database.save(document1) { result in
+	switch result {
+		case .success(let savedDocument):
+			print("Saved document with id: \(savedDocument.metadData.id)")
+		case .failed(let error)
+			print("Error saving document: \(error)")
+	}
+}
+```
+**Add/Update Method**
 
-```
-let document = Document() 
-```
-</dd>
-</dl>
-<dl>
- <dt>Create a Document object with no data and a document id, "my_document":</dt>
-<dd>
-
-```
-let document = Document(id: "my_document")
-```
-</dd>
-</dl>
-<dl>
-<dt>Create a Document object from the provided [String: Any] type dictionary:</dt>
-<dd>
-
-```
-let dictionary: [String: Any] = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
-let document = Document(dictionary)
-```
-</dd>
-</dl>
-<dl>
-<dt>Create an optional Document object from the provided [AnyHashable: Any] type dictionary, as long as all the dictionary keys are strings:</dt>
-<dd>
-
-```
-let dictionary: [AnyHashable: Any] = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
-let document = Document(dictionary)
-```
-</dd>
-</dl>
-<dl>
-<dt>Create an optional Document object from the provided JSON data:</dt>
-<dd>
-
-```
-let jsonData = retrieveJSONData()
-let document = Document(json: jsonData)
-```
-</dd>
-</dl>
-<dl>
-<dt>
-Create an optional Document object from the provided JSON string:</dt>
-<dd>
-
-```
-let document = Document(json: "{/"aString/": /"string data/", /"anInt/": 123, /"aDouble/": 3.14}")
-```
-</dd>
-</dl>
 
 ### Fetching (Read) Documents
 
@@ -204,12 +152,10 @@ database.delete("my_document_id") { result in
 ```
 
 
-**Example:**
-
 
 ## Data Replication to Predix Sync Service
 
-Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share this data with other system users.
+Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share this data with other system users. To learn more about Replication concepts, see the [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics#replication)
 
 ### Configuring Replication
 
@@ -272,86 +218,14 @@ Replication uses a standard delegate pattern to provide information on the curre
 Information in each of these events allow you to handle errors, update status UI, or know when a data exchange is completed.
 
 
-#### Interacting with Document Data
-You can interact with the document's data just as you interact with any Dictionary:
 
-```
-let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
-let stringValue = document1["aString"]
+### Querying Indexes
 
-// The value of "stringValue" will be "string data"
-```
+Using Index/Queries is a fast and efficient way to interact with data from the database. You can create an Index and then run a query against that Index to request a document.
 
-You can change the Document data as shown below:
-
-```
-let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
-document1["aString"] = "new value"
-
-let stringValue = document1["aString"]
-// The value of "stringValue" will be "new value"
-
-// this will add a new key/value pair:
-document1["anotherKey"] = "A new key/value pair"
-```
-
-And, of course, Document data can be iterated over:
-
-```
-let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
-
-for (key, value) in document1 {
-	print("key: \(key) : value: \(value)")
-}
-
-// Will print: 
-// 		key: aString : value: string data
-// 		key: anInt : value: 123
-// 		key: aDouble : value: 3.14
-```
-
-#### Metadata
-All Documents have associated metadata. The metadata is separated from the main document dictionary access but it is accessible via the _metaData_ property of the document. Some, but not all of the metadata is 'readonly' after document creation.
-
-Useful Metadata:
-
-* _id_ : Unique identifier of the Document
-* _createDate_ : Date the Document was created, if available
-* _lastChange_ : Date the Document was last saved, if available
-* _type_ : User-specified string, useful for organizing documents
-* _channels_ : String array of channels, used in replication to control document access
-
-You can add the Metadata to a document at Document initialization by including it in the document data:
-
-```
-let document1: Document = ["id": "my_document_id"]
-
-print(document1.metaData.id) 
-
-// Will print:
-// my_document_id
-```
-
-You can update the metadata properties `_type_ ` and `_channels_`  as these are read/write properties. All other metadata is read-only.
-
-#### Attachments
-Documents may contain associated blobs of data called attachments. The data in attachments is saved and replicated with the document. Attachments are useful for images, sound clips, videos, etc. You can create an attachment from either a Data object or a URL. You can access the attachments via the `_attachments_ array` property of the document.
-
-**Note** -  Ensure that attachments are not too large because multiple large size attachments take up device space as well as take longer to synchronize for databases replicating with **PredixSync**. Additionally, **PredixSync** has individual document size limitations and this includes the attachments. So a document containing two 10MB attachments is considered over a 20MB document on **PredixSync**.
-
-#### Subclassing
-While data access from Documents is simple using name/value pairs, Documents are designed to be subclassed for more specific data models. A subclassed document can expose properties that make sense for a data model and ensure that at initialization time the required properties are included. You are encouraged to subclass Documents as needed.
-
-### Document Database Interaction
-All manipulation of a Document object is in memory, documents must be saved in order to persist that Document to the Database, or fetched to retrieve a document from the Database.
-
-Database methods that write generally return an `UpdateResult` enumeration, which on success includes an updated Document object. On failure, the enumeration contains an `Error` with error details.
-
-
-### Indexes and Queries
-In addition to requesting a document by it's ID, you can also create an Index, and then run a query against that index to request a document. Using Index/Queries is a fast and powerful way to interact with data from the database.
-
-An array of indexes are configured as part of the `OpenDatabaseConfiguration` structure used to open the database. An index consists of three components: a String name, a String version, and mapping closure. Once created, a database index is stored as part of the data in database, therefore, when using indexes it's important that the index array is included every time the database is opened.
+1. 
+An array of indexes are configured as part of the `OpenDatabaseConfiguration` structure used to open the database. An index consists of three components: a String name, a String version, and mapping closure.
+Database index is stored as part of the data in database after creation, therefore, when using indexes it's critical to include the index array every time the database is opened.
 
 Indexes adhere to the Indexer protocol. A basic implementation of this protocol is used in the `Database.Index` 
 class. You can subclass this class or provide your own implementation of an Indexer.
@@ -403,6 +277,7 @@ Queries are how Indexes are used. A query cannot be run without an index, an ind
 **Query by Key** — Provides a list of explicit keys. The system returns the index rows that match these keys. The structure _QueryByKeyList_ is used to create these type of queries:
 
 **Example:**
+In the following example, let us assume that the database has an index called "ColorIndex" defined, where the key is the name of a color. This query will only return rows where the key is one of the four listed colors.
 
 ```
 let query= QueryByKeyList()
@@ -414,11 +289,13 @@ database.runQuery(on: "ColorIndex", with: query) { queryEnumerator in
 
 ```
 
-In the above example, we're assuming the database has an index called "ColorIndex" defined, where the key is the name of a color. This query will only return rows where the key is one of the four listed colors.
 
 **Query by Range** — Specifies a range with a starting key and an ending key. It returns all keys falling within this range, as sorted by the index. Sorting rules vary by the data type of the key, so strings are sorted alphabetically, numbers sorted numerically, etc. Additionally, leaving a start key nil indicates that the query should begin at the very first row of the index; a nil end key indicates the results should end at the last row of the index, thus providing a "less than" and "greater than" type query:
 
 **Example:**
+
+In the following example, let us assume that the database has an index called "InvoiceCostIndex" defined, where the key is a numerical value. This query will return all index rows where the value of the key is 1000 or greater.
+
 
 ```
 
@@ -431,10 +308,13 @@ database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in
 
 ```
 
-In the above example, we're assuming the database has an index called "InvoiceCostIndex" defined, where the key is a numerical value. This query will return all index rows where the value of the key is 1000 or greater.
 
 #### Query Results
-The query completion handler provides a _QueryResultEnumerator_ object, which enumerates over a collection of _QueryResultRow_ objects. The _QueryResultRow_ has properties for the index key, the index value, and the document id of the document that generated the key/value pair in the index. For example:
+The query completion handler provides a _QueryResultEnumerator_ object, which enumerates over a collection of _QueryResultRow_ objects. The _QueryResultRow_ has properties for the index key, the index value, and the document id of the document that generated the key/value pair in the index. 
+
+**Example:**
+In the following example, the system will print an invoice number (from the value of the index) and the total cost (from the key of the index) for all documents that have a cost value of 1000 or greater.
+
 
 ```
 
@@ -451,7 +331,6 @@ database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in
 
 ```
 
-In the above example, the system will print an invoice number (from the value of the index) and the total cost (from the key of the index) for all documents who's cost is 1000 or greater.
 
 ## Next Steps
 
