@@ -2,7 +2,7 @@
 
 The goal of this guide is to get you familiarized with the Predix SDK For iOS's **NoSQL Local Database API** .
 
-## Prerequisites
+### Prerequisites
 
 You must have:
 
@@ -12,9 +12,7 @@ You must have:
 
 ## Opening and Closing Databases
 
-**Step 1**. Open your database
-
- Open/access your Database -- Add the following configuration (the configuration contains the name of the database, local file system URL of the database, and a list of indexes to create within the database).
+**1**. Open or access your database. You can add the following configuration containing the name of the database, local file system URL of the database, and a list of indexes to create within the database.
 
 
 **Example:**
@@ -32,32 +30,40 @@ You must have:
 	}
 ```
 
-**Note** - A database refers to a physical set of files on the device, multiple calls to open the same database result in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database is already open, use the `_openedWith_` function to retrieve a reference to it.
+  **Note** - A database refers to a physical set of files on the device, multiple calls to open the same database result  in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database is already open, use the `_openedWith_` function to retrieve a reference to it.
 
 
-**Step 2**. Close your database when the database operations are completed.
- 
-**Note** -  
-* Once closed, no database API methods should be called on the database object. It is advised to set the database object to nil or ensure it goes out of scope after calling _close_.
-* After closing the database, care must be taken to ensure no calls are made to any other references to that database.
+**2**. Close your database when the database operations are completed.
 
- Deleting a Database ****(How ?)****
-Deleting a database will first close the database, then remove the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
+**** (How ?)****
+
+**Notes** - After closing the database: 
+
+ * No database API methods should be called on the database object. It is advised to set the database object to _nil_ or ensure it goes out of scope after calling _close_.
+  
+ * Care must be taken to ensure no calls are made to any other references to that database.
+
+#### Deleting a Database  
+
+**** (How ?)****
+Deleting a database first closes the database, then removes the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
 
 To learn more about Databases, see the [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API)
 
-##### Default Configuration
-Note in the example above, the configuration is retrieved via a _default_ property. This pre-configured property of the `OpenDatabaseConfiguration` returns a fully configured structure, using the default file location, and the default name, with no indexes defined.
 
-####
-#### Creating Documents
+## Working with Documents
 
-Documents are the central data structure of the PredixSDK database. The Document object is a type of dictionary where the dictionary keys must be strings. Accessing values from a dictionary is just like accessing values from any other Dictionary class in Swift.
+Documents are the central data structure of the PredixSDK database. The Document object is a type of dictionary where the dictionary keys must be strings. Accessing values from a dictionary is similar to accessing values from any other Dictionary class in Swift.
 
 ```
 let myValue = myDocument[myKey]
 ```
 
+**1**.  Write/ Update/Save Documents
+**2**. Read/Fetch Documents
+**3**. Delete Documents
+
+Add a link to the Advance topic that talks about Metadata
 
 Following are some initializers for Documents:
 
@@ -132,6 +138,68 @@ let document = Document(json: "{/"aString/": /"string data/", /"anInt/": 123, /"
 </dl>
 
 An ID is automatically generated for a document if it is created without providing an ID. (**Then What happens ?)**
+
+## Data Replication to Predix Sync Service
+
+Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share this data with other system users.
+
+### Configuring Replication
+Configuring replication is very straightforward, you supply the **PredixSync** service URL and choose two key options: repeating and bidirectional.
+
+**Repeating Replication** — automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is useful when you want to ensure all changes from one system are sent to another system as soon as possible. 
+You can set the `ReplicationConfiguation` object's _repeating_ property to `true` to enable the repeating replication. If the property is set to `false`, the replication is non-repeating. In other words, a single exchange of data will occur and the replication is completed. Replication must start again for another exchange of data to take place.
+
+**Bidirectional Replication** — refers to the changes being sent from the **PredixSync** server to the client and from the client back to the **PredixSync** server. You can set the `ReplicationConfiguation` object's _bidirectional_ property to  `true` to enable the bidirectional replication. If the property is set to `false`, data replicates from the **PredixSync** service to the client. No client changes are sent to the server. This type of replication is useful for read-only systems or systems that want to receive changes immediately but delay sending changes to the server.
+
+##### Pre-configured Options
+The following `ReplicationConfiguration` options are very easy to manage because the `ReplicationConfiguration` object has static initializers to create common types of replication:
+
+Create a repeating, bidirectional replication configuration:
+
+```
+let replicationConfig = ReplicationConfiguration.repeatingBidirectionalReplication(with: myPredixSyncURL)
+```
+
+Create a non-repeating, bidirectional replication:
+
+```
+let replicationConfig = ReplicationConfiguration.oneTimeBidirectionalReplication(with: myPredixSyncURL)
+```
+
+Create a non-repeating, non-bidirectional replication:
+
+```
+let replicationConfig = ReplicationConfiguration.oneTimeServerToClientReplication(with: myPredixSyncURL)
+```
+
+### Starting and Stopping Replication
+
+**1**. To start the replication exchange enter:
+
+```
+database.startReplication(with: replicationConfig)
+```
+
+**2**. To stop the replication exchange enter:
+```
+database.stopReplication()
+```
+ **Notes -**
+
+ * Stopping a non-repeating replication is not necessary, the replication automatically stops when the data exchange is completed. However, you can use `_stopReplication()_` on a non-repeating replication to cancel a long-running in-process replication.
+ * All replication work happens in a background queue so there may be a slight delay between calling these methods and the data exchange starting or ending.
+
+
+#### ReplicationStatusDelegate
+Replication uses a standard delegate pattern to provide information on the current replication status. The object associated with the _replicationStatusDelegate_ property of the database is called for these replication events:
+
+- replicationDidComplete
+- replicationIsSending
+- replicationIsReceiving
+- replicationFailed
+
+Information in each of these events allow you to handle errors, update status UI, or know when a data exchange is completed.
+
 
 #### Interacting with Document Data
 You can interact with the document's data just as you interact with any Dictionary:
@@ -388,65 +456,6 @@ database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in
 ```
 
 In the above example, the system will print an invoice number (from the value of the index) and the total cost (from the key of the index) for all documents who's cost is 1000 or greater.
-
-### Data Replication
-Data replication with a **PredixSync** backend service is a powerful tool for accessing Predix data while offline, and sharing data with other system users.
-
-#### Configuring Replication
-Configuring replication is very straightforward, you supply the **PredixSync** service URL and choose these two key options: repeating and bidirectional.
-
-**Repeating Replication** — automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is good when you want to ensure all changes from one system are sent to another system as soon as possible. This is the behavior if the `ReplicationConfiguation` object's _repeating_ property is set to `true`. If the property is `false`, the replication is non-repeating. In other words, a single exchange of data will occur and the replication is completed. Replication must start again for another exchange of data to take place.
-
-**Bidirectional Replication** — refers to the changes being sent from the **PredixSync** server to the client and from the client back to the **PredixSync** server. This is the behavior if the `ReplicationConfiguation` object's _bidirectional_ property is set to `true`. If the property is `false`, data replicates from the **PredixSync** service to the client. No client changes are sent to the server. This type of replication is good for read-only systems or systems that want to receive changes immediately but delay sending changes to the server.
-
-##### Pre-configured Options
-The following `ReplicationConfiguration` options are very easy to manage because the `ReplicationConfiguration` object has static initializers to create common types of replication:
-
-Create a repeating, bidirectional replication configuration:
-
-```
-let replicationConfig = ReplicationConfiguration.repeatingBidirectionalReplication(with: myPredixSyncURL)
-```
-
-Create a non-repeating, bidirectional replication:
-
-```
-let replicationConfig = ReplicationConfiguration.oneTimeBidirectionalReplication(with: myPredixSyncURL)
-```
-
-Create a non-repeating, non-bidirectional replication:
-
-```
-let replicationConfig = ReplicationConfiguration.oneTimeServerToClientReplication(with: myPredixSyncURL)
-```
-
-#### Starting and Stopping Replication: 
-
-To start the replication exchange:
-
-```
-database.startReplication(with: replicationConfig)
-```
-
-To stop the replication exchange:
-```
-database.stopReplication()
-```
-
-Stopping a non-repeating replication is not necessary, the replication will automatically stop when the data exchange is completed. However, you can use _stopReplication()_ on a non-repeating replication to cancel a long-running in-process replication.
-
-All replication work happens in a background queue so there may be a slight delay between calling these methods and the data exchange starting or ending.
-
-
-#### ReplicationStatusDelegate
-Replication uses a standard delegate pattern to provide information on the current replication status. The object associated with the _replicationStatusDelegate_ property of the database is called for these replication events:
-
-- replicationDidComplete
-- replicationIsSending
-- replicationIsReceiving
-- replicationFailed
-
-Information in each of these events allow you to handle errors, update status UI, or know when a data exchange is completed.
 
 ## Next Steps
 
