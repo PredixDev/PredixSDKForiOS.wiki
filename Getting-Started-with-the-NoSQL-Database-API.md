@@ -1,4 +1,4 @@
-
+****
 
 The goal of this guide is to get you familiarized with the Predix SDK For iOS's **NoSQL Local Database API** .
 
@@ -46,6 +46,7 @@ You must have:
 #### Deleting a Database  
 
 **** (How ?)****
+
 Deleting a database first closes the database, then removes the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
 
 To learn more about Databases, see the [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API)
@@ -55,18 +56,25 @@ To learn more about Databases, see the [No SQL Local Database Programming Guide]
 
 Documents are the central data structure of the PredixSDK database. The Document object is a type of dictionary where the dictionary keys must be strings. Accessing values from a dictionary is similar to accessing values from any other Dictionary class in Swift.
 
+**Example:**
+
 ```
 let myValue = myDocument[myKey]
 ```
+You can perform the following with the Documents:
+* Write/ Update/Save Documents
+* Read/Fetch Documents
+* Delete Documents
 
-**1**.  Write/ Update/Save Documents
-**2**. Read/Fetch Documents
-**3**. Delete Documents
 
-Add a link to the Advance topic that talks about Metadata
+To read more about Documents and different components of the Document, see Add a link to the Advance topic that talks about Metadata
 
-Following are some initializers for Documents:
+### Creating (Write/Update/Save) Documents
 
+The `_save_` method automatically determines if the document already exists. The `_save_`  method is especially useful in scenarios where a developer does not remember if a Document is created or updated. If a document exists, then the method updates it, otherwise add it.
+However, in some cases this is not desired so the Database object also includes `_add_` and `_update_` methods that return errors if the operation is not appropriate for the provided Document object.
+_(Note: May be we can add examples of Save also)_
+Following are some examples of creating Documents:
 
 <dl>
  <dt>Create a Document object with the provided name/value pairs:</dt>
@@ -88,7 +96,7 @@ let document = Document()
 </dd>
 </dl>
 <dl>
- <dt>Create a Document object with no data whose document id will be "my_document":</dt>
+ <dt>Create a Document object with no data and a document id, "my_document":</dt>
 <dd>
 
 ```
@@ -137,14 +145,75 @@ let document = Document(json: "{/"aString/": /"string data/", /"anInt/": 123, /"
 </dd>
 </dl>
 
-An ID is automatically generated for a document if it is created without providing an ID. (**Then What happens ?)**
+### Fetching (Read) Documents
+
+The `_fetchDocument_` method allows you to retrieve a document from the Database. This method returns an optional Document object.
+
+**Example:**
+
+```
+let database = Database.openedWith(Database.Configuration())
+let myDocumentId = "my_document"
+
+database.fetchDocument(myDocumentId) { fetchedDocument in
+	if let document = fetcheDocument {
+			print("Fetched document with id: \(document.metadData.id)")
+	} else {
+		print("No document with id: \(myDocumentId) exists")
+	}
+}
+```
+#### Fetching Multiple Documents
+You can fetch multiple documents in a single call using the _fetchDocuments_ method. This method takes an array of document ids, and the completion handler is provided a [String: Document] dictionary where the dictionary key is a document id. If any strings in the input array are not associated with a Document, then those keys are excluded from the output dictionary.
+
+Example:
+
+```
+let database = Database.openedWith(Database.Configuration())
+
+// a document with the id of "my_document" exists, but not "not_a_document_id".
+let ids = ["my_document_id", "not_a_document_id"] 
+
+database.fetchDocuments(ids) { fetchedDocuments in
+	for (_, document) in fetchedDocuments {
+		print("fetched document: \(document.metaData.id)")
+	}
+}
+
+// Will print:
+// fetched document: my_document_id
+```
+
+#### Deleting Documents
+You can call the `_delete_` method  to delete the documents form the database. The `_delete_` method  takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
+
+**Example:**
+
+```
+let database = Database.openedWith(Database.Configuration())
+
+database.delete("my_document_id") { result in
+	switch result {
+		case .success(let deletedDocumentId):
+			print("Deleted document with id: \(deletedDocumentId)")
+		case .failed(let error)
+			print("Error deleting document: \(error)")
+	}
+}
+
+```
+
+
+**Example:**
+
 
 ## Data Replication to Predix Sync Service
 
 Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share this data with other system users.
 
 ### Configuring Replication
-Configuring replication is very straightforward, you supply the **PredixSync** service URL and choose two key options: repeating and bidirectional.
+
+To configure replication, you can supply the **PredixSync** service URL and choose two key options: repeating and bidirectional.
 
 **Repeating Replication** — automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is useful when you want to ensure all changes from one system are sent to another system as soon as possible. 
 You can set the `ReplicationConfiguation` object's _repeating_ property to `true` to enable the repeating replication. If the property is set to `false`, the replication is non-repeating. In other words, a single exchange of data will occur and the replication is completed. Replication must start again for another exchange of data to take place.
@@ -152,7 +221,9 @@ You can set the `ReplicationConfiguation` object's _repeating_ property to `true
 **Bidirectional Replication** — refers to the changes being sent from the **PredixSync** server to the client and from the client back to the **PredixSync** server. You can set the `ReplicationConfiguation` object's _bidirectional_ property to  `true` to enable the bidirectional replication. If the property is set to `false`, data replicates from the **PredixSync** service to the client. No client changes are sent to the server. This type of replication is useful for read-only systems or systems that want to receive changes immediately but delay sending changes to the server.
 
 ##### Pre-configured Options
-The following `ReplicationConfiguration` options are very easy to manage because the `ReplicationConfiguration` object has static initializers to create common types of replication:
+The following `ReplicationConfiguration` options are easy to manage because the `ReplicationConfiguration` object has static initializers to create common types of replication.
+
+**Example:**
 
 Create a repeating, bidirectional replication configuration:
 
@@ -191,7 +262,7 @@ database.stopReplication()
 
 
 #### ReplicationStatusDelegate
-Replication uses a standard delegate pattern to provide information on the current replication status. The object associated with the _replicationStatusDelegate_ property of the database is called for these replication events:
+Replication uses a standard delegate pattern to provide information on the current replication status. The object associated with the _replicationStatusDelegate_ property of the database is called for the following replication events:
 
 - replicationDidComplete
 - replicationIsSending
@@ -276,81 +347,6 @@ All manipulation of a Document object is in memory, documents must be saved in o
 
 Database methods that write generally return an `UpdateResult` enumeration, which on success includes an updated Document object. On failure, the enumeration contains an `Error` with error details.
 
-#### Saving Documents
-The `Database _save_` method saves a document to the database and the completion handler is passed an `UpdateResult` enumeration containing the saved document.
-**Example**:
-
-```
-let database = Database.openedWith(Database.Configuration())
-let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
-
-database.save(document1) { result in
-	switch result {
-		case .success(let savedDocument):
-			print("Saved document with id: \(savedDocument.metadData.id)")
-		case .failed(let error)
-			print("Error saving document: \(error)")
-	}
-}
-
-```
-
-##### Adding and Updating vs Saving
-For cases where a developer does not care if a Document is created or updated, the `_save_` method automatically determines if the document already exists. It does exist then the method updates it, otherwise add it. However, in some cases this is not desired, so the Database object also includes `_add_` and `_update_` methods that return errors if the operation is not appropriate for the provided Document object.
-
-#### Fetching Documents
-Retrieving a document from the Database is done via the `_fetchDocument_` method. This method returns an optional Document object.
-**Example:**
-
-```
-let database = Database.openedWith(Database.Configuration())
-let myDocumentId = "my_document"
-
-database.fetchDocument(myDocumentId) { fetchedDocument in
-	if let document = fetcheDocument {
-			print("Fetched document with id: \(document.metadData.id)")
-	} else {
-		print("No document with id: \(myDocumentId) exists")
-	}
-}
-```
-
-Multiple documents may be fetched in a single call using the _fetchDocuments_ method. This method takes an array of document ids, and the completion handler is provided a [String: Document] dictionary where the dictionary key is a document id. If any strings in the input array are not associated with a Document, then those keys are not included in the output dictionary.
-
-```
-let database = Database.openedWith(Database.Configuration())
-
-// a document with the id of "my_document" exists, but not "not_a_document_id".
-let ids = ["my_document_id", "not_a_document_id"] 
-
-database.fetchDocuments(ids) { fetchedDocuments in
-	for (_, document) in fetchedDocuments {
-		print("fetched document: \(document.metaData.id)")
-	}
-}
-
-// Will print:
-// fetched document: my_document_id
-```
-
-#### Deleting Documents
-Documents may be deleted from the database by calling the `_delete_` method. This method takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
-
-**Example:**
-
-```
-let database = Database.openedWith(Database.Configuration())
-
-database.delete("my_document_id") { result in
-	switch result {
-		case .success(let deletedDocumentId):
-			print("Deleted document with id: \(deletedDocumentId)")
-		case .failed(let error)
-			print("Error deleting document: \(error)")
-	}
-}
-
-```
 
 ### Indexes and Queries
 In addition to requesting a document by it's ID, you can also create an Index, and then run a query against that index to request a document. Using Index/Queries is a fast and powerful way to interact with data from the database.
