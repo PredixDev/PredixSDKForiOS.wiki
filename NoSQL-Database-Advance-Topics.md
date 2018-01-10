@@ -1,3 +1,83 @@
+## Components of a Document
+
+#### Interacting with Document Data
+You can interact with the document's data just as you interact with any Dictionary:
+
+```
+let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
+let stringValue = document1["aString"]
+
+// The value of "stringValue" will be "string data"
+```
+
+You can change the Document data as shown below:
+
+```
+let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
+document1["aString"] = "new value"
+
+let stringValue = document1["aString"]
+// The value of "stringValue" will be "new value"
+
+// this will add a new key/value pair:
+document1["anotherKey"] = "A new key/value pair"
+```
+
+And, of course, Document data can be iterated over:
+
+```
+let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
+
+for (key, value) in document1 {
+	print("key: \(key) : value: \(value)")
+}
+
+// Will print: 
+// 		key: aString : value: string data
+// 		key: anInt : value: 123
+// 		key: aDouble : value: 3.14
+```
+
+#### Metadata
+All Documents have associated metadata. The metadata is separated from the main document dictionary access but it is accessible via the _metaData_ property of the document. Some, but not all of the metadata is 'readonly' after document creation.
+
+Useful Metadata:
+
+* _id_ : Unique identifier of the Document
+* _createDate_ : Date the Document was created, if available
+* _lastChange_ : Date the Document was last saved, if available
+* _type_ : User-specified string, useful for organizing documents
+* _channels_ : String array of channels, used in replication to control document access
+
+You can add the Metadata to a document at Document initialization by including it in the document data:
+
+```
+let document1: Document = ["id": "my_document_id"]
+
+print(document1.metaData.id) 
+
+// Will print:
+// my_document_id
+```
+
+You can update the metadata properties `_type_ ` and `_channels_`  as these are read/write properties. All other metadata is read-only.
+
+#### Attachments
+Documents may contain associated blobs of data called attachments. The data in attachments is saved and replicated with the document. Attachments are useful for images, sound clips, videos, etc. You can create an attachment from either a Data object or a URL. You can access the attachments via the `_attachments_ array` property of the document.
+
+**Note** -  Ensure that attachments are not too large because multiple large size attachments take up device space as well as take longer to synchronize for databases replicating with **PredixSync**. Additionally, **PredixSync** has individual document size limitations and this includes the attachments. So a document containing two 10MB attachments is considered over a 20MB document on **PredixSync**.
+
+#### Subclassing
+While data access from Documents is simple using name/value pairs, Documents are designed to be subclassed for more specific data models. A subclassed document can expose properties that make sense for a data model and ensure that at initialization time the required properties are included. You are encouraged to subclass Documents as needed.
+
+### Document Database Interaction
+All manipulation of a Document object is in memory, documents must be saved in order to persist that Document to the Database, or fetched to retrieve a document from the Database.
+
+Database methods that write generally return an `UpdateResult` enumeration, which on success includes an updated Document object. On failure, the enumeration contains an `Error` with error details.
+
+
+
+
 ## Advanced Topics
 ### Triggers
 #### DatabaseChangeDelegate
