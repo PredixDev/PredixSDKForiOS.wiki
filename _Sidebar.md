@@ -3,7 +3,7 @@
 **Getting Started Guides**
 * [Predix SDK for iOS](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
 * [PredixUIKit](https://github.com/PredixDev/PredixMobileUIKit/wiki/Getting-Started)
-* [NoSQL Local Database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started)
+* [NoSQL Local Database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API)
 
 
 **Features**
