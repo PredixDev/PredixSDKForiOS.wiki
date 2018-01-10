@@ -1,18 +1,20 @@
 
 
-The goal of this guide is to show you how to use the Predix SDK For iOS **NoSQL Local Database API** to make network requests to a Predix Cloud application or service.
+The goal of this guide is to get you familiarized with the Predix SDK For iOS's **NoSQL Local Database API** .
 
 ## Prerequisites
 
 You must have:
 
 * Completed all tasks from our Getting Started Guide
-* Knowledge of Xcode
-* Any Other ? PredixSync ?
+* Knowledge of Xcode and Swift programming concepts
+* General understanding of NoSQL Databases
 
-**Step 1**. Create a Database-- How
+## Opening and Closing Databases
 
-**Step 2**. Open/access your Database -- Add the following configuration (the configuration contains the name of the database, local file system URL of the database, and a list of indexes to create within the database).
+**Step 1**. Open your database
+
+ Open/access your Database -- Add the following configuration (the configuration contains the name of the database, local file system URL of the database, and a list of indexes to create within the database).
 
 
 **Example:**
@@ -30,23 +32,24 @@ You must have:
 	}
 ```
 
-As you can see in the above example, the `_open_ database` API takes an `OpenDatabaseConfiguration` structure as a parameter, and can throw in the event of errors. You may encounter errors messages,  If the configuration is invalid i.e., if an illegal database name is provided or the file location could not be written.
-
 **Note** - A database refers to a physical set of files on the device, multiple calls to open the same database result in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database is already open, use the `_openedWith_` function to retrieve a reference to it.
 
 
+**Step 2**. Close your database when the database operations are completed.
+ 
+**Note** -  
+* Once closed, no database API methods should be called on the database object. It is advised to set the database object to nil or ensure it goes out of scope after calling _close_.
+* After closing the database, care must be taken to ensure no calls are made to any other references to that database.
 
-**Step 4**. Close your database when the database operations are completed (How ? call _Database.prepareForShutdown()_.   ). Once closed, no database API methods should be called on the database object. It is advised to set the database object to nil or ensure it goes out of scope after calling _close_.
+ Deleting a Database ****(How ?)****
+Deleting a database will first close the database, then remove the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
 
-
-**Note** -  After closing the database, care must be taken to ensure no calls are made to any other references to that database.
+To learn more about Databases, see the [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API)
 
 ##### Default Configuration
 Note in the example above, the configuration is retrieved via a _default_ property. This pre-configured property of the `OpenDatabaseConfiguration` returns a fully configured structure, using the default file location, and the default name, with no indexes defined.
 
-#### Deleting a Database ****(How ?)****
-Deleting a database will first close the database, then remove the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
-
+####
 #### Creating Documents
 
 Documents are the central data structure of the PredixSDK database. The Document object is a type of dictionary where the dictionary keys must be strings. Accessing values from a dictionary is just like accessing values from any other Dictionary class in Swift.
