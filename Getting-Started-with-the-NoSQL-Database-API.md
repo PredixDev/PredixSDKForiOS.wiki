@@ -133,7 +133,7 @@ database.fetchDocuments(ids) { fetchedDocuments in
 ```
 
 #### Deleting Documents
-You can call the `_delete_` method  to delete the documents form the database. The `_delete_` method  takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
+You can call the `_delete_` method to delete the documents form the database. The `_delete_` method takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
 
 **Example:**
 
@@ -155,16 +155,25 @@ database.delete("my_document_id") { result in
 
 ## Data Replication to Predix Sync Service
 
-Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share this data with other system users. To learn more about Replication concepts, see the [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics#replication)
+Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share this data with other system users. You can choose two key replication options:
+
+**Repeating Replication** — automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is useful when you want to ensure all changes from one system are sent to another system as soon as possible.
+
+**Bidirectional Replication** — refers to the changes being sent from the **PredixSync** server to the client and from the client back to the **PredixSync** server. This type of replication is useful for read-only systems or systems that want to receive changes immediately but delay sending changes to the server.
+
+To learn more about Replication concepts, see the [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics#replication)
 
 ### Configuring Replication
 
-To configure replication, you can supply the **PredixSync** service URL and choose two key options: repeating and bidirectional.
+**1**. Supply the **PredixSync** service URL and choose two key options: repeating and bidirectional.
 
-**Repeating Replication** — automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is useful when you want to ensure all changes from one system are sent to another system as soon as possible. 
-You can set the `ReplicationConfiguation` object's _repeating_ property to `true` to enable the repeating replication. If the property is set to `false`, the replication is non-repeating. In other words, a single exchange of data will occur and the replication is completed. Replication must start again for another exchange of data to take place.
+**2**. Set the `ReplicationConfiguation` object's _repeating_ property to `true` to enable the repeating replication. 
+   If the property is set to `false`, the replication is non-repeating. 
+   In other words, a single exchange of data will  occur and the replication is completed. Replication must start again for another exchange of data to take place.
 
-**Bidirectional Replication** — refers to the changes being sent from the **PredixSync** server to the client and from the client back to the **PredixSync** server. You can set the `ReplicationConfiguation` object's _bidirectional_ property to  `true` to enable the bidirectional replication. If the property is set to `false`, data replicates from the **PredixSync** service to the client. No client changes are sent to the server. This type of replication is useful for read-only systems or systems that want to receive changes immediately but delay sending changes to the server.
+**3**. Set the `ReplicationConfiguation` object's _bidirectional_ property to  `true` to enable the bidirectional replication.  If the property is set to `false`, data replicates from the **PredixSync** service to the client. No client changes are sent to the server. 
+ 
+
 
 ##### Pre-configured Options
 The following `ReplicationConfiguration` options are easy to manage because the `ReplicationConfiguration` object has static initializers to create common types of replication.
@@ -223,7 +232,11 @@ Information in each of these events allow you to handle errors, update status UI
 
 Using Index/Queries is a fast and efficient way to interact with data from the database. You can create an Index and then run a query against that Index to request a document.
 
-1. 
+1. Create and Index.
+
+2. Run a query
+
+**Example:**
 An array of indexes are configured as part of the `OpenDatabaseConfiguration` structure used to open the database. An index consists of three components: a String name, a String version, and mapping closure.
 Database index is stored as part of the data in database after creation, therefore, when using indexes it's critical to include the index array every time the database is opened.
 
