@@ -62,14 +62,14 @@ Documents are the central data structure of the PredixSDK database. The Document
 let myValue = myDocument[myKey]
 ```
 You can perform the following with the Documents:
-* Write/ Update/Save Documents
-* Read/Fetch Documents
-* Delete Documents
+* 1. Write/ Update/Save Documents
+* 2. Read/Fetch Documents
+* 3. Delete Documents
 
 
 To read more about Documents and different components of the Document, see [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
-### Creating (Write/Update/Save) Documents
+**2.** Creating (Write/Update/Save) Documents
 
 The `_save_` method automatically determines if the document already exists. The `_save_`  method is especially useful in scenarios where a developer does not remember if a Document is created or updated. If a document exists, then the method updates it, otherwise add it.
 However, in some cases this is not desired so the Database object also includes `_add_` and `_update_` methods that return errors if the operation is not appropriate for the provided Document object.
@@ -93,7 +93,7 @@ database.save(document1) { result in
 **Add/Update Method**
 
 
-### Fetching (Read) Documents
+**3**.Fetching (Read) Documents
 
 The `_fetchDocument_` method allows you to retrieve a document from the Database. This method returns an optional Document object.
 
@@ -111,7 +111,7 @@ database.fetchDocument(myDocumentId) { fetchedDocument in
 	}
 }
 ```
-#### Fetching Multiple Documents
+**4.** Fetching Multiple Documents
 You can fetch multiple documents in a single call using the _fetchDocuments_ method. This method takes an array of document ids, and the completion handler is provided a [String: Document] dictionary where the dictionary key is a document id. If any strings in the input array are not associated with a Document, then those keys are excluded from the output dictionary.
 
 Example:
@@ -200,6 +200,9 @@ let replicationConfig = ReplicationConfiguration.oneTimeServerToClientReplicatio
 
 ### Starting and Stopping Replication
 
+*Prerequisites:* 
+* Knowledge of Predix Sync Service
+
 **1**. To start the replication exchange enter:
 
 ```
@@ -230,66 +233,27 @@ Information in each of these events allow you to handle errors, update status UI
 
 ### Querying Indexes
 
-Using Index/Queries is a fast and efficient way to interact with data from the database. You can create an Index and then run a query against that Index to request a document.
+Using Indexs/Queries is a fast and efficient way to interact with data from the database. An index consists of three components: a String name, a String version, and mapping closure.
+Queries are how Indexes are used. You cannot run a query without an index. In a query, you can identify the index keys that you are interested in finding, and then run the query returns results matching the index keys of your choice. 
 
-1. Create and Index.
+To read more about Indexes, Queries, and the additional Map/Reduce function, see the [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics#mapreduce)
 
-2. Run a query
+You can create an Index and then run a query against that Index to request a document.
 
-**Example:**
-An array of indexes are configured as part of the `OpenDatabaseConfiguration` structure used to open the database. An index consists of three components: a String name, a String version, and mapping closure.
-Database index is stored as part of the data in database after creation, therefore, when using indexes it's critical to include the index array every time the database is opened.
+#### Prerequisites:
+* Knowledge or Map/Reduce
+* General Understanding of Indexes and Queries
 
-Indexes adhere to the Indexer protocol. A basic implementation of this protocol is used in the `Database.Index` 
-class. You can subclass this class or provide your own implementation of an Indexer.
-
-**Name** — The index name is a string that uniquely identifies the index and is used when running queries. It is a best practice to ensure this name is descriptive.
-
-**Version** — The index version is a string that uniquely identifies the code used to map the index. Changes to an index require special handling. If any changes are made to the index closures, the `_version_` string must be changed to ensure the index is properly updated. Failure to change this value when updating the code will lead to unpredictable results.
-
-**Mapping** — An index is similar to a table or dictionary, where you have a key and an optional value. The key is used during the query to filter the results, and the value is extra data that is easily accessed without needing to retrieve the entire document from the database during the query execution. The job of the index's `_Map_` closure is to add rows or key/value pairs to this dictionary.
-
-The map closure is defined as: 
-
-```
-typealias Map = (_ document: Document, _ addIndexRow: @escaping  AddIndexRow) -> Void
-```
-
-and AddIndexRow is a closure and defined as:
-
-```
-typealias AddIndexRow = (_ key: Any, _ value: Any?) -> Void
-```
-
-So, in the map closure, the code receives a Document, and an `AddIndexRow` closure. The document is then used to determine what rows to add to the index. You can add these rows by calling `addIndexRow` which provides the index key and the optional value.
+1. Create an Index. You can create an Index---(How ??)--.
 
 **Example:**
 
-```
+2. Run a query. You can run a query by "key" or "range". 
 
-let map = { document, addIndexRow in
-
-	if let totalCost = document["TotalCost"] {
-		addIndexRow(totalCost, document["InvoiceNumber"]
-	}
-}
-
-```
-
-Breaking down the above example, you have the following flow:
-
-1. If the document contains an element called "TotalCost"
-2. Add a row to the index where the key is this total cost, 
-3. Associate the index value as the value of an element called "InvoiceNumber"
-
-In this example system, you can run a query against this index to search for a range of total costs and getting the invoice numbers. This query is sorted by the `TotalCost` value, and accessing the `InvoiceNumber` is extremely fast since it's part of the index data.
-
-#### Running Queries
-Queries are how Indexes are used. A query cannot be run without an index, an index without queries against it serves no purpose. In a query, you can identify the index keys that you are interested in finding, and then run the query returns results matching the index keys of your choice. There are two primary models for queries:
+**Example:**
 
 **Query by Key** — Provides a list of explicit keys. The system returns the index rows that match these keys. The structure _QueryByKeyList_ is used to create these type of queries:
 
-**Example:**
 In the following example, let us assume that the database has an index called "ColorIndex" defined, where the key is the name of a color. This query will only return rows where the key is one of the four listed colors.
 
 ```
@@ -305,7 +269,6 @@ database.runQuery(on: "ColorIndex", with: query) { queryEnumerator in
 
 **Query by Range** — Specifies a range with a starting key and an ending key. It returns all keys falling within this range, as sorted by the index. Sorting rules vary by the data type of the key, so strings are sorted alphabetically, numbers sorted numerically, etc. Additionally, leaving a start key nil indicates that the query should begin at the very first row of the index; a nil end key indicates the results should end at the last row of the index, thus providing a "less than" and "greater than" type query:
 
-**Example:**
 
 In the following example, let us assume that the database has an index called "InvoiceCostIndex" defined, where the key is a numerical value. This query will return all index rows where the value of the key is 1000 or greater.
 
@@ -322,11 +285,11 @@ database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in
 ```
 
 
-#### Query Results
+### Query Results
 The query completion handler provides a _QueryResultEnumerator_ object, which enumerates over a collection of _QueryResultRow_ objects. The _QueryResultRow_ has properties for the index key, the index value, and the document id of the document that generated the key/value pair in the index. 
 
 **Example:**
-In the following example, the system will print an invoice number (from the value of the index) and the total cost (from the key of the index) for all documents that have a cost value of 1000 or greater.
+In the following example, the system prints an invoice number (from the value of the index) and the total cost (from the key of the index) for all documents that have a cost value of 1000 or greater.
 
 
 ```
@@ -345,9 +308,13 @@ database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in
 ```
 
 
+
+
+
+
 ## Next Steps
 
-* See [NoSQL Database Advance Topics](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics) 
+* See [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics) 
 * Check out the [NoSQL Local Database API Reference documentation](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/DatabaseManager.html)
 * See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/OnlineAPI)
 
