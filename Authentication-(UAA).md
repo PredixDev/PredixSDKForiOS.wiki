@@ -1,12 +1,12 @@
-The Predix SDK for iOS has support for interfacing with [Predix UAA](https://docs.predix.io/en-US/content/service/security/user_account_and_authentication/) and supports several forms of UAA authentication.
+The Predix SDK for iOS supports interfacing with [Predix UAA](https://docs.predix.io/en-US/content/service/security/user_account_and_authentication/) and several forms of UAA authentication.
 
-### UAA integration for Predix SDK for iOS features
+### UAA Integration for Predix SDK for iOS Features
 * Native authentication using User Credentials
 * WebView authentication using Authorization Code Grant
 * RefreshToken authentication using Biometrics (TouchID and FaceID)
 * Client Credential authentication for applications that do not use a Username and Password to protect their applications.
 
-### iOS features that can be used with UAA for Predix SDK for iOS
+### Supported iOS Features
 
 * Native UI login
 * UIWebView login
@@ -14,13 +14,13 @@ The Predix SDK for iOS has support for interfacing with [Predix UAA](https://doc
 * SafariViewController login
 * SFAuthenticationSession
 
-### Use biometric authentication
+### Support for Biometric Authentication
 
-The SDK will work with TouchID and FaceID out of the box, simply tell the Authentication API that you want to use biometric authentication and the SDK will do the work for you.
+The SDK works with TouchID and FaceID out of the box. You can simply tell the Authentication API that you want to use biometric authentication and the SDK does the work for you.
 
-### Usernames and passwords are never stored
+### Privacy for User Credentials
 
-Usernames and Passwords are never stored by the SDK and tokens are secured in Apple's device Keychain and can only be accessed by the user who stored them.
+The SDK respects user privacy and never stores the Usernames and Passwords. All tokens are secured in Apple's device Keychain and can only be accessed by the user who stored them.
 
 ### Next Steps
 
