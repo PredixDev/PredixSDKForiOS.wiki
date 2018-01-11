@@ -43,11 +43,11 @@ You must have:
   
  * Care must be taken to ensure no calls are made to any other references to that database.
 
-#### Deleting a Database  
+**3**. Delete your database  
 
 **** (How ?)****
 
-Deleting a database first closes the database, then removes the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
+**Note** - Deleting a database first closes the database, then removes the physical database files from the device. Once deleted, the local database no longer exists and it cannot be recovered.
 
 To learn more about Databases, see the [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
@@ -56,20 +56,15 @@ To learn more about Databases, see the [No SQL Local Database Programming Guide]
 
 Documents are the central data structure of the PredixSDK database. The Document object is a type of dictionary where the dictionary keys must be strings. Accessing values from a dictionary is similar to accessing values from any other Dictionary class in Swift.
 
-**Example:**
-
-```
-let myValue = myDocument[myKey]
-```
 You can perform the following with the Documents:
-* 1. Write/ Update/Save Documents
-* 2. Read/Fetch Documents
-* 3. Delete Documents
+1. Write/ Update/Save Documents
+2. Read/Fetch Documents
+3. Delete Documents
 
 
 To read more about Documents and different components of the Document, see [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
-**2.** Creating (Write/Update/Save) Documents
+**1.** Create (Write/Update/Save) your documents
 
 The `_save_` method automatically determines if the document already exists. The `_save_`  method is especially useful in scenarios where a developer does not remember if a Document is created or updated. If a document exists, then the method updates it, otherwise add it.
 However, in some cases this is not desired so the Database object also includes `_add_` and `_update_` methods that return errors if the operation is not appropriate for the provided Document object.
@@ -93,7 +88,7 @@ database.save(document1) { result in
 **Add/Update Method**
 
 
-**3**.Fetching (Read) Documents
+**2**.Fetch (Read) your documents
 
 The `_fetchDocument_` method allows you to retrieve a document from the Database. This method returns an optional Document object.
 
@@ -111,10 +106,10 @@ database.fetchDocument(myDocumentId) { fetchedDocument in
 	}
 }
 ```
-**4.** Fetching Multiple Documents
+**3.** Fetch multiple documents
 You can fetch multiple documents in a single call using the _fetchDocuments_ method. This method takes an array of document ids, and the completion handler is provided a [String: Document] dictionary where the dictionary key is a document id. If any strings in the input array are not associated with a Document, then those keys are excluded from the output dictionary.
 
-Example:
+**Example:**
 
 ```
 let database = Database.openedWith(Database.Configuration())
@@ -132,7 +127,8 @@ database.fetchDocuments(ids) { fetchedDocuments in
 // fetched document: my_document_id
 ```
 
-#### Deleting Documents
+**4.** Delete your documents
+
 You can call the `_delete_` method to delete the documents form the database. The `_delete_` method takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
 
 **Example:**
@@ -153,7 +149,7 @@ database.delete("my_document_id") { result in
 
 
 
-## Data Replication to Predix Sync Service
+## Data Replication to PredixSync Service
 
 Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share this data with other system users. You can choose two key replication options:
 
@@ -201,7 +197,7 @@ let replicationConfig = ReplicationConfiguration.oneTimeServerToClientReplicatio
 ### Starting and Stopping Replication
 
 *Prerequisites:* 
-* Knowledge of Predix Sync Service
+* Knowledge of PredixSync Service
 
 **1**. To start the replication exchange enter:
 
@@ -231,7 +227,7 @@ Information in each of these events allow you to handle errors, update status UI
 
 
 
-### Querying Indexes
+## Querying Indexes
 
 Using Indexs/Queries is a fast and efficient way to interact with data from the database. An index consists of three components: a String name, a String version, and mapping closure.
 Queries are how Indexes are used. You cannot run a query without an index. In a query, you can identify the index keys that you are interested in finding, and then run the query returns results matching the index keys of your choice. 
