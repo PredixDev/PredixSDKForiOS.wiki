@@ -10,6 +10,13 @@ You must have:
 * Knowledge of Xcode and Swift programming concepts
 * General understanding of NoSQL Databases
 
+### Summary Steps
+1. [Opening and Closing Databases](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API/#opening-and-closing-databases)
+2. [Working with Documents](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API/#working-with-documents)
+3. [Replicating Data to PredixSync Service](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API/#data-replication-to-predixsync-service)
+4. [Querying Indexes](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API/#querying-indexes)
+
+
 ## Opening and Closing Databases
 
 **1**. Open or access your database. You can add the following configuration containing the database name, local file system URL, and a list of indexes to create within the database.
