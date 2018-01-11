@@ -101,6 +101,55 @@ By default, all completion handlers for the asyncrous database methods are calle
 Two Database.Configuration objects are equal if their database name and file location are equal. All databases opened with equal configurations return the same database object.
 
 ### Indexes and Queries
+
+Indexes
+An array of indexes are configured as part of the `OpenDatabaseConfiguration` structure used to open the database. Database index is stored as part of the data in database after creation, therefore, when using indexes it's critical to include the index array every time the database is opened.
+
+Indexes adhere to the Indexer protocol. A basic implementation of this protocol is used in the `Database.Index` 
+class. You can subclass this class or provide your own implementation of an Indexer.
+
+**Name** — The index name is a string that uniquely identifies the index and is used when running queries. It is a best practice to ensure this name is descriptive.
+
+**Version** — The index version is a string that uniquely identifies the code used to map the index. Changes to an index require special handling. If any changes are made to the index closures, the `_version_` string must be changed to ensure the index is properly updated. Failure to change this value when updating the code will lead to unpredictable results.
+
+**Mapping** — An index is similar to a table or dictionary, where you have a key and an optional value. The key is used during the query to filter the results, and the value is extra data that is easily accessed without needing to retrieve the entire document from the database during the query execution. The job of the index's `_Map_` closure is to add rows or key/value pairs to this dictionary.
+
+The map closure is defined as: 
+
+```
+typealias Map = (_ document: Document, _ addIndexRow: @escaping  AddIndexRow) -> Void
+```
+
+and AddIndexRow is a closure and defined as:
+
+```
+typealias AddIndexRow = (_ key: Any, _ value: Any?) -> Void
+```
+
+So, in the map closure, the code receives a Document, and an `AddIndexRow` closure. The document is then used to determine what rows to add to the index. You can add these rows by calling `addIndexRow` which provides the index key and the optional value.
+
+**Example:**
+
+```
+
+let map = { document, addIndexRow in
+
+	if let totalCost = document["TotalCost"] {
+		addIndexRow(totalCost, document["InvoiceNumber"]
+	}
+}
+
+```
+
+Breaking down the above example, you have the following flow:
+
+1. If the document contains an element called "TotalCost"
+2. Add a row to the index where the key is this total cost, 
+3. Associate the index value as the value of an element called "InvoiceNumber"
+
+In this example system, you can run a query against this index to search for a range of total costs and getting the invoice numbers. This query is sorted by the `TotalCost` value, and accessing the `InvoiceNumber` is extremely fast since it's part of the index data.
+
+
 #### Map/Reduce
 An optional capability to Indexes is providing a Reduce function. The Reduce function is defined as:
 
