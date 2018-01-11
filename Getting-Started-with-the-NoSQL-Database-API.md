@@ -42,7 +42,7 @@ You must have:
 
 **2**. Close your database when the database operations are completed.
 
-**** (How ?)****
+**** (Add How ?)****
 
 **Notes** - After closing the database: 
 
@@ -71,7 +71,7 @@ You can perform the following with the Documents:
 
 To read more about Documents and different components of the Document, see [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
-**1.** Create (Write/Update/Save) your documents
+**1.** Create (Write/Update/Save) your documents using the `_save_` , `_add_`, or `_update_` methods. 
 
 The `_save_` method automatically determines if the document already exists. The `_save_`  method is especially useful in scenarios where a developer does not remember if a Document is created or updated. If a document exists, then the method updates it, otherwise add it.
 However, in some cases this is not desired so the Database object also includes `_add_` and `_update_` methods that return errors if the operation is not appropriate for the provided Document object.
@@ -92,14 +92,14 @@ database.save(document1) { result in
 	}
 }
 ```
-**Add/Update Method**
+  **Add/Update Method**
 
 
-**2**.Fetch (Read) your documents
+**2**. Fetch (Read) your documents using the `_fetchDocument_` method. 
 
-The `_fetchDocument_` method allows you to retrieve a document from the Database. This method returns an optional Document object.
+Using the `_fetchDocument_` method you can retrieve a document from the Database with an optional Document object.
 
-**Example:**
+ **Example:**
 
 ```
 let database = Database.openedWith(Database.Configuration())
@@ -113,10 +113,11 @@ database.fetchDocument(myDocumentId) { fetchedDocument in
 	}
 }
 ```
-**3.** Fetch multiple documents
-You can fetch multiple documents in a single call using the _fetchDocuments_ method. This method takes an array of document ids, and the completion handler is provided a [String: Document] dictionary where the dictionary key is a document id. If any strings in the input array are not associated with a Document, then those keys are excluded from the output dictionary.
+**3.** Fetch multiple documents in a single call using the _fetchDocuments_ method.
 
-**Example:**
+This method takes an array of document ids, and the completion handler is provided a [String: Document] dictionary where the dictionary key is a document id. If any strings in the input array are not associated with a Document, then those keys are excluded from the output dictionary.
+
+ **Example:**
 
 ```
 let database = Database.openedWith(Database.Configuration())
@@ -134,9 +135,9 @@ database.fetchDocuments(ids) { fetchedDocuments in
 // fetched document: my_document_id
 ```
 
-**4.** Delete your documents
+**4.** Delete your documents using the `_delete_` method.
 
-You can call the `_delete_` method to delete the documents form the database. The `_delete_` method takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
+The `_delete_` method takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
 
 **Example:**
 
