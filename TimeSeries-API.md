@@ -11,5 +11,4 @@ The Predix SDK for iOS **Time Series API** allows your application to access Tim
 Next Steps
 
 * Visit the [How-to guides](https://github.com/PredixDev/PredixSDKForiOS/wiki)
-* Check out the [TimeSeries API documentation](https://predixdev.github.io/PredixSDKForiOS/Extensions/TimeSeriesManager.html)
-
+* Check out the [TimeSeries API documentation](https://predixdev.github.io/PredixSDKForiOS/Classes/TimeSeriesManager.html)
