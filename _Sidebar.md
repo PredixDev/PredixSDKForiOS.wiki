@@ -21,4 +21,4 @@
 
 
 **API Documentation:**
-* [API Docs](http://predixdev.github.io/PredixMobileSDK/iOS/)
+* [API Docs](https://predixdev.github.io/PredixSDKForiOS)
