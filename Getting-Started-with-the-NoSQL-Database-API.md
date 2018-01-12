@@ -111,9 +111,9 @@ database.delete(myDocumentId) { result in
 
 Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share data with other system users. There are two primary characteristics of replication:
 
-**Repeating Replication** — automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is useful when you want to ensure all changes from one system are sent to another system as soon as possible.
+**Repeating** — A repeating replication automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is useful when you want to ensure all changes from one system are sent to another system as soon as possible. Non-repeating replication performs the replication process only once.
 
-**Bidirectional Replication** — refers to the changes being sent from the **PredixSync** server to the client and from the client back to the **PredixSync** server. This type of replication is useful for read-only systems or systems that want to receive changes immediately but delay sending changes to the server.
+**Bidirectional** — A bidirectional replication refers to the changes being sent from the **PredixSync** server to the client and from the client back to the **PredixSync** server. Non-bidirectional replication only receives changes from the **PredixSync** server to the client. This type of replication is useful for read-only systems or systems that want to receive changes immediately but delay sending changes to the server.
 
 To learn more about Replication concepts, see the [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics#replication)
 
