@@ -119,38 +119,26 @@ To learn more about Replication concepts, see the [NoSQL Database Programming Gu
 
 ### Configuring Replication
 
-**1**. Supply the **PredixSync** service URL and choose two key options: repeating and bidirectional.
+The _ ReplicationConfiguration_ structure has three pre-configured options to create the most common types of replication:
 
-**2**. Set the `ReplicationConfiguation` object's _repeating_ property to `true` to enable the repeating replication. 
-   If the property is set to `false`, the replication is non-repeating. 
-   In other words, a single exchange of data will  occur and the replication is completed. Replication must start again for another exchange of data to take place.
-
-**3**. Set the `ReplicationConfiguation` object's _bidirectional_ property to  `true` to enable the bidirectional replication.  If the property is set to `false`, data replicates from the **PredixSync** service to the client. No client changes are sent to the server. 
- 
-
-
-##### Pre-configured Options
-The following `ReplicationConfiguration` options are easy to manage because the `ReplicationConfiguration` object has static initializers to create common types of replication.
-
-**Example:**
-
-Create a repeating, bidirectional replication configuration:
+Creates a repeating, bidirectional replication configuration:
 
 ```
 let replicationConfig = ReplicationConfiguration.repeatingBidirectionalReplication(with: myPredixSyncURL)
 ```
 
-Create a non-repeating, bidirectional replication:
+Creates a non-repeating, bidirectional replication:
 
 ```
 let replicationConfig = ReplicationConfiguration.oneTimeBidirectionalReplication(with: myPredixSyncURL)
 ```
 
-Create a non-repeating, non-bidirectional replication:
+Creates a non-repeating, non-bidirectional replication:
 
 ```
 let replicationConfig = ReplicationConfiguration.oneTimeServerToClientReplication(with: myPredixSyncURL)
 ```
+
 
 ### Starting and Stopping Replication
 
