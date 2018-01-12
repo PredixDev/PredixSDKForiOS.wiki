@@ -160,8 +160,9 @@ database.startReplication(with: replicationConfig)
 
   **Note** - All replication work happens in a background queue so the _startReplication_ method returns immediately, and ongoing replication will not impact UI responsiveness or performance.
 
-#### ReplicationStatusDelegate
-Replication uses a standard delegate pattern to provide information on the current replication status. The object associated with the _replicationStatusDelegate_ property of the database is called for the following replication events:
+
+### Replication Status Information
+Replication uses a standard delegate pattern to provide information on the current replication status. The object associated with the _replicationStatusDelegate_ property of the Database is called for the following replication events:
 
 - replicationDidComplete
 - replicationIsSending
@@ -170,7 +171,7 @@ Replication uses a standard delegate pattern to provide information on the curre
 
 Information in each of these events allow you to handle errors, update status UI, or know when a data exchange is completed.
 
-
+See the code documentation for the [ReplicationStatusDelegate](https://predixdev.github.io/PredixSDKForiOS/Protocols/ReplicationStatusDelegate.html) protocol for more details.
 
 ## Querying Indexes
 
