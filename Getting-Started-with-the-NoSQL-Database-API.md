@@ -49,7 +49,7 @@ Documents can be written to, retrieved from, or deleted from a database.
 
 To read more about Documents and different components of the Document, see [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
-**1.** Write your documents to your database using the _save_ , _add_, or _update_ methods. 
+**1.** Write documents to your database using the _save_ , _add_, or _update_ methods. 
 
 The _save_ method is the primary method to write documents to the database. It automatically determines if the document already exists, and will add the document to the database, or update an existing document as needed. However, in some cases a developer may want finer control over adding or updating documents, so the Database object also includes _add_ and _update_ methods that return errors if the operation is not appropriate for the provided Document object.
 
@@ -70,7 +70,7 @@ database.save(document1) { result in
 ```
 
 
-**2**. Retrieve documents documents from the database using the _fetchDocument_ method, passing the document's unique identifier. 
+**2**. Retrieve documents from the database using the _fetchDocument_ method, passing the document's unique identifier. 
 
  **Example:**
 
@@ -87,7 +87,7 @@ database.fetchDocument(myDocumentId) { fetchedDocument in
 }
 ```
 
-**4.** Delete a document from the database using the `delete` method, passing the document's unique identifier. 
+**3.** Delete documents from the database using the `delete` method, passing the document's unique identifier. 
 
 **Example:**
 
@@ -107,10 +107,9 @@ database.delete(myDocumentId) { result in
 ```
 
 
-
 ## Data Replication to PredixSync Service
 
-Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share this data with other system users. You can choose two key replication options:
+Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share data with other system users. There are two primary characteristics of replication:
 
 **Repeating Replication** — automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is useful when you want to ensure all changes from one system are sent to another system as soon as possible.
 
