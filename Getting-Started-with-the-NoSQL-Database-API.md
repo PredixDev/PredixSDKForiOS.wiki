@@ -119,7 +119,7 @@ To learn more about Replication concepts, see the [NoSQL Database Programming Gu
 
 ### Configuring Replication
 
-The _ ReplicationConfiguration_ structure has three pre-configured options to create the most common types of replication:
+The _ReplicationConfiguration_ structure has three pre-configured options to create the most common types of replication:
 
 Creates a repeating, bidirectional replication configuration:
 
