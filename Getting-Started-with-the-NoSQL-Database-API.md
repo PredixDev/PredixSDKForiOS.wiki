@@ -51,9 +51,7 @@ To read more about Documents and different components of the Document, see [No S
 
 **1.** Write your documents to your database using the _save_ , _add_, or _update_ methods. 
 
-The _save_ method is an alternative to the _update_ and _add_ methods, as it automatically determines if the document already exists, and performs the add or update as needed.
-
-However, in some cases this is not desired so the Database object also includes `add` and `update` methods that return errors if the operation is not appropriate for the provided Document object.
+The _save_ method is the primary method to write documents to the database. It automatically determines if the document already exists, and will add the document to the database, or update an existing document as needed. However, in some cases a developer may want finer control over adding or updating documents, so the Database object also includes _add_ and _update_ methods that return errors if the operation is not appropriate for the provided Document object.
 
 Example:
 **Save Method**
