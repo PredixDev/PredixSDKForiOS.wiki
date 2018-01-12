@@ -11,13 +11,13 @@ You must have:
 * General understanding of NoSQL Databases
 
 ### Summary Steps
-1. [Opening and Closing Databases](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API/#opening-and-closing-databases)
+1. [Opening Databases](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API/#opening-databases)
 2. [Working with Documents](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API/#working-with-documents)
 3. [Replicating Data to PredixSync Service](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API/#data-replication-to-predixsync-service)
 4. [Querying Indexes](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API/#querying-indexes)
 
 
-## Opening and Closing Databases
+## Opening Databases
 
 **1**. Before any database interactions can take place, the database must be opened. This involves accessing or creating the physical on-device files of the database. To open a database, a Database.OpenDatabaseConfiguration structure is provided to the API. This configuration includes the local file system URL of the database, as well as the database name, and other characteristics. For convenience the Database.OpenDatabaseConfiguration structure includes a default configuration that can be used directly, or used as a starting point for the providing additional configuration details.
 
@@ -36,22 +36,7 @@ You must have:
 	}
 ```
 
-  **Note** - A database refers to a physical set of files on the device, multiple calls to `open` the same database result  in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database is already open, use the `_openedWith_` function to retrieve a reference to it.
-
-
-**2**. Close your database when the database operations are completed. This stopping all replications, and releases all resources used by the Database instance. Usually this would be done prior to the application terminating.
-
-Example:
-
-```
-	myDatabase.close()
-```
-
-**Notes** - After closing the database: 
-
- * No database API methods should be called on the database object. It is advised to set the database object to _nil_ or ensure it goes out of scope after calling _close_.
-  
- * Care must be taken to ensure no calls are made to any other references to that database.
+  **Note** - A database refers to a physical set of files on the device, multiple calls to _open_ the same database result  in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database is already open, use the _openedWith_ function to retrieve a reference to it.
 
 To learn more about Databases, see the [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
