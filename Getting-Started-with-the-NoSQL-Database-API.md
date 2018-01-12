@@ -45,7 +45,7 @@ To learn more about Databases, see the [No SQL Local Database Programming Guide]
 
 Documents are the central data structure of the PredixSDK database. The Document object is a type of dictionary where the dictionary keys must be strings. Accessing values from a dictionary is similar to accessing values from any other Dictionary class in Swift.
 
-Documents can be written to, read from, or deleted from a database.
+Documents can be written to, retrieved from, or deleted from a database.
 
 To read more about Documents and different components of the Document, see [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
@@ -70,9 +70,7 @@ database.save(document1) { result in
 ```
 
 
-**2**. Fetch (Read) your documents using the `_fetchDocument_` method. 
-
-Using the `_fetchDocument_` method you can retrieve a document from the Database with an optional Document object.
+**2**. Retrieve documents documents from the database using the _fetchDocument_ method, passing the document's unique identifier. 
 
  **Example:**
 
@@ -82,44 +80,22 @@ let myDocumentId = "my_document"
 
 database.fetchDocument(myDocumentId) { fetchedDocument in
 	if let document = fetcheDocument {
-			print("Fetched document with id: \(document.metadData.id)")
+		print("Fetched document with id: \(document.id)")
 	} else {
 		print("No document with id: \(myDocumentId) exists")
 	}
 }
 ```
-**3.** Fetch multiple documents in a single call using the _fetchDocuments_ method.
 
-This method takes an array of document ids, and the completion handler is provided a [String: Document] dictionary where the dictionary key is a document id. If any strings in the input array are not associated with a Document, then those keys are excluded from the output dictionary.
-
- **Example:**
-
-```
-let database = Database.openedWith(Database.Configuration())
-
-// a document with the id of "my_document" exists, but not "not_a_document_id".
-let ids = ["my_document_id", "not_a_document_id"] 
-
-database.fetchDocuments(ids) { fetchedDocuments in
-	for (_, document) in fetchedDocuments {
-		print("fetched document: \(document.metaData.id)")
-	}
-}
-
-// Will print:
-// fetched document: my_document_id
-```
-
-**4.** Delete your documents using the `_delete_` method.
-
-The `_delete_` method takes the ID of the Document that you want to delete. The completion handler for this method is passed an `UpdateResult` enumeration containing the ID of the deleted document.
+**4.** Delete a document from the database using the `delete` method, passing the document's unique identifier. 
 
 **Example:**
 
 ```
 let database = Database.openedWith(Database.Configuration())
+let myDocumentId = "my_document"
 
-database.delete("my_document_id") { result in
+database.delete(myDocumentId) { result in
 	switch result {
 		case .success(let deletedDocumentId):
 			print("Deleted document with id: \(deletedDocumentId)")
