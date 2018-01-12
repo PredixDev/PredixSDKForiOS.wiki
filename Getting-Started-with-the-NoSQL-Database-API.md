@@ -140,26 +140,25 @@ let replicationConfig = ReplicationConfiguration.oneTimeServerToClientReplicatio
 ```
 
 
-### Starting and Stopping Replication
+### Starting Replication
 
 *Prerequisites:* 
 * Knowledge of PredixSync Service
 
-**1**. To start the replication exchange enter:
+To start the replication process simply call the database _startReplication_ method, passing an appropriate _ReplicationConfiguration_ instance:
+
+**Example:**
 
 ```
+let database = Database.openedWith(Database.Configuration())
+let predixSyncURL = Utilities.predixSyncURL
+let replicationConfig = ReplicationConfiguration.repeatingBidirectionalReplication(with: predixSyncURL)
+
 database.startReplication(with: replicationConfig)
+
 ```
 
-**2**. To stop the replication exchange enter:
-```
-database.stopReplication()
-```
- **Notes -**
-
- * Stopping a non-repeating replication is not necessary, the replication automatically stops when the data exchange is completed. However, you can use `_stopReplication()_` on a non-repeating replication to cancel a long-running in-process replication.
- * All replication work happens in a background queue so there may be a slight delay between calling these methods and the data exchange starting or ending.
-
+  **Note** - All replication work happens in a background queue so the _startReplication_ method returns immediately, and ongoing replication will not impact UI responsiveness or performance.
 
 #### ReplicationStatusDelegate
 Replication uses a standard delegate pattern to provide information on the current replication status. The object associated with the _replicationStatusDelegate_ property of the database is called for the following replication events:
