@@ -109,6 +109,9 @@ database.delete(myDocumentId) { result in
 
 ## Data Replication to PredixSync Service
 
+*Prerequisites:* 
+* Knowledge of PredixSync Service
+
 Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share data with other system users. There are two primary characteristics of replication:
 
 **Repeating** — A repeating replication automatically detects changes and replicates them as needed, until explicitly stopped or when the application shuts down. This type of replication is useful when you want to ensure all changes from one system are sent to another system as soon as possible. Non-repeating replication performs the replication process only once.
@@ -141,9 +144,6 @@ let replicationConfig = ReplicationConfiguration.oneTimeServerToClientReplicatio
 
 
 ### Starting Replication
-
-*Prerequisites:* 
-* Knowledge of PredixSync Service
 
 To start the replication process simply call the database _startReplication_ method, passing an appropriate _ReplicationConfiguration_ instance:
 
