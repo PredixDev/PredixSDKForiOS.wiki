@@ -54,7 +54,6 @@ To read more about Documents and different components of the Document, see [No S
 The _save_ method is the primary method to write documents to the database. It automatically determines if the document already exists, and will add the document to the database, or update an existing document as needed. However, in some cases a developer may want finer control over adding or updating documents, so the Database object also includes _add_ and _update_ methods that return errors if the operation is not appropriate for the provided Document object.
 
 Example:
-**Save Method**
 
 ```
 let database = Database.openedWith(Database.Configuration())
