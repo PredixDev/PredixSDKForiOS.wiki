@@ -45,36 +45,32 @@ To learn more about Databases, see the [No SQL Local Database Programming Guide]
 
 Documents are the central data structure of the PredixSDK database. The Document object is a type of dictionary where the dictionary keys must be strings. Accessing values from a dictionary is similar to accessing values from any other Dictionary class in Swift.
 
-You can perform the following with the Documents:
-1. Write/ Update/Save Documents
-2. Read/Fetch Documents
-3. Delete Documents
-
+Documents can be written to, read from, or deleted from a database.
 
 To read more about Documents and different components of the Document, see [No SQL Local Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics)
 
-**1.** Create (Write/Update/Save) your documents using the `_save_` , `_add_`, or `_update_` methods. 
+**1.** Write your documents to your database using the _save_ , _add_, or _update_ methods. 
 
-The `_save_` method automatically determines if the document already exists. The `_save_`  method is especially useful in scenarios where a developer does not remember if a Document is created or updated. If a document exists, then the method updates it, otherwise add it.
-However, in some cases this is not desired so the Database object also includes `_add_` and `_update_` methods that return errors if the operation is not appropriate for the provided Document object.
+The _save_ method is an alternative to the _update_ and _add_ methods, as it automatically determines if the document already exists, and performs the add or update as needed.
 
-Examples:
+However, in some cases this is not desired so the Database object also includes `add` and `update` methods that return errors if the operation is not appropriate for the provided Document object.
+
+Example:
 **Save Method**
 
 ```
 let database = Database.openedWith(Database.Configuration())
-let document1: Document = ["aString": "string data", "anInt": 123, "aDouble": 3.14]
+let document1: Document = ["name": "Example Document", "anInt": 123, "aDouble": 3.14]
 
 database.save(document1) { result in
 	switch result {
 		case .success(let savedDocument):
-			print("Saved document with id: \(savedDocument.metadData.id)")
+			print("Saved document with id: \(savedDocument.id) and name: \(savedDocument["name"])")
 		case .failed(let error)
 			print("Error saving document: \(error)")
 	}
 }
 ```
-  **Add/Update Method**
 
 
 **2**. Fetch (Read) your documents using the `_fetchDocument_` method. 
