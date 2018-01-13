@@ -110,7 +110,7 @@ database.delete(myDocumentId) { result in
 ## Data Replication to PredixSync Service
 
 *Prerequisites:* 
-* Some familiarity with the [PredixSync service] (https://docs.predix.io/en-US/content/service/mobile/predix_sync/)
+* Some familiarity with the [PredixSync service](https://docs.predix.io/en-US/content/service/mobile/predix_sync)
 
 Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share data with other system users. There are two primary characteristics of replication:
 
