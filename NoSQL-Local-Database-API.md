@@ -1,13 +1,19 @@
 ### NoSQL Database API
 
-The Predix SDK for IOS **Local Database API** utilizes a Document Store type of "NoSQL" or non-relational database. The central concept of this type of NoSQL database is the "document". The document encapsulates and organizes data in name/value pairs; and it is identified by a system-wide unique identifier (ID).
+The Predix SDK for IOS **NoSQL Local Database API** allows you to replicate and load balance your data.
+
+## Features
+
+### Document Database
+The central concept of the NoSQL database is the "document". The document encapsulates and organizes data in name/value pairs; and it is identified by a system-wide unique identifier (ID).
 
 At a document's top level each name/value pair must have a name (a unique string) and a value. The value may be either a simple type like a string, integer, boolean, etc; or a complex type such as an array or another name/value pair dictionary. Documents are encoded into a JSON format so only JSON-compatible types are allowed in documents.
+
 
 ### Async Interaction
 To maximize mobile device resources and UI responsiveness, the **PredixSDK Database API** is largely asynchronous in nature. The API calls for most document interactions and running queries takes a Swift completion handler closure as a parameter. The closure is called when the requested operation is complete. This is similar to many other APIs within the Apple ecosystem.
  
-**Note:** Developers using the PredixSDK must have a thorough understanding of asynchronous patterns, GCD, and Swift closures to enable the maximum performance and responsiveness from their PredixSDK-based applications.
+**Note:** Developers using the PredixSDK must have a thorough understanding of asynchronous patterns, Google Cloud Datastore (GCD), and Swift closures to enable the maximum performance and responsiveness from their PredixSDK-based applications.
 
 ### Replication
 
