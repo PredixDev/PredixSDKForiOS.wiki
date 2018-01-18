@@ -4,10 +4,10 @@ The Predix SDK for IOS **NoSQL Local Database API** allows you to replicate and 
 
 ## Features 
 
-* [Document Database Management](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API/document-database-management)
-* [Async Interaction](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API/async-interaction)
-* [Data Replication](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API/data-replication)
-* [Indexes and Queries](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API/indexes-and-queries)
+* [Document Database Management](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API/#document-database-management)
+* [Async Interaction](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API/#async-interaction)
+* [Data Replication](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API/#data-replication)
+* [Indexes and Queries](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API/#indexes-and-queries)
 
 ### Document Database Management
 Document management allowing you to write, retrieve, or delete a document from a database.
