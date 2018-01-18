@@ -19,7 +19,8 @@ You must have:
 
 ## Opening Databases
 
-**1**. Before any database interactions can take place, the database must be opened. This involves accessing or creating the physical on-device files of the database. To open a database, a Database.OpenDatabaseConfiguration structure is provided to the API. This configuration includes the local file system URL of the database, as well as the database name, and other characteristics. For convenience the Database.OpenDatabaseConfiguration structure includes a default configuration that can be used directly, or used as a starting point for the providing additional configuration details.
+Before any database interactions can take place, the database must be opened, this involves accessing or creating the physical on-device files of the database. 
+To open a database, a `Database.OpenDatabaseConfiguration` structure is provided to the API. This configuration includes the local file system URL of the database, the database name, and other characteristics. For your convenience, the `Database.OpenDatabaseConfiguration` structure includes a default configuration that you can use directly or as a starting point for the providing additional configuration details.
 
 **Example:**
 
@@ -110,8 +111,8 @@ database.delete(myDocumentId) { result in
 
 ## Data Replication to PredixSync Service
 
-*Prerequisites:* 
-* Some familiarity with the [PredixSync service](https://docs.predix.io/en-US/content/service/mobile/predix_sync)
+*Prerequisite:* 
+   Some familiarity with the [PredixSync service](https://docs.predix.io/en-US/content/service/mobile/predix_sync)
 
 Data replication with a **PredixSync** backend service is a powerful tool that you can use to access Predix data while offline and share data with other system users. There are two primary characteristics of replication:
 
