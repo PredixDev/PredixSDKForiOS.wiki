@@ -25,16 +25,16 @@ To open a database, a `Database.OpenDatabaseConfiguration` structure is provided
 **Example:**
 
 ```
-	let configuration = Database.OpenDatabaseConfiguration.default
-	
-	do {
-	    let database = try Database.open(with: configuration, create: true)
-	    if let database = database {
-	        // ... the database is now open, and ready for interactions
-	    }
-	} catch let error {
-	    // ... handle error...
-	}
+let configuration = Database.OpenDatabaseConfiguration.default
+
+do {
+    let database = try Database.open(with: configuration, create: true)
+    if let database = database {
+        // ... the database is now open, and ready for interactions
+    }
+} catch let error {
+    // ... handle error...
+}
 ```
 
   **Note** - A database refers to a physical set of files on the device, multiple calls to _open_ the same database result  in returning the same Database object. It is advised to avoid retaining multiple references to the same database. If a database is already open, use the _openedWith_ function to retrieve a reference to it.
