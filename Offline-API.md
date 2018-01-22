@@ -8,4 +8,7 @@ The Predix SDK for iOS Offline API allows your application to access critical AP
 * Easy to setup of data replication mechanism
 * Flexibility for complex data iteration use cases
 
- 
+#### Next Steps
+
+* [NoSQL Local Database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Local-Database-API)  
+* [Getting Started with NoSQL Database API](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API)
