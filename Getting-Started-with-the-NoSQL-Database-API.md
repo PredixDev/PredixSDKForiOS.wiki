@@ -28,12 +28,12 @@ To open a database, a `Database.OpenDatabaseConfiguration` structure is provided
 let configuration = Database.OpenDatabaseConfiguration.default
 
 do {
-    let database = try Database.open(with: configuration, create: true)
-    if let database = database {
-        // ... the database is now open, and ready for interactions
-    }
+	let database = try Database.open(with: configuration, create: true)
+	if let database = database {
+		// ... the database is now open, and ready for interactions
+	}
 } catch let error {
-    // ... handle error...
+	// ... handle error...
 }
 ```
 
