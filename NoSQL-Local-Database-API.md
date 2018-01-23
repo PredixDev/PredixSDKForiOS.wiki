@@ -36,3 +36,5 @@ Ability to create indexes of the documents and run queries against those indexes
 
 With indexes and queries, you can enable searches, perform sorting, summarization, and other more relational database-like data interactions. An index consists of a key (the data being indexed) and an optional value (additional data stored with the index). The data in the index is sorted based on a key. Queries can retrieve data from the index by either specifying a list of keys or a range of keys. These keys are simple data types or arrays to provide more complex sorting and retrieval scenarios.
 
+#### Next Step:
+Read the [Getting Started with NoSQL the Local Database Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/Getting-Started-with-the-NoSQL-Database-API)
