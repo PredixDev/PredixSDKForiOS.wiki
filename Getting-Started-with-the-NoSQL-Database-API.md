@@ -294,4 +294,4 @@ To read more about Indexes, Queries, and the additional Map/Reduce function, see
 
 * See [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics) 
 * Check out the [NoSQL Local Database API Reference documentation](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/DatabaseManager.html)
-* See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/OnlineAPI)
+* See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/DatabaseAPI)
