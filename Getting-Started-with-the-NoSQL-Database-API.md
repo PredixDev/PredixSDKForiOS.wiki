@@ -187,7 +187,7 @@ To read more about Indexes, Queries, and the additional Map/Reduce function, see
 You can create an Index and then run a query against that Index to request a document.
 
 #### Prerequisites:
-* Knowledge or Map/Reduce
+* Knowledge of Map/Reduce
 * General Understanding of Indexes and Queries
 
 1. Create an Index. You can create an Index---(How ??)--.
