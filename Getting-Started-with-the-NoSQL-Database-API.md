@@ -178,84 +178,116 @@ See the code documentation for the [ReplicationStatusDelegate](https://predixdev
 
 ## Querying Indexes
 
-Using Indexes and Queries is a fast and efficient way to interact with data from the database. An index consists of three components: a String name, a String version, and mapping closure.
+Using Indexes and Queries is a fast and efficient way to search and read data from the database. An Index is a copy of selected pieces of data that can be searched very efficiently. A Query is then the search through that Index to pull out selected elements. In order to use a Query, you must first build an Index.
 
-Queries are how Indexes are used. You cannot run a query without an index. In a query, you can identify the index keys that you are interested in finding, and then run the query returns results matching the index keys of your choice. 
+### Building Indexes
 
-To read more about Indexes, Queries, and the additional Map/Reduce function, see the [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics#mapreduce)
+In super simplified terms, and Index is a copy of parts of a document; think of it like a table, or dictionary. This copy is stored within the database, and updated whenever the data in the database is updated. 
 
-You can create an Index and then run a query against that Index to request a document.
+An index consists of at least three components: 
 
-#### Prerequisites:
-* Knowledge of Map/Reduce
-* General Understanding of Indexes and Queries
+* Name: the name of the index
+* Version: the version of the index
+* Map: The mapping closure that defines the data in the index
 
-1. Create an Index. You can create an Index---(How ??)--.
+The Name of the index is how the index is referenced when a query is run upon the index.
 
-**Example:**
+The Map is what defines the index. It is a closure whose output makes up the index dictionary that will be queried when a Query is run. There are some specfic rules for this closure:
 
-2. Run a query. You can run a query by "key" or "range". 
+1. The closure function must be thread-safe
+2. The same input must always produce the same output.
+3. The closure cannot modify the database
 
-**Example:**
+The map closure is defined as:
 
-**Query by Key** — Provides a list of explicit keys. The system returns the index rows that match these keys. The structure _QueryByKeyList_ is used to create these type of queries:
+```
+typealias Map = (_ document: Document, _ addIndexRow: @escaping  AddIndexRow) -> Void
+```
 
-In the following example, let us assume that the database has an index called "ColorIndex" defined, where the key is the name of a color. This query will only return rows where the key is one of the four listed colors.
+and AddIndexRow is a closure and defined as:
+
+```
+typealias AddIndexRow = (_ key: Any, _ value: Any?) -> Void
+```
+
+So, in the map closure, the code receives a Document and an AddIndexRow closure. The document is then used to determine what rows to add to the index, and those rows are added by calling addIndexRow which provides the index key and the optional value. The key is used to query the index, and the value, along with some other information, is returned when the index is queried.
+
+*Example*
+
+if I have a set of documents similar to:
+
+```
+let invoiceDocument1: Document = ["customer": "Acme", "invoiceId": "abc123", "itemIds": ["item1", "item2", "item3"], "total": 153.05]
+```
+
+An index that would allow searching of these documents by customer could look like:
+
+```
+// Define a index for getting invoices by customer name
+let customerInvoicesMap: Indexer.Map = { document, addIndexRow in
+   
+   if let name = document["customer"], invoiceId = document["invoiceId"] {
+   		addIndexRow(name, items)
+   }
+}
+
+let customerInvoiceIndex = Index(name: "customerInvoices", version: "1.0", map: map)
+
+// Now open the database including the index
+let configuration = Database.OpenDatabaseConfiguration(indexes: [customerInvoiceIndex])
+            
+let database = try Database.open(with: configuration, create: true)
+
+```
+
+Note: if the mapping closure code changes, the version string must also change. This will inform the database that the old index is no longer valid.
+
+Indexes have a lot of power and capabilties. For more information see our [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics#indexes-and-queries)
+
+## Querying an Index
+Once an index has been built, how is it used to extract information from the database?
+
+There are two types of querys: by key, or by range. 
+
+### Query by Key
+Query by key is straightforward; as shown above, the index has defined keys, the query parameters are a subset list of those keys. The key must match exactly.
+
+*Example*
 
 ```
 let query= QueryByKeyList()
-query.keys = ["red", "green", "blue", "purple"]
+query.keys = ["Acme", "AmerTek", "Oscorp"]
 
-database.runQuery(on: "ColorIndex", with: query) { queryEnumerator in 
-	print("Returned \(queryEnumerator.count) rows")
+database.runQuery(on: "customerInvoices", with: query) { queryEnumerator in 
+	print("Found \(queryEnumerator.count) Invoices from companies Acme, AmerTek, and Oscorp:")
+	while let result = queryEnumerator.next() {
+	   print("customer: \(result.key) : invoice #: \(result.value)")
+   }
 }
 
 ```
 
+### Query by Range
 
-**Query by Range** — Specifies a range with a starting key and an ending key. It returns all keys falling within this range, as sorted by the index. Sorting rules vary by the data type of the key, so strings are sorted alphabetically, numbers sorted numerically, etc. Additionally, leaving a start key nil indicates that the query should begin at the very first row of the index; a nil end key indicates the results should end at the last row of the index, thus providing a "less than" and "greater than" type query:
+Query by Range allows retreival of query results between a starting key and an ending key. It returns all keys falling within this range, inclusive, as sorted by the index. Sorting rules vary by the data type of the key, so strings are sorted alphabetically, numbers sorted numerically, etc. Additionally, leaving a start key nil indicates that the query should begin at the very first row of the index; a nil end key indicates the results should end at the last row of the index, thus providing a "less than" and "greater than" type query. Keys need not be complete either.
 
-
-In the following example, let us assume that the database has an index called "InvoiceCostIndex" defined, where the key is a numerical value. This query will return all index rows where the value of the key is 1000 or greater.
-
+*Example*
 
 ```
-
 let query= QueryByKeyRange()
-query.startKey = 1000
+query.startKey = "a"
+query.endKey = "b"
 
-database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in 
-	print("Returned \(queryEnumerator.count) invoices with a total cost greater than 1000")
+database.runQuery(on: "customerInvoices", with: query) { queryEnumerator in 
+	print("Found \(queryEnumerator.count) Invoices from companies whose names start with a or b")
+	while let result = queryEnumerator.next() {
+	   print("customer: \(result.key) : invoice #: \(result.value)")
+   }
 }
 
 ```
 
-
-### Query Results
-The query completion handler provides a _QueryResultEnumerator_ object, which enumerates over a collection of _QueryResultRow_ objects. The _QueryResultRow_ has properties for the index key, the index value, and the document id of the document that generated the key/value pair in the index. 
-
-**Example:**
-In the following example, the system prints an invoice number (from the value of the index) and the total cost (from the key of the index) for all documents that have a cost value of 1000 or greater.
-
-
-```
-
-let query= QueryByKeyRange()
-query.startKey = 1000
-
-database.runQuery(on: "InvoiceCostIndex", with: query) { queryEnumerator in 
-	print("Returned \(queryEnumerator.count) invoices with a total cost greater than 1000")
-	
-	while let queryRow = queryEnumerator.next() {
-		print("   Invoice: \(queryRow.value) - total cost: \(queryRow.key)")
-	}
-}
-
-```
-
-
-
-
+To read more about Indexes, Queries, and the additional Map/Reduce function, see the [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics#mapreduce)
 
 
 ## Next Steps
