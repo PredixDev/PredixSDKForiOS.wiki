@@ -179,6 +179,7 @@ See the code documentation for the [ReplicationStatusDelegate](https://predixdev
 ## Querying Indexes
 
 Using Indexes and Queries is a fast and efficient way to interact with data from the database. An index consists of three components: a String name, a String version, and mapping closure.
+
 Queries are how Indexes are used. You cannot run a query without an index. In a query, you can identify the index keys that you are interested in finding, and then run the query returns results matching the index keys of your choice. 
 
 To read more about Indexes, Queries, and the additional Map/Reduce function, see the [NoSQL Database Programming Guide](https://github.com/PredixDev/PredixSDKForiOS/wiki/NoSQL-Database-Advance-Topics#mapreduce)
