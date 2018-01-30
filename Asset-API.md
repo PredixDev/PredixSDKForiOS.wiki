@@ -10,7 +10,7 @@ The Predix SDK for iOS **Asset API** allows your application to access Asset dat
 
 ## FAQ
 
-* How do I get the SDK to work with my Asset Service UAA?
+* How do I get the SDK to work with my Asset Service protected by UAA?
 
     * **The SDK will use the bearer token obtained from the AuthenticationManager to communicate with the Asset Service.**
 
