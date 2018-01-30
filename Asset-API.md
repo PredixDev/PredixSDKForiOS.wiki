@@ -20,7 +20,7 @@ The Predix SDK for iOS **Asset API** allows your application to access Asset dat
 
     * **Your UAA client and user(s) group will look something like the images below.**
 
-    * ![Client authorities](files/GuildImages/Asset_TSClient.png | width=1100)    
+    * ![Client authorities](files/GuildImages/Asset_TSClient.png){:class="img-responsive"}    
 
     * ![User group](files/GuildImages/AS_TS_Groups.png)
 
