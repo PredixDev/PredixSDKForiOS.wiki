@@ -123,7 +123,7 @@ createAssetTextArea.text = """
 
 2. Run the application, login and press the Create Asset button to see the results, they should look something like the image below.
 
-![CreateScreenShot](files/GuildImages/AssetCreateScreenShot.png)
+![CreateScreenShot](files/GuildImages/AssetCreateScreenShotSmall.png)
 
 ## **Fetching an Asset**
 
@@ -142,7 +142,7 @@ createAssetTextArea.text = """
 
 2. Run the application add an Asset Tag name to the UITextField and then press the Fetch Asset Button to see the results, they should look something like the image below.
 
-![FetchScreenShot](files/GuildImages/AssetFetchScreenShot.png)
+![FetchScreenShot](files/GuildImages/AssetFetchScreenShotSmall.png)
 
 ## Next Steps
 
