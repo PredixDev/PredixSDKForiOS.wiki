@@ -150,5 +150,5 @@ The above block of code is adding some simple data about the tag data points int
 
 ## Next Steps
 
-* Check out the [TimeSeriesManager documentation](https://predixdev.github.io/PredixSDKForiOS/Extensions/TimeSeriesManager.html)
+* Check out the [TimeSeriesManager documentation](https://predixdev.github.io/PredixSDKForiOS/Classes/TimeSeriesManager.html)
 * See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/TimeSeriesAPI)
