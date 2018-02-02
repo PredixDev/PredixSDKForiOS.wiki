@@ -31,7 +31,7 @@ Create a simple view that allows you to send the Time Series _request_ and view 
 
 3. Open the main **StoryBoard** and modify the existing view to add some **buttons** and **labels**.  Below is a simple example
 
-![StoryBoard](files/GuildImages/TimeSeriesView.png)  
+![StoryBoard](files/GuildImages/TimeSeriesStoryBoardView.png)  
 
 4. Open your Time Series UIViewController class to wire up the `IBOutlets and `IBActions`
 
