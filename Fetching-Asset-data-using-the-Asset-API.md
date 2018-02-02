@@ -85,11 +85,11 @@ class AssetViewController: UIViewController {
 
 ```swift
 override func viewDidLoad() {
-        super.viewDidLoad()
+    super.viewDidLoad()
 
-        let configuration = AssetManagerConfiguration(instanceID: "4532487d-70c3-4bb8-889d-6e04e8edadc0")
-        assetManager = AssetManager(configuration: configuration)
-    }
+    let configuration = AssetManagerConfiguration(instanceID: "4532487d-70c3-4bb8-889d-6e04e8edadc0")
+    assetManager = AssetManager(configuration: configuration)
+}
 ```
 
 ## **Creating an Asset**
@@ -98,27 +98,27 @@ override func viewDidLoad() {
 
 ```swift
 @IBAction func createAssetPressed(_ sender: Any) {
-        createAssetStatusLabel.text = "Attempting to create asset..."
-        if let data = createAssetTextArea.text.data(using: String.Encoding.utf8), let rawJson = try? JSONSerialization.jsonObject(with: data, options: JSONSerialization.ReadingOptions(rawValue: 0)), let json = rawJson as? [[String: Any]] {
-            assetManager?.createAssets(jsonAssets: json , completionHandler: { (asset, status) in
-                DispatchQueue.main.async {
-                    self.createAssetStatusLabel.text = "Asset Status: \(status)"
-                }
-            })
-        } else {
-            createAssetStatusLabel.text = "error, invalid JSON received!"
-        }
+    createAssetStatusLabel.text = "Attempting to create asset..."
+    if let data = createAssetTextArea.text.data(using: String.Encoding.utf8), let rawJson = try? JSONSerialization.jsonObject(with: data, options: JSONSerialization.ReadingOptions(rawValue: 0)), let json = rawJson as? [[String: Any]] {
+        assetManager?.createAssets(jsonAssets: json , completionHandler: { (asset, status) in
+            DispatchQueue.main.async {
+                self.createAssetStatusLabel.text = "Asset Status: \(status)"
+            }
+        })
+    } else {
+        createAssetStatusLabel.text = "error, invalid JSON received!"
     }
+}
 ```
 
 For testing purposes I've added a sample string you can use in place of the UITextView if you like.
 
 ```swift
 createAssetTextArea.text = """
-        [{"coords":{"lat":33.914605000000002,"lng":-117.25337399999999},"uri":"/locomotives/1","installedOn":"01/12/2005",
+    [{"coords":{"lat":33.914605000000002,"lng":-117.25337399999999},"uri":"/locomotives/1","installedOn":"01/12/2005",
             "type":"Diesel-electric","manufacturer":"/manufacturers/GE","engine":"/engines/v12-1"
-        }]
-        """
+    }]
+    """
 ```
 
 2. Run the application, login and press the Create Asset button to see the results, they should look something like the image below.
@@ -131,13 +131,13 @@ createAssetTextArea.text = """
 
 ```swift
 @IBAction func fetchAssetPressed(_ sender: Any) {
-        fetchAssetTextArea.text = "Fetching Asset..."
-        assetManager?.fetchAssets(assetType: assetTypeTextField.text ?? "", query: AssetQuery(), completionHandler: { (asset, status) in
-            DispatchQueue.main.async {
+    fetchAssetTextArea.text = "Fetching Asset..."
+    assetManager?.fetchAssets(assetType: assetTypeTextField.text ?? "", query: AssetQuery(), completionHandler: { (asset, status) in
+        DispatchQueue.main.async {
                 self.fetchAssetTextArea.text = asset?.results.description ?? status.description
-            }
-        })
-    }
+        }
+    })
+}
 ```
 
 2. Run the application add an Asset Tag name to the UITextField and then press the Fetch Asset Button to see the results, they should look something like the image below.
