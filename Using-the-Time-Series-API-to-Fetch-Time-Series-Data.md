@@ -9,6 +9,7 @@ The goal of this guide is to show you how to use the Time Series API provided by
 You must have:
 
 * Completed all tasks from our Getting Started Guide
+* Completed all tasks from our User Authentication Using Native UI 
 * Some familiarity with the [Predix Time Series service](https://docs.predix.io/en-US/content/service/data_management/time_series/)
 * Knowledge of Xcode's [Interface Builder (IB)](https://developer.apple.com/library/content/referencelibrary/GettingStarted/DevelopiOSAppsSwift/BuildABasicUI.html)
 * Experience in connecting the Xcode  IB elements (IBOutlets and IBActions) to a Swift **UIViewController**
@@ -26,13 +27,27 @@ Create a simple view that allows you to send the Time Series _request_ and view 
  
      **File** > **New** > **Project** > **iOS** > **Single View App**
 
-2. Open the main **StoryBoard** and modify the existing view to add a **button** and a **label**.
+2. Open the main **StoryBoard** and add a way to authenticate a user.  If you need help with this please reference our **User Authentication Using Native UI** guide.
 
-**[Image here]**
+3. Open the main **StoryBoard** and modify the existing view to add some **buttons** and **labels**.  Below is a simple example
 
-3. Wire up the `IBOutlets` and `IBActions` 
+![StoryBoard](files/GuildImages/TimeSeriesView.png)  
 
-**[Image here]**
+4. Open your Time Series UIViewController class to wire up the `IBOutlets and `IBActions`
+
+
+```swift
+import UIKit
+
+class ViewController: UIViewController {
+        
+    @IBOutlet weak var tagNamesTextView: UITextView!
+    @IBOutlet weak var tagNamesLabel: UITextField!
+    @IBOutlet weak var dataPointsTextView: UITextView!
+}
+```
+
+![Outlets](files/GuildImages/TimeSeriesOutlets.png)  
 
 ## **Fetching Time Series Data**
 
@@ -75,13 +90,7 @@ class ViewController: UIViewController {
 override func viewDidLoad() {
     super.viewDidLoad()
         
-    var config: TimeSeriesManagerConfiguration = TimeSeriesManagerConfiguration()
-
-    config.hostUrl = "https://time-series-store-predix.run.aws-usw02-pr.ice.predix.io"
-    config.predixZoneId = "6a1487bd-afb6-40b8-929c-ca872c958f74"
-    config.UAABaseUrl = "https://3311caf6-6548-4c24-a86c-29ee5c6acc5c.predix-uaa.run.aws-usw02-pr.ice.predix.io"
-    config.UAAClientId = "app_client_id"
-    config.UAAClientSecret = "secret"
+    let config: TimeSeriesManagerConfiguration = TimeSeriesManagerConfiguration(predixZoneID: "6a1487bd-afb6-40b8-929c-ca872c958f74")
 
     self.timeSeriesManager = TimeSeriesManager(configuration: config)
 }
@@ -90,7 +99,7 @@ override func viewDidLoad() {
 }
 ```
 
-**NOTE -**  Because Time Series does not allow user tokens, you cannot use the UAA token obtained from the AuthenticationManager with TimeSeriesManager.  Instead, the **Predix SDK for iOS** will fetch the UAA token using a client credential. To allow  **Predix SDK for iOS** to fetch the UAA token, you must provide the UAA endpoint, Client ID, and Client Secret for the UAA instance for your Time Series service.
+**NOTE -**  To allow a user token to access Time Series data you will need to make sure the user has the Time Series zone.user and zone.query groups added to the user groups in UAA.  For more information please see our [Time Series FAQ](https://github.com/PredixDev/PredixSDKForiOS/wiki/TimeSeries-API#faq), Time Series Documentation and UAA Documentation.
 
 5.  Add the following code to the `fetchTags` **IBOutlet** that you created earlier, to fetch the tags for your Time Series service. 
 
@@ -102,7 +111,7 @@ override func viewDidLoad() {
         } else if let anError = error {
             tagNamesTextView.text = error?.localizedDescription
         } else {
-            tagNamesTextView.text = "unknown issue fetching tags"
+            tagNamesTextView.text = "No Tags available"
         }
     }
 }
@@ -131,10 +140,15 @@ override func viewDidLoad() {
             }
             dataPointsTextView.text = responseString
         } else {
-            dataPointsTextView.text = "unknown issue fetching data points"
+            dataPointsTextView.text = "No data points found for the given Tag(s)"
         }
     }
 }
 ```
 
 The above block of code is adding some simple data about the tag data points into the UITextField, however, you can access many other properties from the [TagDataPointResponse]() model.
+
+## Next Steps
+
+* Check out the [TimeSeriesManager documentation](https://predixdev.github.io/PredixSDKForiOS/Extensions/TimeSeriesManager.html)
+* See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/TimeSeriesAPI)
