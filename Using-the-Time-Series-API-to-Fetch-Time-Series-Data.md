@@ -16,8 +16,7 @@ You must have:
 
 ## **Before you begin**
 
-The Predix Time Series service currently does not support user based authentication via UAA.  Instead, you must use an implicit grant or client credential (_clientID_ and _clientSecret auth_) for authentication.    
-
+To allow a user token to access Time Series data you will need to make sure the user that is being used to authenticate with UAA has the Time Series zone.user and zone.query scopes added to the user's groups in UAA.  For more information please see our [Time Series FAQ](https://github.com/PredixDev/PredixSDKForiOS/wiki/TimeSeries-API#faq), Time Series Documentation and UAA Documentation.
 
 ## **Creating a View Interface**
 
@@ -99,7 +98,7 @@ override func viewDidLoad() {
 }
 ```
 
-**NOTE -**  To allow a user token to access Time Series data you will need to make sure the user has the Time Series zone.user and zone.query groups added to the user groups in UAA.  For more information please see our [Time Series FAQ](https://github.com/PredixDev/PredixSDKForiOS/wiki/TimeSeries-API#faq), Time Series Documentation and UAA Documentation.
+**NOTE -**  To allow a user token to access Time Series data you will need to make sure the user that is being used to authenticate with UAA has the Time Series zone.user and zone.query groups added to the user's groups in UAA.  For more information please see our [Time Series FAQ](https://github.com/PredixDev/PredixSDKForiOS/wiki/TimeSeries-API#faq), Time Series Documentation and UAA Documentation.  
 
 5.  Add the following code to the `fetchTags` **IBOutlet** that you created earlier, to fetch the tags for your Time Series service. 
 
