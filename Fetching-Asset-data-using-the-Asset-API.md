@@ -146,5 +146,5 @@ createAssetTextArea.text = """
 
 ## Next Steps
 
-* Check out the [AssetManager documentation](https://predixdev.github.io/PredixSDKForiOS/Extensions/AssetManager.html)
+* Check out the [AssetManager documentation](https://predixdev.github.io/PredixSDKForiOS/Classes/AssetManager.html)
 * See the [example project](https://github.com/PredixDev/PredixSDKForiOS/tree/master/Examples/AssetAPI)
