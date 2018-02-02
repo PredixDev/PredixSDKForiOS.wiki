@@ -28,11 +28,11 @@ Create a simple view that allows you to send the Time Series _request_ and view 
 
 2. Open the main **StoryBoard** and modify the existing view to add a **button** and a **label**.
 
-**[Image here]**
+![StoryBoard](files/GuildImages/TimeSeriesView.png)  
 
 3. Wire up the `IBOutlets` and `IBActions` 
 
-**[Image here]**
+![Outlets](files/GuildImages/TimeSeriesOutlets.png)  
 
 ## **Fetching Time Series Data**
 
