@@ -165,7 +165,7 @@ You will see the following on your screen:
 > **Note:** If you are using our example UAA instance, use “demo” as the username and password credentials. 
 
 ![UAA loggedin image](files/GuildImages/564546456445656456456.png)
-
+77
 ## Next Steps
 
 * Check out the [AuthenticationManager API documentation](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/AuthenticationManager.html)
