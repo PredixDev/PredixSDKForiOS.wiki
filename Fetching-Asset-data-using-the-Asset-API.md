@@ -1,4 +1,4 @@
-# **Pre-Release documentation, will be available with version 1.1 of the SDK**
+# ** Pre-Release documentation, will be available with version 1.1 of the SDK **
 
 The goal of this guide is to show you how to use the Asset API provided by Predix SDK For iOS to retrieve Asset data from the Predix Asset Service. 
 
