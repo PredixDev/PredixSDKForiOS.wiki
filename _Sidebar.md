@@ -18,7 +18,7 @@
 * [Using Authentication API to Authenticate a User](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Authentication-API-to-Authenticate-a-User)
 * [Using Online API to make Network Requests](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-Online-API-to-make-Network-Requests)
 * [Using Time Serires API to Fetch Time Series Data](https://github.com/PredixDev/PredixSDKForiOS/wiki/Using-the-Time-Series-API-to-Fetch-Time-Series-Data)
-
+* [Disable Usage Analytic tracking](https://github.com/PredixDev/PredixSDKForiOS/wiki/Disable-Usage-Analytic-Tracking)
 
 **API Documentation:**
 * [API Docs](https://predixdev.github.io/PredixSDKForiOS)
