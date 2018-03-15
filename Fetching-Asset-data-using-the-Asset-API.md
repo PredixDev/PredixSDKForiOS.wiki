@@ -1,4 +1,4 @@
-The goal of this guide is to show you how to use the Asset API provided by Predix SDK For iOS to retrieve Asset data from the Predix Asset Service. 
+This guide shows you how to use the Asset API provided by Predix SDK For iOS to retrieve Asset data from the Predix Asset Service. 
 
 **Note -**  This guide does not cover setting up a Asset service, for more information about the service please visit the [Predix Asset service documentation](https://docs.predix.io/en-US/content/service/data_management/asset/)
 
@@ -15,7 +15,7 @@ You must have:
 
 ## **Before you begin**
 
-To allow a user token to access Asset data you will need to make sure the user that is being used to authenticate with UAA has the Asset zone.user scope added to the user's groups in UAA.  For more information please see our [Asset FAQ](https://github.com/PredixDev/PredixSDKForiOS/wiki/Asset-API#faq), Asset Documentation and UAA Documentation.
+To allow a user token to access Asset data you will need to ensure that the user being used to authenticate with UAA has the Asset zone.user scope added to the user's groups in UAA.  For more information please see our [Asset FAQ](https://github.com/PredixDev/PredixSDKForiOS/wiki/Asset-API#faq), Asset Documentation and UAA Documentation.
 
 ## **Create a New Project**
 
@@ -23,13 +23,13 @@ To allow a user token to access Asset data you will need to make sure the user t
  
   **File** > **New** > **Project** > **iOS** > **Single View App**
 
-  Then configure the SDK like you did in the Getting Started Guide.
+  Then configure the SDK as described in the Getting Started Guide.
 
 **NOTE:** If you have trouble with the section please visit the Getting Started Guide.
 
 ## **Creating a view interface**
 
-We are going to create a simple view that will let us send the Asset Request and view the Asset response.
+Create a simple view to send the Asset Request and view the Asset response.
 
 1. Open the main Storyboard and modify the view that is present to add a button and a label.
 
@@ -79,7 +79,7 @@ class AssetViewController: UIViewController {
 }
 ```
 
-2. Create  **AssetManagerConfiguration** and the **AssetManager** in the `ViewDidLoad` method as shown below:
+2. Create  **AssetManagerConfiguration** and the **AssetManager** in the `ViewDidLoad` method as shown here:
 
 ```swift
 override func viewDidLoad() {
@@ -92,7 +92,7 @@ override func viewDidLoad() {
 
 ## **Creating an Asset**
 
-1. In our `createAssetPressed` action function we need to instruct the AssetManager to create an Asset with a given set of JSON.  For this example we are going to take the JSON from the UITextView we created in the StoryBoard.
+1. In our `createAssetPressed` action function we need to instruct the AssetManager to create an Asset with a given set of JSON.  For this example we use the JSON from the UITextView we created in the StoryBoard.
 
 ```swift
 @IBAction func createAssetPressed(_ sender: Any) {
@@ -109,7 +109,7 @@ override func viewDidLoad() {
 }
 ```
 
-For testing purposes I've added a sample string you can use in place of the UITextView if you like.
+For testing purposes here is a sample string you can use in place of the UITextView if you prefer.
 
 ```swift
 createAssetTextArea.text = """
@@ -119,7 +119,7 @@ createAssetTextArea.text = """
     """
 ```
 
-2. Run the application, login and press the Create Asset button to see the results, they should look something like the image below.
+2. Run the application, log in and press the Create Asset button to see the results, they should look something like the image below.
 
 ![CreateScreenShot](files/GuildImages/AssetCreateScreenShotSmall.png)
 
