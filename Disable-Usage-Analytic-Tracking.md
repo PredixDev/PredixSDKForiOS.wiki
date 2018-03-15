@@ -4,6 +4,10 @@ The SDK collects some basic usage analytics by default.  The analytics are colle
 
 #### Opting Out
 
-To opt-out simply add `DisableAnonymousUsageAnalytics` to your `info.plist` with a `bool` of `true`.
+To opt-out simply add `DisableAnonymousUsageAnalytics` to your `info.plist`.
+
 
 ![Authentication UI Image](files/GuildImages/DisableAnonymousUsageAnalytics.png)
+
+
+Alternatively you can dynamically disable usage analytics by setting the `DisableAnonymousUsageAnalytics` key in `NSUserDefaults` or the settings bundle with a `bool` of `true`.
